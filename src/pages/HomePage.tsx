@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, CalendarClock, PlusCircle, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CalendarClock, Network, PlusCircle, ShieldCheck } from 'lucide-react';
 import { getKnowledgeNodeById } from '../data/taxonomy';
 import { computeCoverageAudit } from '../lib/aiEngine';
 import { MasteryBadge, ReviewStageProgress } from '../components/Badges';
@@ -30,6 +30,30 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="page-stack">
       <section className="hero-strip">
+        <svg
+          className="hero-artwork"
+          viewBox="0 0 840 320"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          preserveAspectRatio="xMaxYMid slice"
+        >
+          <circle cx="720" cy="140" r="170" stroke="rgba(145, 185, 209, 0.14)" strokeWidth="1" strokeDasharray="6 6" />
+          <circle cx="720" cy="140" r="118" stroke="rgba(56, 189, 248, 0.16)" strokeWidth="1" />
+          <ellipse
+            cx="720"
+            cy="140"
+            rx="210"
+            ry="66"
+            transform="rotate(-20 720 140)"
+            stroke="rgba(129, 140, 248, 0.22)"
+            strokeWidth="1.1"
+          />
+          <circle cx="622" cy="84" r="3" fill="#47D5C0" fillOpacity="0.8" />
+          <path d="M720 133 L724.5 140 L720 147 L715.5 140 Z" fill="#91B9D1" fillOpacity="0.65" />
+          <line x1="480" y1="140" x2="840" y2="140" stroke="rgba(145, 185, 209, 0.08)" strokeWidth="1" />
+          <line x1="720" y1="0" x2="720" y2="320" stroke="rgba(145, 185, 209, 0.08)" strokeWidth="1" />
+        </svg>
         <div className="hero-copy">
           <div className="eyebrow-row">
             <span className="eyebrow-pill">今日待复练</span>
@@ -37,9 +61,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               {isDemoMode ? '本地演示模式 · localStorage' : 'Supabase 已配置'}
             </span>
           </div>
-          <h1 className="page-title">专注发现漏洞、纠正错因、验证掌握</h1>
+          <h1 className="page-title hero-title">专注发现漏洞、纠正错因、验证掌握</h1>
           <p className="page-subtitle">
-            Phase 1 聚焦 Core / Lab / Knowledge 三核心闭环与数据底座；Dashboard 驾驶舱、Knowledge Map 与 Analytics 按修订方案后置至 Phase 3。
+            聚焦 Core 录题诊断、Lab 变式验算、Knowledge Graph 知识图谱与错题档案全闭环；所有状态基于本地规则与实时统计，并已对齐云端 Supabase Schema。
           </p>
         </div>
         <div className="hero-actions">
@@ -47,8 +71,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <PlusCircle size={17} />
             <span>+ 录新题进 Core</span>
           </button>
-          <button type="button" className="btn btn-secondary" onClick={onGoKnowledge}>
-            <span>查看全部错题档案 ({totalProblemCount})</span>
+          <button type="button" className="btn btn-secondary" onClick={onGoKnowledge} data-testid="home-go-graph">
+            <Network size={16} />
+            <span>知识图谱与档案 ({totalProblemCount})</span>
           </button>
         </div>
       </section>

@@ -95,6 +95,27 @@ export function createInitialStoreData(now = new Date()): CosmoStoreData {
     wrong_problems: createSeedProblems(now),
     attempts: [],
     disputed_variant_ids: [],
+    custom_relations: [],
+    problem_knowledge_links: [
+      {
+        id: 'seed-link-deriv-001-prereq',
+        user_id: DEMO_USER_ID,
+        problem_id: 'seed-problem-deriv-001',
+        knowledge_node_id: 'math-deriv-01',
+        link_role: 'prerequisite_gap',
+        note: '求导计算与定义域检查需在基本初等函数求导阶段同步养成习惯',
+        created_at: nowIso,
+      },
+      {
+        id: 'seed-link-seq-002-secondary',
+        user_id: DEMO_USER_ID,
+        problem_id: 'seed-problem-seq-002',
+        knowledge_node_id: 'math-seq-01',
+        link_role: 'secondary',
+        note: '可结合等差数列前 n 项和无常数项特征快速判断首项是否分段',
+        created_at: nowIso,
+      },
+    ],
     updated_at: nowIso,
   };
 }

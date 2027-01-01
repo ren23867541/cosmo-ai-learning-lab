@@ -9,9 +9,11 @@ import type {
   DomainWarning,
   ErrorReasonCategory,
   GradeSource,
+  KnowledgeRelation,
   OcrStatus,
   PracticeAttempt,
   ProblemFilterOptions,
+  ProblemKnowledgeLink,
   UserKnowledgeState,
   UserProfile,
   VerificationLevel,
@@ -69,6 +71,12 @@ export function loadStore(storage?: StorageLike, now = new Date()): CosmoStoreDa
       attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
       disputed_variant_ids: Array.isArray(parsed.disputed_variant_ids)
         ? parsed.disputed_variant_ids
+        : [],
+      custom_relations: Array.isArray(parsed.custom_relations)
+        ? parsed.custom_relations
+        : [],
+      problem_knowledge_links: Array.isArray(parsed.problem_knowledge_links)
+        ? parsed.problem_knowledge_links
         : [],
       updated_at: typeof parsed.updated_at === 'string' ? parsed.updated_at : now.toISOString(),
     };
@@ -199,9 +207,19 @@ export function updateWrongProblem(
     };
   });
 
+  const targetUpdated = updatedProblems.find((p) => p.id === problemId);
+  const cleanedLinks =
+    patch.knowledge_node_id && targetUpdated
+      ? (data.problem_knowledge_links ?? []).filter(
+          (l) =>
+            !(l.problem_id === problemId && l.knowledge_node_id === targetUpdated.knowledge_node_id)
+        )
+      : data.problem_knowledge_links;
+
   return {
     ...data,
     wrong_problems: updatedProblems,
+    ...(cleanedLinks !== undefined ? { problem_knowledge_links: cleanedLinks } : {}),
     updated_at: nowIso,
   };
 }
@@ -231,6 +249,9 @@ export function deleteWrongProblem(
     ...data,
     wrong_problems: data.wrong_problems.filter((p) => p.id !== problemId),
     attempts: data.attempts.filter((a) => a.problem_id !== problemId),
+    problem_knowledge_links: (data.problem_knowledge_links ?? []).filter(
+      (l) => l.problem_id !== problemId
+    ),
     updated_at: now.toISOString(),
   };
 }
@@ -378,19 +399,36 @@ export function updateProfile(
 export function filterProblems(
   problems: WrongProblem[],
   knowledgeStates: Record<string, UserKnowledgeState>,
-  filters: ProblemFilterOptions
+  filters: ProblemFilterOptions,
+  problemLinks: ProblemKnowledgeLink[] = []
 ): WrongProblem[] {
   const q = filters.query.trim().toLowerCase();
+  const linksByProblem = new Map<string, ProblemKnowledgeLink[]>();
+  for (const link of problemLinks) {
+    const arr = linksByProblem.get(link.problem_id) ?? [];
+    arr.push(link);
+    linksByProblem.set(link.problem_id, arr);
+  }
 
   return problems.filter((problem) => {
-    if (filters.chapterId !== 'all' && problem.chapter_id !== filters.chapterId) {
-      return false;
-    }
-    if (
-      filters.knowledgeNodeId !== 'all' &&
-      problem.knowledge_node_id !== filters.knowledgeNodeId
-    ) {
-      return false;
+    const extraLinks = linksByProblem.get(problem.id) ?? [];
+
+    if (filters.knowledgeNodeId !== 'all') {
+      const matchesPrimary = problem.knowledge_node_id === filters.knowledgeNodeId;
+      const matchesExtra = extraLinks.some(
+        (l) => l.knowledge_node_id === filters.knowledgeNodeId
+      );
+      if (!matchesPrimary && !matchesExtra) {
+        return false;
+      }
+    } else if (filters.chapterId !== 'all') {
+      const matchesPrimaryChapter = problem.chapter_id === filters.chapterId;
+      const matchesExtraChapter = extraLinks.some(
+        (l) => getKnowledgeNodeById(l.knowledge_node_id).chapter_id === filters.chapterId
+      );
+      if (!matchesPrimaryChapter && !matchesExtraChapter) {
+        return false;
+      }
     }
     if (filters.masteryStatus !== 'all') {
       const nodeState = knowledgeStates[problem.knowledge_node_id];
@@ -401,6 +439,7 @@ export function filterProblems(
     }
     if (q) {
       const node = getKnowledgeNodeById(problem.knowledge_node_id);
+      const linkedNodeNames = extraLinks.map((l) => getKnowledgeNodeById(l.knowledge_node_id).name);
       const haystack = [
         problem.stem,
         problem.my_answer,
@@ -409,6 +448,7 @@ export function filterProblems(
         problem.error_reason_detail,
         node.name,
         node.chapter_name,
+        ...linkedNodeNames,
       ]
         .join(' ')
         .toLowerCase();
@@ -508,6 +548,8 @@ export interface ImportPreviewResult {
   warnings?: string[];
   incomingProblems: WrongProblem[];
   incomingAttempts: PracticeAttempt[];
+  incomingCustomRelations?: KnowledgeRelation[];
+  incomingProblemLinks?: ProblemKnowledgeLink[];
   newProblemCount: number;
   duplicateProblemCount: number;
 }
@@ -631,6 +673,33 @@ export function parseImportJson(
           ) as PracticeAttempt[])
         : [];
 
+    const incomingCustomRelations: KnowledgeRelation[] =
+      obj && Array.isArray(obj.custom_relations)
+        ? (obj.custom_relations.filter(
+            (r): r is KnowledgeRelation =>
+              Boolean(
+                r &&
+                  typeof r === 'object' &&
+                  typeof (r as KnowledgeRelation).source_node_id === 'string' &&
+                  typeof (r as KnowledgeRelation).target_node_id === 'string' &&
+                  !(r as KnowledgeRelation).is_system
+              )
+          ) as KnowledgeRelation[])
+        : [];
+
+    const incomingProblemLinks: ProblemKnowledgeLink[] =
+      obj && Array.isArray(obj.problem_knowledge_links)
+        ? (obj.problem_knowledge_links.filter(
+            (l): l is ProblemKnowledgeLink =>
+              Boolean(
+                l &&
+                  typeof l === 'object' &&
+                  typeof (l as ProblemKnowledgeLink).problem_id === 'string' &&
+                  typeof (l as ProblemKnowledgeLink).knowledge_node_id === 'string'
+              )
+          ) as ProblemKnowledgeLink[])
+        : [];
+
     const duplicateProblemCount = incomingProblems.filter((p) => existingIds.has(p.id)).length;
     const newProblemCount = incomingProblems.length - duplicateProblemCount;
 
@@ -640,6 +709,8 @@ export function parseImportJson(
       warnings: [],
       incomingProblems,
       incomingAttempts,
+      incomingCustomRelations,
+      incomingProblemLinks,
       newProblemCount,
       duplicateProblemCount,
     };
@@ -668,10 +739,26 @@ export function mergeImportedData(
   const existingAttemptIds = new Set(existing.attempts.map((a) => a.id));
   const newAttempts = preview.incomingAttempts.filter((a) => !existingAttemptIds.has(a.id));
 
+  const existingRelIds = new Set((existing.custom_relations ?? []).map((r) => r.id));
+  const newRelations = (preview.incomingCustomRelations ?? []).filter(
+    (r) => !existingRelIds.has(r.id)
+  );
+
+  const existingLinkKeys = new Set(
+    (existing.problem_knowledge_links ?? []).map(
+      (l) => `${l.problem_id}::${l.knowledge_node_id}`
+    )
+  );
+  const newLinks = (preview.incomingProblemLinks ?? []).filter(
+    (l) => !existingLinkKeys.has(`${l.problem_id}::${l.knowledge_node_id}`)
+  );
+
   return {
     ...existing,
     wrong_problems: [...newProblems, ...existing.wrong_problems],
     attempts: [...newAttempts, ...existing.attempts],
+    custom_relations: [...newRelations, ...(existing.custom_relations ?? [])],
+    problem_knowledge_links: [...newLinks, ...(existing.problem_knowledge_links ?? [])],
     updated_at: now.toISOString(),
   };
 }
