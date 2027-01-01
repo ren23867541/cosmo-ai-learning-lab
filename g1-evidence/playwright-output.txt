@@ -1,0 +1,10 @@
+
+> cosmo-3-phase1@0.1.0 test:e2e
+> playwright test
+
+
+Running 1 test using 1 worker
+
+  ✓  1 [mobile-chromium] › e2e/mobile-core-flow.spec.ts:11:1 › COSMO 3.0 mobile core flow: Home -> Core (LaTeX) -> Knowledge (.katex) -> Lab (self-grade & review state) (14.3s)
+
+  1 passed (19.0s)

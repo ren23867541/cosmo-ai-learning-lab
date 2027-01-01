@@ -14,8 +14,15 @@ import { KnowledgePage } from './pages/KnowledgePage';
 import { AccountPage } from './pages/AccountPage';
 import { evaluateAllKnowledgeStates } from './lib/mastery';
 import { logError } from './lib/errorLog';
-import { supabaseStatus } from './lib/supabaseClient';
+import { supabase, supabaseStatus } from './lib/supabaseClient';
 import { createLocalDataLayer, type WrongProblemPatch } from './lib/dataLayer';
+import type { CreateRelationInput, LinkProblemInput } from './lib/knowledgeGraph';
+import {
+  deleteCustomRelationFromCloud,
+  deleteProblemLinkFromCloud,
+  syncCustomRelationToCloud,
+  syncProblemLinkToCloud,
+} from './lib/supabaseKnowledgeGraph';
 import { AiGateway, SympyServiceAdapter, TaskRouter } from './lib/aiEngine';
 import type {
   CreateProblemInput,
@@ -97,10 +104,25 @@ function CosmoShell() {
     () => store.wrong_problems[0]?.id ?? null
   );
   const [focusedKnowledgeId, setFocusedKnowledgeId] = useState<string | null>(null);
+  const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string>(
+    () => store.wrong_problems[0]?.knowledge_node_id ?? 'math-deriv-03'
+  );
+  const [prefillCoreNodeId, setPrefillCoreNodeId] = useState<string | null>(null);
 
   const knowledgeStates = useMemo(
     () => evaluateAllKnowledgeStates(store.wrong_problems, store.attempts),
     [store.wrong_problems, store.attempts]
+  );
+
+  const graphSnapshot = useMemo(
+    () => dataLayer.graph.buildSnapshot(knowledgeStates),
+    [
+      dataLayer,
+      store.wrong_problems,
+      store.custom_relations,
+      store.problem_knowledge_links,
+      knowledgeStates,
+    ]
   );
 
   const dueProblems = useMemo(
@@ -112,6 +134,7 @@ function CosmoShell() {
     const created = dataLayer.problems.create(input);
     setStore(dataLayer.getSnapshot());
     setSelectedLabProblemId(created.id);
+    setSelectedGraphNodeId(created.knowledge_node_id);
     return created;
   };
 
@@ -122,7 +145,60 @@ function CosmoShell() {
 
   const handleOpenInKnowledge = (problemId: string) => {
     setFocusedKnowledgeId(problemId);
+    const matched = store.wrong_problems.find((p) => p.id === problemId);
+    if (matched) {
+      setSelectedGraphNodeId(matched.knowledge_node_id);
+    }
     setActiveTab('knowledge');
+  };
+
+  const handleOpenKnowledgeGraph = (nodeId?: string) => {
+    if (nodeId) {
+      setSelectedGraphNodeId(nodeId);
+    }
+    setActiveTab('knowledge');
+  };
+
+  const handleRecordNewForNode = (nodeId: string) => {
+    setPrefillCoreNodeId(nodeId);
+    setActiveTab('core');
+  };
+
+  const handleAddRelation = (input: CreateRelationInput) => {
+    const created = dataLayer.graph.addRelation(input);
+    setStore(dataLayer.getSnapshot());
+    if (supabase) {
+      void syncCustomRelationToCloud(supabase, created);
+    }
+  };
+
+  const handleRemoveRelation = (relationId: string) => {
+    const removed = dataLayer.graph.removeRelation(relationId);
+    if (removed) {
+      setStore(dataLayer.getSnapshot());
+      if (supabase) {
+        void deleteCustomRelationFromCloud(supabase, relationId);
+      }
+    }
+  };
+
+  const handleLinkProblem = (input: LinkProblemInput) => {
+    const link = dataLayer.graph.linkProblem(input);
+    setStore(dataLayer.getSnapshot());
+    if (supabase && !link.is_derived_primary) {
+      void syncProblemLinkToCloud(supabase, link);
+    }
+  };
+
+  const handleUnlinkProblem = (linkId: string) => {
+    const target = (store.problem_knowledge_links ?? []).find((l) => l.id === linkId);
+    const removed = dataLayer.graph.unlinkProblem(linkId);
+    if (removed) {
+      setStore(dataLayer.getSnapshot());
+      if (supabase && target) {
+        void deleteProblemLinkFromCloud(supabase, target.problem_id, target.knowledge_node_id);
+      }
+    }
   };
 
   const handleRecordAttempt = (input: RecordAttemptInput) => {
@@ -173,10 +249,22 @@ function CosmoShell() {
 
   return (
     <div className="app-shell">
+      <div className="ambient-backdrop" aria-hidden="true">
+        <div className="ambient-grid" />
+        <div className="ambient-orb ambient-orb-1" />
+        <div className="ambient-orb ambient-orb-2" />
+        <div className="ambient-orb ambient-orb-3" />
+      </div>
+
       {/* Desktop Left Sidebar */}
       <aside className="sidebar" aria-label="主导航">
         <div className="sidebar-brand">
           <CosmoLogo />
+          <div className="signature-rule" aria-hidden="true">
+            <span className="signature-line" />
+            <span className="signature-diamond" />
+            <span className="signature-line signature-line-right" />
+          </div>
           <p className="sidebar-tagline">Understand · Diagnose · Evolve</p>
         </div>
 
@@ -212,7 +300,7 @@ function CosmoShell() {
             <span>{supabaseStatus.isDemoMode ? '本地演示模式' : 'Supabase 模式'}</span>
           </div>
           <p className="sidebar-foot-note">
-            Phase 1 底座版 · 零前端 AI 密钥 · 高中数学 16+1 考点
+            COSMO 3.0 · Knowledge Graph Cloud-Ready · 高中数学 16+1 考点
           </p>
         </div>
       </aside>
@@ -236,7 +324,7 @@ function CosmoShell() {
               isDemoMode={supabaseStatus.isDemoMode}
               onGoCore={() => setActiveTab('core')}
               onPracticeInLab={handlePracticeInLab}
-              onGoKnowledge={() => setActiveTab('knowledge')}
+              onGoKnowledge={() => handleOpenKnowledgeGraph()}
             />
           )}
 
@@ -244,6 +332,7 @@ function CosmoShell() {
             <CorePage
               problems={store.wrong_problems}
               aiGateway={aiGateway}
+              initialNodeId={prefillCoreNodeId}
               onCreateProblem={handleCreateProblem}
               onUpdateProblem={handleUpdateProblem}
               onPracticeInLab={handlePracticeInLab}
@@ -270,7 +359,15 @@ function CosmoShell() {
             <KnowledgePage
               store={store}
               knowledgeStates={knowledgeStates}
+              graphSnapshot={graphSnapshot}
+              selectedGraphNodeId={selectedGraphNodeId}
               focusedProblemId={focusedKnowledgeId}
+              onSelectGraphNode={setSelectedGraphNodeId}
+              onAddRelation={handleAddRelation}
+              onRemoveRelation={handleRemoveRelation}
+              onLinkProblem={handleLinkProblem}
+              onUnlinkProblem={handleUnlinkProblem}
+              onRecordNewForNode={handleRecordNewForNode}
               onPracticeInLab={handlePracticeInLab}
               onUpdateProblem={handleUpdateProblem}
               onDeleteProblem={handleDeleteProblem}

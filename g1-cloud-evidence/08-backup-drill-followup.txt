@@ -1,0 +1,20 @@
+EXPORT profiles 2 rows
+EXPORT knowledge_nodes 17 rows
+EXPORT wrong_problems 1 rows
+EXPORT variants 1 rows
+EXPORT attempts 1 rows
+EXPORT user_knowledge_states 1 rows
+EXPORT storage_objects_meta 0 rows (metadata only, bodies excluded)
+EXPORT file export-2026-12-20T06-43-18-413Z.json bytes 13240 sha256 79525b461ed6393da6e99d3dd3b145aefc73899b9d8066c1de33c1d33616676e
+EXPORT primary /home/hatch/workspace/cosmo-backups/cosmo-3-test/export-2026-12-20T06-43-18-413Z.json
+EXPORT mirror  /home/hatch/workspace/cosmo-backups-mirror/cosmo-3-test/export-2026-12-20T06-43-18-413Z.json
+MIRROR hash match = true
+RETENTION pruned primary/mirror = 0 / 0 (keep 14)
+DRILL source=mirror sha256 verify = true
+RESTORE profiles 2 rows match = true
+RESTORE knowledge_nodes 17 rows match = true
+RESTORE wrong_problems 1 rows match = true
+RESTORE variants 1 rows match = true
+RESTORE attempts 1 rows match = true
+RESTORE user_knowledge_states 1 rows match = true
+RESTORE DRILL PASS (temp tables from mirror copy, rolled back)

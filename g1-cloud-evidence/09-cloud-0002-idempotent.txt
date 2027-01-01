@@ -1,0 +1,5 @@
+BEFORE {"wp":1,"pf":2,"kn":17}
+0002 re-apply on cloud OK in 243 ms
+AFTER {"wp":1,"pf":2,"kn":17}
+DATA INTACT = true
+GRANTS [{"grantee":"anon","n":1},{"grantee":"authenticated","n":21}]

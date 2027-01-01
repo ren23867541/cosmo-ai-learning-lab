@@ -1,0 +1,33 @@
+Phase 2A 模块 D（UI 接入 + Data Layer + 数据库迁移提案 + 测试）已完成。
+
+### 修改与新增文件清单
+
+**新增文件：**
+- [dataLayer.ts](file:///home/hatch/workspace/cosmo-3/src/lib/dataLayer.ts)：统一数据仓库接口（`WrongProblemRepository`、`AttemptRepository`、`CosmoDataLayer`），提供包装现有 storage 的 LocalStorage 实现（`createLocalDataLayer`），接口字段签名对齐 `public.wrong_problems` / `public.attempts`，并声明云端 Supabase 仓库门禁状态（`SUPABASE_DATA_LAYER_GATE_STATUS` / `assertSupabaseDataLayerGate`）。
+- [0003_phase2a.proposed.sql](file:///home/hatch/workspace/cosmo-3/phase2a-evidence/0003_phase2a.proposed.sql)：Phase 2A 提案 SQL（未动 `supabase/migrations/` 目录，未执行云端），新增 `public.variant_verifications`（按方案 2.3 节字段，明确采用直接 `user_id` 列）与 `public.ai_usage_ledger`（含 `user_id`/`task`/`provider`/`units`/`estimated_cost_cny`/`idempotency_key`/`created_at`），两表均配置 `ENABLE + FORCE RLS`、`auth.uid() = user_id` 策略、显式 `GRANT SELECT/INSERT/UPDATE/DELETE TO authenticated` 与 `REVOKE TRUNCATE, REFERENCES, TRIGGER`。
+- [dataLayer.test.ts](file:///home/hatch/workspace/cosmo-3/src/lib/__tests__/dataLayer.test.ts)：新增 4 个 Data Layer 单元测试（CRUD + `ocr_status`/`error_reason_source` 持久化、练习记录 `grade_source`/`verification_level` 与复练推进、筛选与到期复练、争议标记与云端门禁校验）。
+- [phase2a-flow.spec.ts](file:///home/hatch/workspace/cosmo-3/e2e/phase2a-flow.spec.ts)：新增 390×844 手机端 Playwright E2E 用例，覆盖 Core OCR 未接入降级 + 公式快捷栏 + 「用户已确认」 + 本地规则诊断标注与修改、Lab 规则变式 + A/B/C 徽章 + C 级常驻提示条与疑似有误标记 + `uncertain` 自评对照路径（`self_checked_fallback`）+ 原模拟模板切换、Knowledge 薄弱考点纯本地统计及零横向溢出。
+
+**修改文件：**
+- [storage.ts](file:///home/hatch/workspace/cosmo-3/src/lib/storage.ts)：向后兼容扩展 `CreateProblemInput`（可选 `ocr_status`/`ocr_raw`/`error_reason_source`）、`updateWrongProblem` 及 `RecordAttemptInput`（可选 `grade_source`/`verification_level`）。
+- [App.tsx](file:///home/hatch/workspace/cosmo-3/src/App.tsx)：通过 `createLocalDataLayer()` 与 `AiGateway` 驱动错题/练习操作，最小化接入各页面。
+- [Badges.tsx](file:///home/hatch/workspace/cosmo-3/src/components/Badges.tsx)：增强 `VerificationBadge`（A 级仅在 SymPy 真实返回 `passed` 且未降级时显示「SymPy 表达式已验算」，未连接时显示「验算服务未连接·未验证」；B 级显示「规则已核查（非完全符号证明）」；C 级显示「未经自动验算，请人工复核」），新增 `OcrStatusBadge`（「用户已确认」/「手动录入」，不含「识别正确」）与 `ErrorReasonSourceBadge`（「本地规则诊断·非AI」/「用户已编辑」）。
+- [CorePage.tsx](file:///home/hatch/workspace/cosmo-3/src/pages/CorePage.tsx)：上传图片后走 `AiGateway('ocr')` 展示「OCR 服务未接入」诚实提示与降级手动录入（保留原图对照）及「用户已确认」核对勾选；题面区新增 12 个数学符号快捷插入按钮与风险提示；保存及预览走 `AiGateway('diagnose')` 给出建议错因（标注「本地规则诊断·非AI」+ 置信度，用户可随时覆盖并正确区分 `error_reason_source`）。
+- [LabPage.tsx](file:///home/hatch/workspace/cosmo-3/src/pages/LabPage.tsx)：默认走 `AiGateway('generate_variant')` 规则生成（标注「规则生成·非AI模型」）并走 `AiGateway('verify')` 渲染真实 A/B/C 验证徽章与 C 级常驻提示条 + 标记疑似有误按钮；新增答案提交走 `AiGateway('grade')`，服务不可达或 `uncertain` 时不判错、进入 `self_checked_fallback` 自评对照闭环；保留 Phase 1 原模拟模板切换入口且标注不变。
+- [KnowledgePage.tsx](file:///home/hatch/workspace/cosmo-3/src/pages/KnowledgePage.tsx)：新增「考点关联与薄弱点分析」小节（基于现有 mastery 状态筛选「学习中 / 待巩固」考点、附可靠性说明及同章关联节点，明确标注「纯本地统计 · 非AI分析」），详情区补充展示 `ocr_status` 与 `error_reason_source` 徽章。
+- [app.css](file:///home/hatch/workspace/cosmo-3/src/styles/app.css)：补充 Phase 2A 新增组件样式并保持 390×844 手机视口零横向溢出。
+
+---
+
+### 命令执行结果与测试数
+
+| 命令 | 结果 | 详情 |
+| :--- | :--- | :--- |
+| `npm run build` | 通过（exit 0） | `tsc -b && vite build` 成功产出 `dist/`（9.46s） |
+| `npm test` | 通过（exit 0） | **7 个测试文件，46 / 46 单测通过**（原有 42 个全部不回归 + 新增 `dataLayer.test.ts` 4 个） |
+| `npm run test:e2e` | 通过（exit 0） | **2 / 2 Playwright E2E 通过**（390×844：`mobile-core-flow.spec.ts` 16.3s + `phase2a-flow.spec.ts` 5.7s） |
+| 本地 PGlite SQL 校验（`0003_phase2a.proposed.sql`） | 通过（exit 0） | 在本地内存 PGlite 上验证 `0001 + 0002 + 0003.proposed`：两新表均 `rls_enabled=true`、`rls_forced=true`，8 条策略与 `authenticated` 表级 GRANT 均生效（未触碰云端） |
+
+**约束核查：**
+- `supabase/migrations/` 下 `0001_init.sql` 与 `0002_grants.sql` 未作任何修改；COSMO 2.0 未修改。
+- `src/` 中零第三方 API Key、零 `service_role`、零「识别正确」或「100% 正确」虚标文案。

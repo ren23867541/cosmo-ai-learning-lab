@@ -1,22 +1,7 @@
-# Dependencies & build outputs
 node_modules/
 dist/
-
-# Environment variables: block .env and ALL .env.* variants, explicitly preserve .env.example
 .env
-.env.*
-!.env.example
-
-# Logs & OS metadata
+.env.local
+.env.*.local
 *.log
 .DS_Store
-
-# Python bytecode & cache (prevents embedded local absolute paths from entering Git)
-**/__pycache__/
-*.pyc
-*.pyo
-
-# Test artifacts & TypeScript incremental build caches
-test-results/
-playwright-report/
-*.tsbuildinfo

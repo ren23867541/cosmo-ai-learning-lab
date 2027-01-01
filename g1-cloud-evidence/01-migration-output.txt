@@ -1,0 +1,16 @@
+PRE public tables: (none)
+MIGRATION 0001_init.sql executed OK in 792 ms, bytes 20832
+STORAGE bucket+policies SQL executed OK in 321 ms
+TABLE attempts rls=true forced=true policies=4
+TABLE knowledge_nodes rls=true forced=true policies=1
+TABLE profiles rls=true forced=true policies=4
+TABLE user_knowledge_states rls=true forced=true policies=4
+TABLE variants rls=true forced=true policies=4
+TABLE wrong_problems rls=true forced=true policies=4
+SEED knowledge_nodes: 17 fallback: 1
+BUCKET {"id":"problem-images","public":false,"file_size_limit":"5242880","allowed_mime_types":["image/jpeg","image/png","image/webp"]}
+STORAGE POLICY storage_problem_images_delete_own DELETE
+STORAGE POLICY storage_problem_images_insert_own INSERT
+STORAGE POLICY storage_problem_images_select_own SELECT
+STORAGE POLICY storage_problem_images_update_own UPDATE
+PG VERSION PostgreSQL 17.12 on x86_64-pc-linux-gnu, compiled by gcc (GC

@@ -30,7 +30,7 @@
     "fallback_level": "L1",
     "provider_name": "l1_backup",
     "honest_label": "外部模型服务 (l1_backup)",
-    "latency_ms": 26,
+    "latency_ms": 72,
     "usage": {
       "units": 1,
       "estimated_cost_cny": 0.01
@@ -72,7 +72,7 @@
     "fallback_level": "L2",
     "provider_name": "local_deterministic_provider",
     "honest_label": "本地规则诊断·非AI",
-    "latency_ms": 0,
+    "latency_ms": 7,
     "usage": {
       "units": 1,
       "estimated_cost_cny": 0

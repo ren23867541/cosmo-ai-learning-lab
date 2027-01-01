@@ -1,11 +1,11 @@
 {
-  "passed": 9,
-  "failed": 0,
+  "passed": 4,
+  "failed": 5,
   "results": [
     {
       "name": "0003 alone FAILS on fresh DB (depends on 0001 enums/tables)",
       "pass": true,
-      "detail": "type \"public.verification_level_enum\" does not exist"
+      "detail": "syntax error at or near \"status\""
     },
     {
       "name": "0001 executes",
@@ -19,33 +19,33 @@
     },
     {
       "name": "0003 proposed executes after 0001+0002 (local only, NOT cloud)",
-      "pass": true,
-      "detail": "variant_verifications + ai_usage_ledger created"
+      "pass": false,
+      "detail": "syntax error at or near \"status\""
     },
     {
       "name": "8 tables FORCE RLS, 29 policies total (21 + 8 new)",
-      "pass": true,
-      "detail": "8/29"
+      "pass": false,
+      "detail": "forced tables: expected 8, got 6"
     },
     {
       "name": "grant matrix: authenticated 29 rows (21 old + 8 new), anon still taxonomy-only",
-      "pass": true,
-      "detail": "authenticated 29, anon taxonomy SELECT only"
+      "pass": false,
+      "detail": "authenticated grants: expected 29, got 21"
     },
     {
       "name": "dual-account RLS on new tables: B cannot read A rows",
-      "pass": true,
-      "detail": "A=1, B=0/0, B delete=0"
+      "pass": false,
+      "detail": "relation \"public.ai_usage_ledger\" does not exist"
     },
     {
       "name": "0002 idempotent re-run after 0003 (no conflict, grants intact)",
-      "pass": true,
-      "detail": "still 29"
+      "pass": false,
+      "detail": "grants after 0002 re-run: expected 29, got 21"
     },
     {
       "name": "0003 re-run behaviour recorded (create policy not idempotent)",
       "pass": true,
-      "detail": "re-run succeeded (idempotent)"
+      "detail": "re-run fails as expected for a one-shot migration: syntax error at or near \"status\""
     }
   ]
 }

@@ -11,12 +11,14 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:rls": "node scripts/g1/rls-test.mjs",
+    "test:kg-rls": "node scripts/kg/rls-kg-test.mjs",
     "test:backup": "node scripts/g1/backup-restore-drill.mjs",
     "test:sympy": "python3 -m unittest discover -s server -p 'test_*.py' -v",
     "serve:sympy": "python3 server/sympy_service.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
+    "echarts": "^6.1.0",
     "katex": "^0.19.1",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",

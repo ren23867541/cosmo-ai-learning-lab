@@ -1,0 +1,11 @@
+
+> cosmo-3-phase1@0.1.0 test:e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ✓  1 [mobile-chromium] › e2e/mobile-core-flow.spec.ts:11:1 › COSMO 3.0 mobile core flow: Home -> Core (LaTeX) -> Knowledge (.katex) -> Lab (self-grade & review state) (14.5s)
+  ✓  2 [mobile-chromium] › e2e/phase2a-flow.spec.ts:7:1 › Phase 2A Module D mobile flow (390x844): Core OCR fallback & rule diagnosis -> Lab A/B/C badges & uncertain fallback -> Knowledge weak-node stats (1.9s)
+
+  2 passed (18.3s)

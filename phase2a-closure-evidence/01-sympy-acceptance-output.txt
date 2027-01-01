@@ -1,0 +1,43 @@
+INVALID wrong-derivative-coeff: http=200 status=failed intercepted=True
+INVALID wrong-derivative-sign: http=200 status=failed intercepted=True
+INVALID wrong-derivative-chain: http=200 status=failed intercepted=True
+INVALID wrong-derivative-quotient: http=200 status=failed intercepted=True
+INVALID wrong-derivative-point: http=200 status=failed intercepted=True
+INVALID wrong-equivalence-expand: http=200 status=failed intercepted=True
+INVALID wrong-equivalence-trig: http=200 status=failed intercepted=True
+INVALID wrong-equivalence-radical: http=200 status=failed intercepted=True
+INVALID wrong-equation-missing-root: http=200 status=failed intercepted=True
+INVALID wrong-equation-extra-root: http=200 status=failed intercepted=True
+INVALID wrong-equation-sign: http=200 status=failed intercepted=True
+INVALID wrong-sequence-sum: http=200 status=failed intercepted=True
+INVALID wrong-sequence-sum-coeff: http=200 status=failed intercepted=True
+INVALID wrong-numeric-pi: http=200 status=failed intercepted=True
+INVALID wrong-numeric-sqrt2: http=200 status=failed intercepted=True
+INVALID invalid-unsafe-import: http=403 status=failed intercepted=True
+INVALID invalid-unsafe-attr: http=403 status=failed intercepted=True
+INVALID invalid-unsafe-eval: http=403 status=failed intercepted=True
+INVALID invalid-too-long: http=400 status=failed intercepted=True
+INVALID invalid-unparseable-expr: http=200 status=uncertain intercepted=True
+INVALID invalid-unparseable-expected: http=200 status=uncertain intercepted=True
+INVALID invalid-unknown-task: http=200 status=uncertain intercepted=True
+INVALID invalid-empty-expr: http=200 status=uncertain intercepted=True
+INVALID wrong-derivative-power: http=200 status=failed intercepted=True
+{
+  "invalid_variants_total": 24,
+  "invalid_intercepted": 24,
+  "invalid_intercept_rate": 1.0,
+  "eq_correct": 50,
+  "eq_incorrect": 0,
+  "eq_uncertain": 0,
+  "ne_correct": 0,
+  "ne_incorrect": 50,
+  "ne_uncertain": 0,
+  "unp_uncertain": 10,
+  "unp_incorrect": 0,
+  "unp_correct": 0,
+  "equivalent_correct_rate": 1.0,
+  "nonequivalent_incorrect_rate": 1.0,
+  "certain_accuracy": 1.0,
+  "uncertain_rate_decidable": 0.0,
+  "unparseable_uncertain_rate": 1.0
+}

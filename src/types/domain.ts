@@ -168,12 +168,78 @@ export interface UserKnowledgeState {
   updated_at: string;
 }
 
+export type KnowledgeRelationType = 'prerequisite' | 'related' | 'confusable';
+
+export interface KnowledgeRelation {
+  id: string;
+  user_id: string | null;
+  source_node_id: string;
+  target_node_id: string;
+  relation_type: KnowledgeRelationType;
+  weight: number;
+  rationale: string;
+  is_system: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export type ProblemLinkRole = 'primary' | 'secondary' | 'prerequisite_gap';
+
+export interface ProblemKnowledgeLink {
+  id: string;
+  user_id: string;
+  problem_id: string;
+  knowledge_node_id: string;
+  link_role: ProblemLinkRole;
+  note: string;
+  created_at: string;
+  /** True when auto-derived from WrongProblem.knowledge_node_id */
+  is_derived_primary?: boolean;
+}
+
+export interface KnowledgeGraphNodeSnapshot {
+  node: KnowledgeNode;
+  state: UserKnowledgeState;
+  primaryProblemIds: string[];
+  secondaryProblemIds: string[];
+  prerequisiteGapProblemIds: string[];
+  linkedProblemIds: string[];
+  linkedProblemCount: number;
+  dueProblemCount: number;
+  incomingRelationCount: number;
+  outgoingRelationCount: number;
+  weakPrerequisiteIds: string[];
+  isWeakRoot: boolean;
+  layoutX: number;
+  layoutY: number;
+}
+
+export interface KnowledgeGraphSnapshot {
+  nodes: KnowledgeGraphNodeSnapshot[];
+  relations: KnowledgeRelation[];
+  links: ProblemKnowledgeLink[];
+  summary: {
+    totalNodes: number;
+    masteredCount: number;
+    consolidatingCount: number;
+    learningCount: number;
+    unassessedCount: number;
+    totalRelations: number;
+    customRelationCount: number;
+    linkedProblemCount: number;
+    secondaryLinkCount: number;
+    weakRootNodeIds: string[];
+  };
+}
+
 export interface CosmoStoreData {
   schema_version: 'cosmo-3-phase1-v1';
   profile: UserProfile;
   wrong_problems: WrongProblem[];
   attempts: PracticeAttempt[];
   disputed_variant_ids: string[];
+  custom_relations?: KnowledgeRelation[];
+  problem_knowledge_links?: ProblemKnowledgeLink[];
   updated_at: string;
 }
 

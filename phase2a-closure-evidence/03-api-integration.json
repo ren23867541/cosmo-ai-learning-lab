@@ -17,7 +17,7 @@
     "fallback_level": "L2",
     "provider_name": "local_deterministic_provider",
     "honest_label": "未接入外部OCR·降级手动录入（不编造文本）",
-    "latency_ms": 1,
+    "latency_ms": 0,
     "usage": {
       "units": 0,
       "estimated_cost_cny": 0
@@ -65,7 +65,7 @@
     "fallback_level": "L2",
     "provider_name": "local_deterministic_provider",
     "honest_label": "本地规则诊断·非AI",
-    "latency_ms": 3,
+    "latency_ms": 2,
     "usage": {
       "units": 1,
       "estimated_cost_cny": 0
@@ -174,7 +174,7 @@
           "computed_target": "3*x**2 + 4*x - 5",
           "expected_parsed": "3*x**2 + 4*x - 5"
         },
-        "latency_ms": 1318.89,
+        "latency_ms": 1601.51,
         "error_code": null
       },
       "source": "local_deterministic",
@@ -183,7 +183,7 @@
       "fallback_level": "L0",
       "provider_name": "sympy_local_service",
       "honest_label": "本地 SymPy 符号引擎",
-      "latency_ms": 1395,
+      "latency_ms": 1618,
       "usage": {
         "units": 1,
         "estimated_cost_cny": 0
@@ -225,7 +225,7 @@
           "computed_target": "3*x**2 + 4*x - 5",
           "expected_parsed": "3*x**2 + 2*x - 5"
         },
-        "latency_ms": 777.13,
+        "latency_ms": 820.46,
         "error_code": null
       },
       "source": "local_deterministic",
@@ -234,7 +234,7 @@
       "fallback_level": "L0",
       "provider_name": "sympy_local_service",
       "honest_label": "本地 SymPy 符号引擎",
-      "latency_ms": 784,
+      "latency_ms": 827,
       "usage": {
         "units": 1,
         "estimated_cost_cny": 0
@@ -277,7 +277,7 @@
             "expected_domain": "constant_real"
           }
         },
-        "latency_ms": 691.27,
+        "latency_ms": 729.12,
         "error_code": null,
         "feedback": "SymPy 符号判题确认等价正确。",
         "fallback_self_check_required": false
@@ -288,7 +288,7 @@
       "fallback_level": "L0",
       "provider_name": "sympy_local_service",
       "honest_label": "本地 SymPy 符号引擎",
-      "latency_ms": 698,
+      "latency_ms": 785,
       "usage": {
         "units": 1,
         "estimated_cost_cny": 0
@@ -333,7 +333,7 @@
             "expected_domain": "constant_real"
           }
         },
-        "latency_ms": 603.55,
+        "latency_ms": 868.61,
         "error_code": null,
         "feedback": "SymPy 符号判题确认与参考答案不等价。",
         "fallback_self_check_required": false
@@ -344,7 +344,7 @@
       "fallback_level": "L0",
       "provider_name": "sympy_local_service",
       "honest_label": "本地 SymPy 符号引擎",
-      "latency_ms": 608,
+      "latency_ms": 875,
       "usage": {
         "units": 1,
         "estimated_cost_cny": 0
@@ -368,7 +368,7 @@
           "parse_error": "Expression contains unsupported non-ASCII characters",
           "student_raw": "根号六"
         },
-        "latency_ms": 223.22,
+        "latency_ms": 311.77,
         "error_code": "PARSE_ERROR",
         "feedback": "无法确认表达式等价性（uncertain），系统不判错，请对照解析自评。",
         "fallback_self_check_required": true
@@ -379,7 +379,7 @@
       "fallback_level": "L0",
       "provider_name": "sympy_local_service",
       "honest_label": "本地 SymPy 符号引擎",
-      "latency_ms": 282,
+      "latency_ms": 317,
       "usage": {
         "units": 1,
         "estimated_cost_cny": 0
@@ -403,9 +403,9 @@
     },
     "ledger": [
       {
-        "id": "ledger-1798715377843-1",
-        "timestamp": "2026-12-31T11:09:37.843Z",
-        "date": "2026-12-31",
+        "id": "ledger-1798807219120-1",
+        "timestamp": "2027-01-01T12:40:19.120Z",
+        "date": "2027-01-01",
         "user_id": "anonymous",
         "idempotency_key": "closure-quota-1",
         "task": "diagnose",

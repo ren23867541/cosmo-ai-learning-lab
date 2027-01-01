@@ -1,0 +1,22 @@
+========================================================================
+COSMO 3.0 G1 follow-up: fresh-env migration 0001+0002 verification
+Timestamp: 2026-12-20T06:42:52.603Z
+PostgreSQL: PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+========================================================================
+[PASS] 0001_init.sql executes on fresh DB — 19090 bytes
+[PASS] 6 tables ENABLE+FORCE RLS, 21 policies, 17 taxonomy rows — 6/21/17
+[PASS] DEFECT REPRODUCED pre-0002: authenticated SELECT wrong_problems = permission denied — permission denied for table wrong_problems
+[PASS] DEFECT REPRODUCED pre-0002: anon SELECT knowledge_nodes = permission denied — permission denied for table knowledge_nodes
+[PASS] 0002_grants.sql executes — 1061 bytes
+[PASS] grant matrix: anon only knowledge_nodes SELECT — knowledge_nodes:SELECT only
+[PASS] grant matrix: authenticated CRUD x5 user tables + taxonomy SELECT, no TRUNCATE/REFERENCES/TRIGGER — 21 grants, 0 dangerous
+[PASS] 0002 idempotent re-run succeeds (cloud re-apply safe) — second run ok
+[PASS] A inserts own profile + wrong_problem — inserted
+[PASS] A reads own wrong_problem = 1 — 1 row
+[PASS] B reads A wrong_problems/profiles = 0/0 — 0/0
+[PASS] B update/delete A wrong_problem = 0 rows, data intact — 0/0, intact
+[PASS] B forged user_id=A insert rejected by RLS — RLS rejected
+[PASS] anon taxonomy SELECT = 17, anon wrong_problems = permission denied (no grant) — 17 + denied
+[PASS] B inserts own profile (not locked out) — ok
+========================================================================
+RESULT: 15 passed, 0 failed

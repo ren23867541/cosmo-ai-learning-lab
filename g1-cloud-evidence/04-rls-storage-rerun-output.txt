@@ -1,0 +1,31 @@
+PASS auth login a real JWT http=200 jwt_len=786 user=4f533673…
+PASS auth login b real JWT http=200 jwt_len=786 user=d0a63085…
+PASS A insert own profile http=201
+PASS A insert own wrong_problem http=201
+PASS A insert own variant http=201
+PASS A insert own attempt http=201
+PASS A insert own knowledge_state http=201
+PASS B read A profiles = 0 rows http=200 rows=0
+PASS B read A wrong_problems = 0 rows http=200 rows=0
+PASS B read A variants = 0 rows http=200 rows=0
+PASS B read A attempts = 0 rows http=200 rows=0
+PASS B read A user_knowledge_states = 0 rows http=200 rows=0
+PASS B update A wrong_problem = 0 rows http=200 rows=0
+PASS B delete A wrong_problem = 0 rows http=200 rows=0
+PASS A problem intact after B attempts rows=1
+PASS B forged user_id=A insert rejected http=403 {"code":"42501","details":null,"hint":null,"message":"new row violates row-level
+PASS anon read wrong_problems = 0 rows http=401 rows=undefined
+PASS anon insert rejected http=401
+PASS anon read knowledge_nodes taxonomy = 17 (intended read-all) http=200 rows=17
+PASS B insert own profile http=201
+PASS A upload own folder http=200 {"Key":"problem-images/4f533673-d3be-40e2-9a0d-ce170c78988b/56b3d9bf-6297-4ef2-86a9-326251562499/g1-test.jpg","Id":"7e002984-c43c-4f00-9c8d-fd9ff8537f16","versi
+PASS A download own object http=200
+PASS B download A object denied http=400
+PASS anon download A object denied http=400
+PASS B upload into A folder denied http=400
+PASS B sign URL for A object denied http=400
+PASS A sign URL own object (TTL 900) http=200
+PASS B delete A object ineffective b_delete_http=400 a_download_http=200
+PASS A delete own object (cleanup) http=200
+SUMMARY pass=29 fail=0 total=29
+test users kept (fictional): cosmo-g1-a-b349c294@example.com cosmo-g1-b-b349c294@example.com

@@ -1,0 +1,44 @@
+$ npx vitest run src/lib/__tests__/mathRender.test.ts src/lib/__tests__/katex-closure.test.ts --reporter=verbose
+
+ RUN  v3.2.7 /home/hatch/workspace/cosmo-3
+
+ ✓ src/lib/__tests__/mathRender.test.ts > KaTeX Math Renderer (renderMathText) > keeps plain text without formulas intact and HTML-escaped 2ms
+ ✓ src/lib/__tests__/mathRender.test.ts > KaTeX Math Renderer (renderMathText) > renders inline ($...$) and block ($$...$$) LaTeX formulas into KaTeX HTML 13ms
+ ✓ src/lib/__tests__/mathRender.test.ts > KaTeX Math Renderer (renderMathText) > preserves escaped dollar signs \$ as literal characters and supports inequalities like $a<x<b$ 1ms
+ ✓ src/lib/__tests__/mathRender.test.ts > KaTeX Math Renderer (renderMathText) > handles 12+ categories of malformed, DoS, and XSS inputs without throwing or leaking executable HTML 23ms
+ ✓ src/lib/__tests__/mathRender.test.ts > KaTeX Math Renderer (renderMathText) > escapes raw XSS HTML tags in plain text outside formulas 1ms
+ ✓ src/lib/__tests__/mathRender.test.ts > KaTeX Math Renderer (renderMathText) > handles null, undefined, and empty strings safely 0ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 常见高中数学公式 > 1. 渲染导数与复合函数求导公式 15ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 常见高中数学公式 > 2. 渲染三角恒等式（和差角与二倍角公式） 3ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 常见高中数学公式 > 3. 渲染数列求和（等差/等比与裂项相消求和） 6ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 常见高中数学公式 > 4. 渲染圆锥曲线标准方程与离心率公式 3ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 常见高中数学公式 > 5. 渲染一元二次方程判别式、求根公式与韦达定理 5ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 常见高中数学公式 > 6. 渲染极限、定积分与基本不等式 3ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 分数、根式与上下标 > 7. 渲染繁分数与 dfrac/tfrac 混合分式 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 分数、根式与上下标 > 8. 渲染多次根式与嵌套根号 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 分数、根式与上下标 > 9. 渲染复合上下标与二项式定理组合数 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 分数、根式与上下标 > 10. 渲染连乘符号与上下标极值约束 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 分数、根式与上下标 > 11. 渲染向量、绝对值与数集上下标 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 多行公式与矩阵 > 12. 渲染 aligned 多行对齐推导公式 46ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 多行公式与矩阵 > 13. 渲染 cases 分段函数公式 3ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 多行公式与矩阵 > 14. 渲染 pmatrix 圆括号旋转矩阵乘法 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 多行公式与矩阵 > 15. 渲染 bmatrix 方括号矩阵与 vmatrix 行列式 3ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 多行公式与矩阵 > 16. 畸形多行/矩阵环境不匹配时优雅降级且不抛错 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 中英混排与公式混排 > 17. 渲染中文题干、英文定理名与多个行内公式混排 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 中英混排与公式混排 > 18. 渲染中英文说明与行内/块级公式交替出现的完整解答段 4ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 中英混排与公式混排 > 19. 渲染公式内 \text 中英混排及外部转义符号 \$、&、< 3ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 中英混排与公式混排 > 20. 中英混排段落中部分公式损坏时仅降级错误片段，保留其余正常公式 1ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 边界长度与嵌套输入 > 21. 渲染 12 层深层嵌套连分数不抛错且输出 KaTeX HTML 2ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 边界长度与嵌套输入 > 22. 渲染 80 层极端深层嵌套分数安全执行（成功或降级均不抛错） 13ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 边界长度与嵌套输入 > 23. 恰好等于 MAX_MATH_EXPR_LENGTH 的合法长表达式可正常渲染 67ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 边界长度与嵌套输入 > 24. 超过 MAX_MATH_EXPR_LENGTH 1 字符时触发超限降级且不抛错 1ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 边界长度与嵌套输入 > 25. 总输入长度恰好等于与超过 MAX_INPUT_LENGTH 时的边界行为 5ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 边界长度与嵌套输入 > 26. 空字符串、纯空白文本与仅含空白的公式分隔符边界处理 1ms
+ ✓ src/lib/__tests__/katex-closure.test.ts > Phase 2A Closure #6 - KaTeX 补充测试 > 边界长度与嵌套输入 > 27. 公式段数量恰好等于与超过 MAX_MATH_SEGMENTS 时的边界处理 10ms
+
+ Test Files  2 passed (2)
+      Tests  33 passed (33)
+   Start at  07:01:28
+   Duration  1.20s (transform 312ms, setup 0ms, collect 521ms, tests 253ms, environment 3ms, prepare 350ms)
+
+EXIT_CODE=0
