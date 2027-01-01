@@ -12,14 +12,14 @@
   color-scheme: dark;
 
   /* Core Canvas & Frosted Glass Surfaces */
-  --bg-base: #050811;
-  --bg-canvas: #070b16;
-  --glass-panel: rgba(13, 21, 38, 0.64);
-  --glass-panel-strong: rgba(11, 18, 33, 0.84);
-  --glass-elevated: rgba(20, 31, 54, 0.56);
-  --glass-elevated-hover: rgba(26, 40, 68, 0.72);
-  --glass-input: rgba(6, 11, 22, 0.72);
-  --glass-sidebar: rgba(8, 13, 26, 0.76);
+  --bg-base: #040710;
+  --bg-canvas: #060a16;
+  --glass-panel: rgba(11, 18, 34, 0.58);
+  --glass-panel-strong: rgba(10, 16, 30, 0.8);
+  --glass-elevated: rgba(18, 28, 50, 0.52);
+  --glass-elevated-hover: rgba(24, 38, 66, 0.68);
+  --glass-input: rgba(5, 10, 20, 0.72);
+  --glass-sidebar: rgba(7, 12, 24, 0.7);
 
   /* Hairline Borders & Specular Highlights */
   --border-subtle: rgba(145, 185, 209, 0.14);
@@ -169,7 +169,10 @@ select option {
   max-width: 100vw;
   overflow-x: hidden;
   background:
-    linear-gradient(180deg, #060a15 0%, #050811 55%, #070b18 100%);
+    radial-gradient(ellipse 90% 65% at 15% 10%, rgba(16, 34, 66, 0.42), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 88% 18%, rgba(36, 26, 78, 0.36), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 50% 95%, rgba(12, 46, 56, 0.28), transparent 60%),
+    linear-gradient(180deg, #040710 0%, #050813 52%, #060a18 100%);
 }
 
 .ambient-backdrop {
@@ -180,31 +183,184 @@ select option {
   overflow: hidden;
 }
 
+/* ============================================================================
+   MINGYUE.CV Premium Nebula Starfield (App Backdrop & Knowledge Graph Stage)
+   ============================================================================ */
+.nebula-starfield {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.nebula-starfield-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.nebula-veil {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+.nebula-starfield-app .nebula-veil-primary {
+  width: 68vmax;
+  height: 46vmax;
+  top: -16vmax;
+  left: -10vmax;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(30, 64, 175, 0.08) 44%,
+    transparent 74%
+  );
+  filter: blur(78px);
+  animation: nebulaDriftA 34s ease-in-out infinite alternate;
+}
+
+.nebula-starfield-app .nebula-veil-secondary {
+  width: 62vmax;
+  height: 48vmax;
+  top: -8vmax;
+  right: -14vmax;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(99, 102, 241, 0.17) 0%,
+    rgba(124, 58, 237, 0.09) 42%,
+    transparent 74%
+  );
+  filter: blur(84px);
+  animation: nebulaDriftB 40s ease-in-out infinite alternate;
+}
+
+.nebula-starfield-app .nebula-veil-aurora {
+  width: 58vmax;
+  height: 36vmax;
+  bottom: -16vmax;
+  left: 24%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(71, 213, 192, 0.12) 0%,
+    rgba(145, 185, 209, 0.06) 46%,
+    transparent 74%
+  );
+  filter: blur(82px);
+  animation: nebulaPulse 28s ease-in-out infinite alternate;
+}
+
+.nebula-starfield-graph .nebula-veil-primary {
+  width: 78%;
+  height: 74%;
+  top: -22%;
+  left: -14%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(59, 130, 246, 0.1) 46%,
+    transparent 74%
+  );
+  filter: blur(52px);
+  animation: nebulaDriftA 26s ease-in-out infinite alternate;
+}
+
+.nebula-starfield-graph .nebula-veil-secondary {
+  width: 76%;
+  height: 76%;
+  bottom: -24%;
+  right: -12%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(99, 102, 241, 0.24) 0%,
+    rgba(124, 58, 237, 0.12) 44%,
+    transparent 74%
+  );
+  filter: blur(56px);
+  animation: nebulaDriftB 31s ease-in-out infinite alternate;
+}
+
+.nebula-starfield-graph .nebula-veil-aurora {
+  width: 64%;
+  height: 52%;
+  top: 18%;
+  left: 22%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(71, 213, 192, 0.13) 0%,
+    rgba(145, 185, 209, 0.07) 48%,
+    transparent 76%
+  );
+  filter: blur(48px);
+  transform: rotate(-18deg);
+  animation: nebulaPulse 22s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(3.5%, 2.5%, 0) scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes nebulaDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(-3.5%, 3%, 0) scale(0.97);
+    opacity: 0.98;
+  }
+}
+
+@keyframes nebulaPulse {
+  0% {
+    transform: translate3d(-1.5%, 1%, 0) rotate(-18deg) scale(0.96);
+    opacity: 0.74;
+  }
+  100% {
+    transform: translate3d(2%, -1.5%, 0) rotate(-14deg) scale(1.06);
+    opacity: 1;
+  }
+}
+
 /* Architectural dot-grid backdrop inspired by mingyue.cv */
 .ambient-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(145, 185, 209, 0.14) 0.85px, transparent 0.85px);
+  z-index: 1;
+  background-image: radial-gradient(rgba(145, 185, 209, 0.11) 0.8px, transparent 0.8px);
   background-size: 28px 28px;
   mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.78) 0%,
-    rgba(0, 0, 0, 0.32) 52%,
-    rgba(0, 0, 0, 0.55) 100%
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0.24) 52%,
+    rgba(0, 0, 0, 0.45) 100%
   );
   -webkit-mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.78) 0%,
-    rgba(0, 0, 0, 0.32) 52%,
-    rgba(0, 0, 0, 0.55) 100%
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0.24) 52%,
+    rgba(0, 0, 0, 0.45) 100%
   );
 }
 
 .ambient-orb {
   position: absolute;
+  z-index: 0;
   border-radius: 50%;
   filter: blur(95px);
-  opacity: 0.46;
+  opacity: 0.36;
 }
 
 .ambient-orb-1 {
@@ -2930,26 +3086,70 @@ select option {
 .kg-canvas-shell {
   position: relative;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-mid);
-  background:
-    radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.08), transparent 46%),
-    radial-gradient(circle at 82% 76%, rgba(99, 102, 241, 0.09), transparent 50%),
-    radial-gradient(rgba(145, 185, 209, 0.11) 0.75px, transparent 0.75px),
-    rgba(6, 11, 22, 0.78);
-  background-size: auto, auto, 22px 22px, auto;
+  border: 1px solid rgba(145, 185, 209, 0.28);
+  background: linear-gradient(160deg, #040814 0%, #060c1d 52%, #050814 100%);
   overflow: hidden;
-  box-shadow: var(--specular-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 18px 42px rgba(2, 6, 18, 0.54);
+}
+
+.kg-canvas-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0 24px auto 24px;
+  height: 1px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.45) 35%,
+    rgba(145, 185, 209, 0.55) 50%,
+    rgba(71, 213, 192, 0.42) 68%,
+    transparent 100%
+  );
+}
+
+.kg-canvas-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 85% 65% at 20% 18%, rgba(15, 42, 78, 0.42), transparent 62%),
+    radial-gradient(ellipse 80% 65% at 84% 78%, rgba(44, 30, 94, 0.4), transparent 64%),
+    radial-gradient(rgba(145, 185, 209, 0.08) 0.7px, transparent 0.7px),
+    #040712;
+  background-size: auto, auto, 24px 24px, auto;
+}
+
+/* Subtle observatory inner vignette framing the ECharts constellation */
+.kg-canvas-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 56%,
+    rgba(3, 6, 15, 0.52) 100%
+  );
 }
 
 .kg-echarts-canvas {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 470px;
   max-width: 100%;
+  transition: opacity 220ms ease;
 }
 
 .kg-canvas-empty {
   position: absolute;
   inset: 0;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2961,14 +3161,18 @@ select option {
 }
 
 .kg-legend-bar {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
   flex-wrap: wrap;
   padding: 8px 12px;
-  border-top: 1px solid var(--border-subtle);
-  background: rgba(7, 12, 25, 0.72);
+  border-top: 1px solid rgba(145, 185, 209, 0.16);
+  background: rgba(6, 11, 24, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-size: 0.74rem;
   color: var(--text-secondary);
 }
@@ -3364,6 +3568,262 @@ select option {
 }
 
 /* ============================================================================
+   Nebula Pattern Customizer Studio & Multi-Scale Semantic Zoom Toolbar
+   ============================================================================ */
+.kg-pattern-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    145deg,
+    rgba(8, 16, 34, 0.78) 0%,
+    rgba(10, 19, 39, 0.68) 100%
+  );
+  border: 1px solid rgba(145, 185, 209, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.kg-pattern-studio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.kg-pattern-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.kg-pattern-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #bae6fd;
+  letter-spacing: 0.02em;
+}
+
+.kg-pattern-status {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.kg-pattern-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.kg-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kg-pattern-preset-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.kg-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(145, 185, 209, 0.22);
+  background: rgba(6, 12, 26, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.kg-preset-chip:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: var(--text-primary);
+}
+
+.kg-preset-chip-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.62);
+  color: #e0f2fe;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
+}
+
+.kg-pattern-text-panel,
+.kg-pattern-image-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kg-pattern-text-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kg-pattern-text-input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.kg-pattern-suggestions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+}
+
+.kg-pattern-image-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.kg-pattern-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: rgba(4, 8, 20, 0.9);
+  border: 1px solid rgba(145, 185, 209, 0.34);
+  flex-shrink: 0;
+}
+
+.kg-inline-slider-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.kg-inline-slider-field input[type='range'] {
+  width: 92px;
+  accent-color: var(--accent);
+}
+
+.kg-pattern-invert-select {
+  width: auto;
+  min-width: 126px;
+  max-width: 100%;
+}
+
+/* Multi-Scale Semantic Zoom Bar inside Graph Shell */
+.kg-zoom-toolbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(145, 185, 209, 0.16);
+  background: rgba(6, 11, 24, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.kg-zoom-stage-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.kg-zoom-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.kg-stage-far {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #c7d2fe;
+}
+
+.kg-stage-fog {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #bae6fd;
+}
+
+.kg-stage-near {
+  background: rgba(71, 213, 192, 0.2);
+  border-color: rgba(71, 213, 192, 0.55);
+  color: #99f6e4;
+}
+
+.kg-zoom-stage-hint {
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.kg-zoom-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.kg-zoom-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(6, 11, 22, 0.72);
+  border: 1px solid var(--border-subtle);
+}
+
+.kg-zoom-slider {
+  width: 96px;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.kg-zoom-value {
+  min-width: 36px;
+  text-align: right;
+  font-size: 0.74rem;
+  font-family: var(--font-display);
+  color: #e0f2fe;
+}
+
+/* ============================================================================
    Responsive Breakpoints — Mobile Glass Shell & Zero Horizontal Overflow
    ============================================================================ */
 @media (max-width: 1024px) {
@@ -3385,6 +3845,28 @@ select option {
 @media (max-width: 768px) {
   .kg-echarts-canvas {
     height: 330px;
+  }
+
+  .kg-pattern-head-right,
+  .kg-zoom-controls-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .kg-zoom-slider-wrap {
+    flex: 1 1 150px;
+    justify-content: space-between;
+  }
+
+  .kg-zoom-slider {
+    flex: 1 1 68px;
+    width: auto;
+    min-width: 60px;
+  }
+
+  .kg-pattern-invert-select {
+    width: 100%;
+    min-width: 0;
   }
 
   .kg-mastery-row,

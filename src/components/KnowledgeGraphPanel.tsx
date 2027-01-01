@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as echarts from 'echarts/core';
 import { GraphChart } from 'echarts/charts';
 import { TooltipComponent } from 'echarts/components';
@@ -10,14 +10,20 @@ import {
   Database,
   Filter,
   GitBranch,
+  Image as ImageIcon,
   Link2,
   Network,
   Play,
   Plus,
   PlusCircle,
   RotateCcw,
+  Sparkles,
   Trash2,
+  Type,
   Unlink,
+  Upload,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import {
   PROBLEM_LINK_ROLE_META,
@@ -35,6 +41,25 @@ import {
   type LinkProblemInput,
 } from '../lib/knowledgeGraph';
 import { MASTERY_STATUS_META, RELIABILITY_META } from '../lib/mastery';
+import {
+  compressImageFileToDataUrl,
+  computeNebulaZoomState,
+  DEFAULT_NEBULA_PATTERN_CONFIG,
+  generatePresetPatternPoints,
+  loadNebulaPatternConfig,
+  NEBULA_PRESET_META,
+  NEBULA_TEXT_SUGGESTIONS,
+  NEBULA_ZOOM_LIMITS,
+  sampleImageUrlPatternPoints,
+  sampleTextPatternPoints,
+  saveNebulaPatternConfig,
+  type KnowledgeParticleAnchor,
+  type NebulaImageInvertMode,
+  type NebulaPatternConfig,
+  type NebulaPatternMode,
+  type NebulaPatternPoint,
+  type NebulaPresetShape,
+} from '../lib/nebulaPatterns';
 import { supabase, supabaseStatus } from '../lib/supabaseClient';
 import {
   inspectSupabaseGraphCapabilities,
@@ -43,7 +68,9 @@ import {
 } from '../lib/supabaseKnowledgeGraph';
 import { MasteryBadge } from './Badges';
 import { MathRenderer } from './MathRenderer';
+import { NebulaStarfield } from './NebulaStarfield';
 import type {
+  KnowledgeGraphNodeSnapshot,
   KnowledgeGraphSnapshot,
   KnowledgeRelationType,
   MasteryStatus,
@@ -73,27 +100,35 @@ interface KnowledgeGraphPanelProps {
 
 const MASTERY_NODE_COLORS: Record<
   MasteryStatus,
-  { fill: string; border: string; glow: string }
+  { core: string; fill: string; deep: string; border: string; glow: string }
 > = {
   mastered: {
+    core: '#99f6e4',
     fill: '#1f7a6e',
+    deep: '#0c3b38',
     border: '#47d5c0',
-    glow: 'rgba(71, 213, 192, 0.52)',
+    glow: 'rgba(71, 213, 192, 0.62)',
   },
   consolidating: {
+    core: '#bae6fd',
     fill: '#155078',
+    deep: '#0a2742',
     border: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.5)',
+    glow: 'rgba(56, 189, 248, 0.6)',
   },
   learning: {
+    core: '#fde68a',
     fill: '#784c14',
+    deep: '#3d2409',
     border: '#f5b041',
-    glow: 'rgba(245, 176, 65, 0.48)',
+    glow: 'rgba(245, 176, 65, 0.56)',
   },
   unassessed: {
+    core: '#cde2f2',
     fill: '#1e2c44',
+    deep: '#0e172a',
     border: '#91b9d1',
-    glow: 'rgba(145, 185, 209, 0.28)',
+    glow: 'rgba(145, 185, 209, 0.36)',
   },
 };
 
@@ -117,6 +152,8 @@ const SHORT_NODE_LABELS: Record<string, string> = {
   'math-other-00': '其他兜底考点',
 };
 
+const NEBULA_PARTICLE_COUNT = 540;
+
 function shortNodeName(nodeId: string, fullName: string): string {
   return SHORT_NODE_LABELS[nodeId] ?? (fullName.length > 9 ? `${fullName.slice(0, 9)}…` : fullName);
 }
@@ -127,6 +164,46 @@ function escapeHtml(text: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function computeFallbackAnchors(
+  nodes: ReadonlyArray<KnowledgeGraphNodeSnapshot>,
+  selectedId: string
+): KnowledgeParticleAnchor[] {
+  if (nodes.length === 0) return [];
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const n of nodes) {
+    if (n.layoutX < minX) minX = n.layoutX;
+    if (n.layoutX > maxX) maxX = n.layoutX;
+    if (n.layoutY < minY) minY = n.layoutY;
+    if (n.layoutY > maxY) maxY = n.layoutY;
+  }
+  const spanX = Math.max(1, maxX - minX);
+  const spanY = Math.max(1, maxY - minY);
+  return nodes.map((item) => ({
+    id: item.node.id,
+    x: nodes.length === 1 ? 0.5 : 0.14 + ((item.layoutX - minX) / spanX) * 0.72,
+    y: nodes.length === 1 ? 0.5 : 0.14 + ((item.layoutY - minY) / spanY) * 0.72,
+    status: item.state.status,
+    linkedProblemCount: item.linkedProblemCount,
+    isSelected: item.node.id === selectedId,
+  }));
+}
+
+interface EChartsGraphSeriesModelLike {
+  coordinateSystem?: {
+    dataToPoint?: (data: number[]) => number[];
+    getZoom?: () => number;
+  };
+  get?: (key: string) => unknown;
+  getGraph?: () => {
+    eachNode?: (
+      cb: (node: { id?: string; getLayout?: () => number[] | null }) => void
+    ) => void;
+  };
 }
 
 export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
@@ -145,6 +222,7 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
 }) => {
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
   const chartInstanceRef = useRef<echarts.ECharts | null>(null);
+  const imageUploadInputRef = useRef<HTMLInputElement | null>(null);
 
   const [layoutMode, setLayoutMode] = useState<GraphLayoutMode>('topology');
   const [chapterFilter, setChapterFilter] = useState<string>('all');
@@ -152,6 +230,27 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
   const [masteryFilter, setMasteryFilter] = useState<MasteryStatus | 'all'>('all');
   const [onlyWithProblems, setOnlyWithProblems] = useState(false);
   const [viewResetTick, setViewResetTick] = useState(0);
+
+  // Multi-scale semantic zoom: Far Nebula Pattern -> Particle Fog -> Individual Knowledge Particles
+  const [zoomLevel, setZoomLevel] = useState<number>(NEBULA_ZOOM_LIMITS.farPreset);
+  const zoomRef = useRef<number>(NEBULA_ZOOM_LIMITS.farPreset);
+  const zoomState = useMemo(() => computeNebulaZoomState(zoomLevel), [zoomLevel]);
+  const showLabelsRef = useRef<boolean>(zoomState.showNodeLabels);
+  showLabelsRef.current = zoomState.showNodeLabels;
+
+  // User customizable Nebula Pattern config (preset shape / custom text / custom image)
+  const [patternConfig, setPatternConfig] = useState<NebulaPatternConfig>(() =>
+    loadNebulaPatternConfig()
+  );
+  const [textDraft, setTextDraft] = useState<string>(() => patternConfig.text);
+  const [patternPoints, setPatternPoints] = useState<NebulaPatternPoint[]>(() =>
+    generatePresetPatternPoints(patternConfig.preset, NEBULA_PARTICLE_COUNT)
+  );
+  const [patternStatusHint, setPatternStatusHint] = useState<string | null>(null);
+  const [patternSampling, setPatternSampling] = useState(false);
+
+  // Live normalized screen coordinates of visible knowledge nodes (synced with ECharts roam)
+  const [knowledgeAnchors, setKnowledgeAnchors] = useState<KnowledgeParticleAnchor[]>([]);
 
   // Add custom relation form state
   const [showAddRelation, setShowAddRelation] = useState(false);
@@ -206,6 +305,9 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
     });
   }, [snapshot.nodes, chapterFilter, masteryFilter, onlyWithProblems]);
 
+  const visibleNodesRef = useRef(visibleNodes);
+  visibleNodesRef.current = visibleNodes;
+
   const visibleNodeIdSet = useMemo(
     () => new Set(visibleNodes.map((n) => n.node.id)),
     [visibleNodes]
@@ -227,6 +329,8 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
   }, [snapshot.nodes, visibleNodes, selectedNodeId]);
 
   const selectedNode = selectedSnapshot.node;
+  const selectedNodeIdRef = useRef(selectedNode.id);
+  selectedNodeIdRef.current = selectedNode.id;
 
   const selectedNeighbors = useMemo(
     () => getNodeNeighbors(selectedNode.id, snapshot.relations),
@@ -238,15 +342,148 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
     [selectedNode.id, problems, snapshot.links]
   );
 
-  // Candidate problems that can be linked to the currently selected node
   const linkableProblems = useMemo(() => {
-    return problems.filter((p) => {
-      if (linkRole === 'primary') {
-        return p.knowledge_node_id !== selectedNode.id;
+    return problems.filter((p) => p.knowledge_node_id !== selectedNode.id);
+  }, [problems, selectedNode.id]);
+
+  // Persist nebula pattern config to localStorage whenever customized
+  useEffect(() => {
+    saveNebulaPatternConfig(patternConfig);
+  }, [patternConfig]);
+
+  // Sample target nebula pattern points whenever pattern mode/preset/text/image settings change
+  useEffect(() => {
+    let cancelled = false;
+
+    if (patternConfig.mode === 'preset') {
+      const pts = generatePresetPatternPoints(patternConfig.preset, NEBULA_PARTICLE_COUNT);
+      setPatternPoints(pts);
+      const presetMeta = NEBULA_PRESET_META.find((m) => m.id === patternConfig.preset);
+      setPatternStatusHint(
+        presetMeta ? `当前星云形态：${presetMeta.label}（${pts.length} 粒子）` : null
+      );
+      setPatternSampling(false);
+      return;
+    }
+
+    if (patternConfig.mode === 'text') {
+      const res = sampleTextPatternPoints(patternConfig.text, NEBULA_PARTICLE_COUNT);
+      setPatternPoints(res.points);
+      setPatternStatusHint(
+        res.usedFallback
+          ? '文字为空或未能采样，已回退为默认星系图案'
+          : `文字粒子星云「${patternConfig.text.trim()}」· ${res.points.length} 粒子`
+      );
+      setPatternSampling(false);
+      return;
+    }
+
+    if (patternConfig.mode === 'image') {
+      if (!patternConfig.imageDataUrl) {
+        setPatternPoints(generatePresetPatternPoints(patternConfig.preset, NEBULA_PARTICLE_COUNT));
+        setPatternStatusHint('请上传任意 PNG / JPG / SVG 图片，将自动采样为星云粒子图案');
+        setPatternSampling(false);
+        return;
       }
-      return p.knowledge_node_id !== selectedNode.id;
-    });
-  }, [problems, selectedNode.id, linkRole]);
+
+      setPatternSampling(true);
+      sampleImageUrlPatternPoints(patternConfig.imageDataUrl, NEBULA_PARTICLE_COUNT, {
+        threshold: patternConfig.imageThreshold,
+        invert: patternConfig.imageInvert,
+        preserveColors: patternConfig.useImageColors,
+      }).then((res) => {
+        if (cancelled) return;
+        setPatternPoints(res.points);
+        setPatternSampling(false);
+        if (res.usedFallback) {
+          setPatternStatusHint('当前阈值未识别到有效像素，请调低阈值或切换反色模式');
+        } else {
+          const bgLabel = res.detectedLightBackground ? '浅色底自动反相' : '暗色/透明底采样';
+          setPatternStatusHint(
+            `图片星云「${patternConfig.imageName ?? '自定义图片'}」· ${bgLabel} · ${res.points.length} 粒子`
+          );
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [patternConfig]);
+
+  // Extract live normalized [0, 1] screen anchors from ECharts so Near View knowledge particles stay locked to nodes
+  const syncAnchorsFromChart = useCallback(() => {
+    const chart = chartInstanceRef.current;
+    const nodes = visibleNodesRef.current;
+    const selId = selectedNodeIdRef.current;
+
+    if (!chart || nodes.length === 0) {
+      setKnowledgeAnchors(computeFallbackAnchors(nodes, selId));
+      return;
+    }
+
+    const width = Math.max(chart.getWidth(), 1);
+    const height = Math.max(chart.getHeight(), 1);
+    const nodeMetaById = new Map(nodes.map((item) => [item.node.id, item]));
+    const extracted: KnowledgeParticleAnchor[] = [];
+
+    try {
+      const model = (
+        chart as unknown as {
+          getModel?: () => { getSeriesByIndex?: (idx: number) => EChartsGraphSeriesModelLike | undefined };
+        }
+      ).getModel?.();
+      const seriesModel = model?.getSeriesByIndex?.(0);
+      const coordSys = seriesModel?.coordinateSystem;
+      const graph = seriesModel?.getGraph?.();
+
+      if (coordSys?.dataToPoint && graph?.eachNode) {
+        graph.eachNode((gNode) => {
+          const nodeId = typeof gNode.id === 'string' ? gNode.id : '';
+          const snap = nodeMetaById.get(nodeId);
+          const layout = gNode.getLayout?.();
+          if (!snap || !Array.isArray(layout) || layout.length < 2) return;
+          const pt = coordSys.dataToPoint?.(layout);
+          if (!Array.isArray(pt) || pt.length < 2 || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) {
+            return;
+          }
+          extracted.push({
+            id: snap.node.id,
+            x: pt[0] / width,
+            y: pt[1] / height,
+            status: snap.state.status,
+            linkedProblemCount: snap.linkedProblemCount,
+            isSelected: snap.node.id === selId,
+          });
+        });
+      }
+    } catch {
+      // Fallback below
+    }
+
+    if (extracted.length > 0) {
+      setKnowledgeAnchors(extracted);
+    } else {
+      setKnowledgeAnchors(computeFallbackAnchors(nodes, selId));
+    }
+  }, []);
+
+  // Apply zoom smoothly from UI controls (Far / Fog / Near buttons, slider, +/-)
+  const applyZoomFromUi = useCallback(
+    (rawZoom: number) => {
+      const clamped = Number(
+        Math.max(NEBULA_ZOOM_LIMITS.min, Math.min(NEBULA_ZOOM_LIMITS.max, rawZoom)).toFixed(2)
+      );
+      zoomRef.current = clamped;
+      setZoomLevel(clamped);
+      const chart = chartInstanceRef.current;
+      if (chart) {
+        chart.setOption({ series: [{ zoom: clamped }] });
+        window.requestAnimationFrame(() => syncAnchorsFromChart());
+      }
+    },
+    [syncAnchorsFromChart]
+  );
 
   // Keep form select defaults valid when selected node changes
   useEffect(() => {
@@ -264,7 +501,7 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
     }
   }, [linkableProblems, linkProblemId]);
 
-  // Initialize ECharts instance once and handle responsive resizing
+  // Initialize ECharts instance once and wire click + live graphroam zoom/pan sync
   useEffect(() => {
     const el = chartContainerRef.current;
     if (!el) return;
@@ -279,24 +516,74 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
     };
     chart.on('click', handleClick as never);
 
+    let roamRaf: number | null = null;
+    const handleGraphRoam = (params: { zoom?: number }) => {
+      if (roamRaf !== null) return;
+      roamRaf = window.requestAnimationFrame(() => {
+        roamRaf = null;
+        try {
+          const model = (
+            chart as unknown as {
+              getModel?: () => { getSeriesByIndex?: (idx: number) => EChartsGraphSeriesModelLike | undefined };
+            }
+          ).getModel?.();
+          const seriesModel = model?.getSeriesByIndex?.(0);
+          const coordZoom = seriesModel?.coordinateSystem?.getZoom?.();
+          const optionZoom = seriesModel?.get?.('zoom');
+          let nextZoom =
+            typeof coordZoom === 'number' && Number.isFinite(coordZoom)
+              ? coordZoom
+              : typeof optionZoom === 'number' && Number.isFinite(optionZoom)
+                ? optionZoom
+                : typeof params.zoom === 'number' && Number.isFinite(params.zoom)
+                  ? zoomRef.current * params.zoom
+                  : zoomRef.current;
+
+          nextZoom = Number(
+            Math.max(NEBULA_ZOOM_LIMITS.min, Math.min(NEBULA_ZOOM_LIMITS.max, nextZoom)).toFixed(2)
+          );
+          if (Math.abs(nextZoom - zoomRef.current) >= 0.01) {
+            zoomRef.current = nextZoom;
+            setZoomLevel(nextZoom);
+          }
+        } catch {
+          // Ignore internal model read errors
+        }
+        syncAnchorsFromChart();
+      });
+    };
+    chart.on('graphroam', handleGraphRoam as never);
+
+    const handleFinished = () => {
+      syncAnchorsFromChart();
+    };
+    chart.on('finished', handleFinished as never);
+
     let resizeObserver: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
       resizeObserver = new ResizeObserver(() => {
         chart.resize();
+        syncAnchorsFromChart();
       });
       resizeObserver.observe(el);
     }
-    const handleWindowResize = () => chart.resize();
+    const handleWindowResize = () => {
+      chart.resize();
+      syncAnchorsFromChart();
+    };
     window.addEventListener('resize', handleWindowResize);
 
     return () => {
+      if (roamRaf !== null) window.cancelAnimationFrame(roamRaf);
       window.removeEventListener('resize', handleWindowResize);
       resizeObserver?.disconnect();
       chart.off('click', handleClick as never);
+      chart.off('graphroam', handleGraphRoam as never);
+      chart.off('finished', handleFinished as never);
       chart.dispose();
       chartInstanceRef.current = null;
     };
-  }, [onSelectNode]);
+  }, [onSelectNode, syncAnchorsFromChart]);
 
   // Update ECharts option whenever graph data, filters, layout, or selection changes
   useEffect(() => {
@@ -306,7 +593,7 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
     const echartsNodes = visibleNodes.map((item) => {
       const palette = MASTERY_NODE_COLORS[item.state.status];
       const isSelected = item.node.id === selectedNode.id;
-      const baseSize = 26 + Math.min(item.linkedProblemCount, 6) * 5;
+      const baseSize = 24 + Math.min(item.linkedProblemCount, 6) * 4.5;
       const symbolSize = isSelected ? baseSize + 6 : baseSize;
 
       return {
@@ -319,23 +606,21 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
         category: item.node.chapter_id,
         draggable: layoutMode === 'force',
         itemStyle: {
-          color: palette.fill,
+          color: {
+            type: 'radial' as const,
+            x: 0.34,
+            y: 0.3,
+            r: 0.78,
+            colorStops: [
+              { offset: 0, color: palette.core },
+              { offset: 0.46, color: palette.fill },
+              { offset: 1, color: palette.deep },
+            ],
+          },
           borderColor: isSelected ? '#eef4fc' : palette.border,
-          borderWidth: isSelected ? 3 : item.isWeakRoot ? 2.5 : 1.7,
-          shadowBlur: isSelected ? 24 : item.linkedProblemCount > 0 ? 14 : 6,
-          shadowColor: isSelected ? 'rgba(56, 189, 248, 0.8)' : palette.glow,
-        },
-        label: {
-          show: true,
-          position: 'bottom' as const,
-          distance: 6,
-          color: isSelected ? '#ffffff' : '#dbe7f7',
-          fontSize: isSelected ? 12 : 11,
-          fontWeight: isSelected ? 600 : 500,
-          formatter: () =>
-            item.linkedProblemCount > 0
-              ? `${shortNodeName(item.node.id, item.node.name)} (${item.linkedProblemCount})`
-              : shortNodeName(item.node.id, item.node.name),
+          borderWidth: isSelected ? 3 : item.isWeakRoot ? 2.5 : 1.75,
+          shadowBlur: isSelected ? 28 : item.linkedProblemCount > 0 ? 18 : 10,
+          shadowColor: isSelected ? 'rgba(56, 189, 248, 0.88)' : palette.glow,
         },
         meta: {
           fullName: item.node.name,
@@ -367,9 +652,11 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
         lineStyle: {
           color: meta.color,
           type: meta.lineType,
-          width: touchesSelected ? 2.4 : rel.is_system ? 1.45 : 2,
-          opacity: touchesSelected ? 0.96 : 0.48,
+          width: touchesSelected ? 2.5 : rel.is_system ? 1.55 : 2.1,
+          opacity: touchesSelected ? 0.96 : 0.56,
           curveness: layoutMode === 'circular' ? 0.24 : 0.14,
+          shadowBlur: touchesSelected ? 10 : 4,
+          shadowColor: touchesSelected ? meta.color : 'rgba(56, 189, 248, 0.22)',
         },
         meta: {
           typeLabel: meta.label,
@@ -425,13 +712,28 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
           name: 'COSMO 知识图谱',
           layout: layoutMode === 'topology' ? 'none' : layoutMode,
           roam: true,
-          scaleLimit: { min: 0.55, max: 2.2 },
-          zoom: layoutMode === 'topology' ? 0.96 : 0.92,
+          scaleLimit: { min: NEBULA_ZOOM_LIMITS.min, max: NEBULA_ZOOM_LIMITS.max },
+          zoom: zoomRef.current,
           draggable: layoutMode === 'force',
           edgeSymbolSize: [4, 9],
           categories: KNOWLEDGE_CHAPTERS.map((ch) => ({ name: ch.id })),
           data: echartsNodes,
           links: echartsLinks,
+          label: {
+            show: showLabelsRef.current,
+            position: 'bottom' as const,
+            distance: 7,
+            color: '#e2edf9',
+            fontSize: 11,
+            fontWeight: 500,
+            textShadowColor: 'rgba(5, 8, 17, 0.92)',
+            textShadowBlur: 6,
+            formatter: (params: { data?: { name?: string; value?: number } }) => {
+              const name = params.data?.name ?? '';
+              const count = Number(params.data?.value ?? 0);
+              return count > 0 ? `${name} (${count})` : name;
+            },
+          },
           force:
             layoutMode === 'force'
               ? {
@@ -449,6 +751,11 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
               : undefined,
           emphasis: {
             focus: 'adjacency',
+            label: {
+              show: true,
+              color: '#ffffff',
+              fontWeight: 600,
+            },
             lineStyle: {
               width: 3,
               opacity: 1,
@@ -467,7 +774,94 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
     };
 
     chart.setOption(option, true);
-  }, [visibleNodes, visibleRelations, selectedNode.id, layoutMode, viewResetTick]);
+    const rafId = window.requestAnimationFrame(() => syncAnchorsFromChart());
+    return () => window.cancelAnimationFrame(rafId);
+  }, [visibleNodes, visibleRelations, selectedNode.id, layoutMode, viewResetTick, syncAnchorsFromChart]);
+
+  // Surgical merge update for node labels when crossing the Fog -> Near zoom threshold (zero roam reset)
+  useEffect(() => {
+    const chart = chartInstanceRef.current;
+    if (!chart) return;
+    chart.setOption({
+      series: [
+        {
+          label: {
+            show: zoomState.showNodeLabels,
+          },
+        },
+      ],
+    });
+  }, [zoomState.showNodeLabels]);
+
+  // Pattern customization handlers (auto-glide to Far View if user is currently in Near View so new pattern is immediately visible)
+  const ensureFarViewForPatternPreview = useCallback(() => {
+    if (zoomRef.current >= 0.72) {
+      applyZoomFromUi(NEBULA_ZOOM_LIMITS.farPreset);
+    }
+  }, [applyZoomFromUi]);
+
+  const handlePatternModeChange = (mode: NebulaPatternMode) => {
+    setPatternConfig((prev) => ({ ...prev, mode }));
+    ensureFarViewForPatternPreview();
+  };
+
+  const handleSelectPresetShape = (preset: NebulaPresetShape) => {
+    setPatternConfig((prev) => ({ ...prev, mode: 'preset', preset }));
+    ensureFarViewForPatternPreview();
+  };
+
+  const handleApplyCustomText = (nextText?: string) => {
+    const resolved = (nextText ?? textDraft).trim().slice(0, 18);
+    if (!resolved) {
+      setGraphNotice({ tone: 'danger', text: '请输入 1~18 个字符作为远景星云文字图案。' });
+      return;
+    }
+    setTextDraft(resolved);
+    setPatternConfig((prev) => ({ ...prev, mode: 'text', text: resolved }));
+    ensureFarViewForPatternPreview();
+    setGraphNotice({ tone: 'success', text: `已将远景星云粒子重塑为文字「${resolved}」。` });
+  };
+
+  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFileToDataUrl(file, 260);
+      setPatternConfig((prev) => ({
+        ...prev,
+        mode: 'image',
+        imageDataUrl: dataUrl,
+        imageName: file.name,
+      }));
+      ensureFarViewForPatternPreview();
+      setGraphNotice({
+        tone: 'success',
+        text: `已将图片「${file.name}」采样为远景星云粒子图案（缩放可穿过粒子雾进入知识粒子）。`,
+      });
+    } catch (err) {
+      setGraphNotice({
+        tone: 'danger',
+        text: err instanceof Error ? err.message : '图片解析失败，请更换 PNG/JPG/SVG 图片。',
+      });
+    } finally {
+      if (imageUploadInputRef.current) {
+        imageUploadInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleResetPattern = () => {
+    setPatternConfig({ ...DEFAULT_NEBULA_PATTERN_CONFIG });
+    setTextDraft(DEFAULT_NEBULA_PATTERN_CONFIG.text);
+    applyZoomFromUi(NEBULA_ZOOM_LIMITS.farPreset);
+    setGraphNotice({ tone: 'success', text: '已恢复默认旋涡星系星云图案与远景视角。' });
+  };
+
+  const handleResetView = () => {
+    zoomRef.current = NEBULA_ZOOM_LIMITS.farPreset;
+    setZoomLevel(NEBULA_ZOOM_LIMITS.farPreset);
+    setViewResetTick((v) => v + 1);
+  };
 
   const handleCreateRelationSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -544,7 +938,7 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
           <div className="chip-row">
             <span className="chip chip-node">
               <Network size={12} />
-              <span>Knowledge Graph · ECharts 交互星图</span>
+              <span>Knowledge Graph · 星云粒子交互图谱</span>
             </span>
             <span
               className={`chip ${cloudCaps.canSync ? 'chip-cloud-ready' : 'chip-muted'}`}
@@ -554,9 +948,9 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
               <span>{cloudCaps.canSync ? 'Supabase 云端就绪' : '本地 + Supabase Schema 对齐'}</span>
             </span>
           </div>
-          <h2 className="panel-title kg-title">高中数学知识图谱（节点 · 关系 · 掌握度 · 错题溯源）</h2>
+          <h2 className="panel-title kg-title">高中数学知识图谱（远景定制星云 · 粒子雾缩放 · 微观知识粒子）</h2>
           <p className="panel-desc">
-            展示 16+1 考点间的「前置依赖 / 关联迁移 / 易混对比」关系与实时掌握度（纯本地 mastery 统计，无 AI 预测）；点击任意节点可管理关系并关联错题。
+            远景下星云粒子聚合成可定制的形状 / 文字 / 图片图案；放大穿过粒子雾后解析为 16+1 独立知识粒子与掌握度拓扑（纯本地 mastery 统计，无 AI 预测）。
           </p>
         </div>
 
@@ -590,8 +984,9 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
           <button
             type="button"
             className="btn btn-ghost btn-xs"
-            onClick={() => setViewResetTick((v) => v + 1)}
+            onClick={handleResetView}
             title="重置缩放与视角"
+            data-testid="kg-reset-view"
           >
             <RotateCcw size={13} />
             <span>重置视角</span>
@@ -645,6 +1040,218 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
           <span>辅助/前置错题链</span>
           <strong data-testid="kg-secondary-links">{snapshot.summary.secondaryLinkCount}</strong>
         </div>
+      </div>
+
+      {/* Nebula Pattern Customizer Studio (Shape / Custom Text / Custom Image) */}
+      <div className="kg-pattern-studio" data-testid="kg-pattern-studio">
+        <div className="kg-pattern-studio-head">
+          <div className="kg-pattern-title-group">
+            <span className="kg-pattern-eyebrow">
+              <Sparkles size={13} />
+              <span>远景星云图案定制</span>
+            </span>
+            {patternStatusHint && (
+              <span className="kg-pattern-status" data-testid="kg-pattern-status">
+                {patternSampling ? '正在采样图片像素...' : patternStatusHint}
+              </span>
+            )}
+          </div>
+
+          <div className="kg-pattern-head-right">
+            <div className="kg-layout-switch" role="tablist" aria-label="星云图案来源">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={patternConfig.mode === 'preset'}
+                className={`kg-seg-btn kg-mode-btn ${patternConfig.mode === 'preset' ? 'kg-seg-active' : ''}`}
+                onClick={() => handlePatternModeChange('preset')}
+                data-testid="kg-pattern-mode-preset"
+              >
+                <Sparkles size={12} />
+                <span>预设形状</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={patternConfig.mode === 'text'}
+                className={`kg-seg-btn kg-mode-btn ${patternConfig.mode === 'text' ? 'kg-seg-active' : ''}`}
+                onClick={() => handlePatternModeChange('text')}
+                data-testid="kg-pattern-mode-text"
+              >
+                <Type size={12} />
+                <span>自定义文字</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={patternConfig.mode === 'image'}
+                className={`kg-seg-btn kg-mode-btn ${patternConfig.mode === 'image' ? 'kg-seg-active' : ''}`}
+                onClick={() => handlePatternModeChange('image')}
+                data-testid="kg-pattern-mode-image"
+              >
+                <ImageIcon size={12} />
+                <span>自定义图片</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              className="btn btn-ghost btn-xs"
+              onClick={handleResetPattern}
+              data-testid="kg-pattern-reset"
+              title="恢复默认星云图案"
+            >
+              <RotateCcw size={12} />
+              <span>恢复默认</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mode 1: Preset Geometric / Cosmic Shapes */}
+        {patternConfig.mode === 'preset' && (
+          <div className="kg-pattern-preset-row" data-testid="kg-pattern-preset-panel">
+            {NEBULA_PRESET_META.map((shape) => {
+              const active = patternConfig.preset === shape.id;
+              return (
+                <button
+                  key={shape.id}
+                  type="button"
+                  className={`kg-preset-chip ${active ? 'kg-preset-chip-active' : ''}`}
+                  onClick={() => handleSelectPresetShape(shape.id)}
+                  title={shape.description}
+                  data-testid={`kg-preset-${shape.id}`}
+                >
+                  <span>{shape.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Mode 2: Custom Text -> Nebula Particles */}
+        {patternConfig.mode === 'text' && (
+          <div className="kg-pattern-text-panel" data-testid="kg-pattern-text-panel">
+            <form
+              className="kg-pattern-text-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleApplyCustomText();
+              }}
+            >
+              <input
+                type="text"
+                maxLength={18}
+                className="input input-sm kg-pattern-text-input"
+                placeholder="输入任意文字或数学符号，如 COSMO、∑ π ∞、星图..."
+                value={textDraft}
+                onChange={(e) => setTextDraft(e.target.value)}
+                aria-label="自定义星云文字"
+                data-testid="kg-pattern-text-input"
+              />
+              <button
+                type="submit"
+                className="btn btn-primary btn-xs"
+                data-testid="kg-pattern-text-apply"
+              >
+                生成文字星云
+              </button>
+            </form>
+            <div className="kg-pattern-suggestions">
+              <span className="muted-inline">快捷示例：</span>
+              {NEBULA_TEXT_SUGGESTIONS.map((sample) => (
+                <button
+                  key={sample}
+                  type="button"
+                  className={`kg-preset-chip ${patternConfig.text === sample ? 'kg-preset-chip-active' : ''}`}
+                  onClick={() => handleApplyCustomText(sample)}
+                  data-testid={`kg-text-suggestion-${sample}`}
+                >
+                  {sample}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Mode 3: Custom Image -> Nebula Particles */}
+        {patternConfig.mode === 'image' && (
+          <div className="kg-pattern-image-panel" data-testid="kg-pattern-image-panel">
+            <div className="kg-pattern-image-controls">
+              <label className="btn btn-secondary btn-xs upload-trigger">
+                <Upload size={13} />
+                <span>{patternConfig.imageDataUrl ? '更换图案图片' : '上传图片 (PNG/JPG/SVG)'}</span>
+                <input
+                  ref={imageUploadInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                  onChange={handleImageUpload}
+                  data-testid="kg-pattern-image-input"
+                  hidden
+                />
+              </label>
+
+              {patternConfig.imageDataUrl && (
+                <img
+                  src={patternConfig.imageDataUrl}
+                  alt="自定义星云原图预览"
+                  className="kg-pattern-thumb"
+                  data-testid="kg-pattern-image-preview"
+                />
+              )}
+
+              <label className="kg-inline-slider-field">
+                <span>采样阈值 {Math.round(patternConfig.imageThreshold * 100)}%</span>
+                <input
+                  type="range"
+                  min={0.1}
+                  max={0.85}
+                  step={0.05}
+                  value={patternConfig.imageThreshold}
+                  onChange={(e) =>
+                    setPatternConfig((prev) => ({
+                      ...prev,
+                      imageThreshold: Number(e.target.value),
+                    }))
+                  }
+                  aria-label="图片粒子采样阈值"
+                  data-testid="kg-pattern-image-threshold"
+                />
+              </label>
+
+              <select
+                className="input input-sm kg-pattern-invert-select"
+                aria-label="图片背景反相模式"
+                value={patternConfig.imageInvert}
+                onChange={(e) =>
+                  setPatternConfig((prev) => ({
+                    ...prev,
+                    imageInvert: e.target.value as NebulaImageInvertMode,
+                  }))
+                }
+                data-testid="kg-pattern-image-invert"
+              >
+                <option value="auto">智能识别底色</option>
+                <option value="light">采样亮色主体</option>
+                <option value="dark">采样深色主体（白底线稿）</option>
+              </select>
+
+              <label className="kg-checkbox-toggle">
+                <input
+                  type="checkbox"
+                  checked={patternConfig.useImageColors}
+                  onChange={(e) =>
+                    setPatternConfig((prev) => ({
+                      ...prev,
+                      useImageColors: e.target.checked,
+                    }))
+                  }
+                  data-testid="kg-pattern-image-colors"
+                />
+                <span>保留原图色彩</span>
+              </label>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Filter Bar */}
@@ -715,21 +1322,113 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
         </div>
       )}
 
-      {/* Main Split Stage: ECharts Canvas (Left) + Node Inspector (Right) */}
+      {/* Main Split Stage: Multi-Scale Nebula + ECharts Canvas (Left) + Node Inspector (Right) */}
       <div className="kg-stage-grid">
         <div className="kg-canvas-column">
           <div className="kg-canvas-shell">
-            <div
-              ref={chartContainerRef}
-              className="kg-echarts-canvas"
-              data-testid="kg-echarts-container"
-              aria-label="ECharts 知识图谱交互画布"
-            />
-            {visibleNodes.length === 0 && (
-              <div className="kg-canvas-empty">
-                <p>当前筛选条件下暂无节点，请放宽章节或掌握状态筛选。</p>
+            {/* Semantic Zoom Stage Bar: Far Nebula Pattern -> Particle Fog -> Individual Knowledge Particles */}
+            <div className="kg-zoom-toolbar" data-testid="kg-zoom-toolbar">
+              <div className="kg-zoom-stage-info">
+                <span
+                  className={`kg-zoom-stage-pill kg-stage-${zoomState.stage}`}
+                  data-testid="kg-zoom-stage-badge"
+                >
+                  {zoomState.stageLabel}
+                </span>
+                <span className="kg-zoom-stage-hint">{zoomState.stageHint}</span>
               </div>
-            )}
+
+              <div className="kg-zoom-controls-row">
+                <div className="kg-layout-switch kg-zoom-presets" role="group" aria-label="视角尺度切换">
+                  <button
+                    type="button"
+                    className={`kg-seg-btn ${zoomState.stage === 'far' ? 'kg-seg-active' : ''}`}
+                    onClick={() => applyZoomFromUi(NEBULA_ZOOM_LIMITS.farPreset)}
+                    data-testid="kg-zoom-far"
+                  >
+                    远景星云
+                  </button>
+                  <button
+                    type="button"
+                    className={`kg-seg-btn ${zoomState.stage === 'fog' ? 'kg-seg-active' : ''}`}
+                    onClick={() => applyZoomFromUi(NEBULA_ZOOM_LIMITS.fogPreset)}
+                    data-testid="kg-zoom-fog"
+                  >
+                    粒子雾
+                  </button>
+                  <button
+                    type="button"
+                    className={`kg-seg-btn ${zoomState.stage === 'near' ? 'kg-seg-active' : ''}`}
+                    onClick={() => applyZoomFromUi(NEBULA_ZOOM_LIMITS.nearPreset)}
+                    data-testid="kg-zoom-near"
+                  >
+                    知识粒子
+                  </button>
+                </div>
+
+                <div className="kg-zoom-slider-wrap">
+                  <button
+                    type="button"
+                    className="kg-icon-btn"
+                    title="缩小至远景星云"
+                    aria-label="缩小视角"
+                    onClick={() => applyZoomFromUi(zoomLevel - 0.22)}
+                    data-testid="kg-zoom-out"
+                  >
+                    <ZoomOut size={13} />
+                  </button>
+                  <input
+                    type="range"
+                    className="kg-zoom-slider"
+                    min={NEBULA_ZOOM_LIMITS.min}
+                    max={NEBULA_ZOOM_LIMITS.max}
+                    step={0.02}
+                    value={zoomLevel}
+                    onChange={(e) => applyZoomFromUi(Number(e.target.value))}
+                    aria-label="知识图谱星云缩放滑块"
+                    data-testid="kg-zoom-slider"
+                  />
+                  <button
+                    type="button"
+                    className="kg-icon-btn"
+                    title="放大至微观知识粒子"
+                    aria-label="放大视角"
+                    onClick={() => applyZoomFromUi(zoomLevel + 0.22)}
+                    data-testid="kg-zoom-in"
+                  >
+                    <ZoomIn size={13} />
+                  </button>
+                  <span className="kg-zoom-value" data-testid="kg-zoom-value">
+                    {Math.round(zoomLevel * 100)}%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="kg-canvas-stage">
+              <NebulaStarfield
+                variant="graph"
+                testId="kg-nebula-starfield"
+                patternPoints={patternPoints}
+                patternMode={patternConfig.mode}
+                usePatternColors={patternConfig.useImageColors}
+                knowledgeAnchors={knowledgeAnchors}
+                zoomLevel={zoomLevel}
+                selectedNodeId={selectedNode.id}
+              />
+              <div
+                ref={chartContainerRef}
+                className="kg-echarts-canvas"
+                style={{ opacity: zoomState.graphOpacity }}
+                data-testid="kg-echarts-container"
+                aria-label="ECharts 知识图谱交互画布"
+              />
+              {visibleNodes.length === 0 && (
+                <div className="kg-canvas-empty">
+                  <p>当前筛选条件下暂无节点，请放宽章节或掌握状态筛选。</p>
+                </div>
+              )}
+            </div>
             <div className="kg-legend-bar" aria-label="图谱图例">
               <span className="kg-legend-item">
                 <span className="kg-line-sample kg-line-prereq" /> 前置依赖
@@ -740,7 +1439,7 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
               <span className="kg-legend-item">
                 <span className="kg-line-sample kg-line-confusable" /> 易混对比
               </span>
-              <span className="kg-legend-hint">滚轮缩放 · 拖拽平移 · 点击节点查看错题</span>
+              <span className="kg-legend-hint">滚轮/滑块缩放：远景图案 → 粒子雾 → 知识粒子</span>
             </div>
           </div>
 

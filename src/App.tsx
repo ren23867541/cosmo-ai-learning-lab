@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { CosmoLogo } from './components/CosmoLogo';
+import { NebulaStarfield } from './components/NebulaStarfield';
 import { HomePage } from './pages/HomePage';
 import { CorePage } from './pages/CorePage';
 import { LabPage } from './pages/LabPage';
@@ -250,6 +251,7 @@ function CosmoShell() {
   return (
     <div className="app-shell">
       <div className="ambient-backdrop" aria-hidden="true">
+        <NebulaStarfield variant="app" testId="app-nebula-starfield" />
         <div className="ambient-grid" />
         <div className="ambient-orb ambient-orb-1" />
         <div className="ambient-orb ambient-orb-2" />
