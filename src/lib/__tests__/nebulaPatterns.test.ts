@@ -6,6 +6,7 @@ import {
   generatePresetPatternPoints,
   loadNebulaPatternConfig,
   MASTERY_PARTICLE_RGB,
+  NEBULA_GPU_PARTICLE_COUNT,
   NEBULA_PRESET_META,
   NEBULA_ZOOM_LIMITS,
   samplePointsFromImageData,
@@ -92,6 +93,10 @@ describe('nebulaPatterns multi-scale zoom & customizable pattern engine', () => 
     expect(galaxy).not.toEqual(infinity);
     expect(infinity).not.toEqual(dna);
     expect(centroids.every((c) => c.spreadX > 0.08)).toBe(true);
+
+    // Supports high-density 20,000 GPU stardust sampling cleanly
+    const highDensity = generatePresetPatternPoints('galaxy', NEBULA_GPU_PARTICLE_COUNT);
+    expect(highDensity).toHaveLength(20_000);
   });
 
   it('samples bright foreground pixels from transparent/dark image buffer and preserves colors', () => {

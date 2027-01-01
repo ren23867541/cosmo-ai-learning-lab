@@ -90,6 +90,12 @@ export interface SampleImageDataResult {
 
 export const NEBULA_PATTERN_STORAGE_KEY = 'cosmo-3-nebula-pattern-v1';
 
+/** Default GPU particle count for the Three.js WebGL Knowledge Graph nebula */
+export const NEBULA_GPU_PARTICLE_COUNT = 20_000;
+
+/** Maximum supported pattern point count for high-density GPU stardust */
+export const MAX_NEBULA_PATTERN_POINTS = 25_000;
+
 export const NEBULA_ZOOM_LIMITS = {
   min: 0.35,
   max: 2.4,
@@ -228,9 +234,9 @@ export function generatePresetPatternPoints(
   count = 540,
   seed = 0x5c3a91
 ): NebulaPatternPoint[] {
-  const safeCount = Math.max(48, Math.min(2000, Math.round(count)));
+  const safeCount = Math.max(48, Math.min(MAX_NEBULA_PATTERN_POINTS, Math.round(count)));
   const rand = createPatternRng(seed + preset.length * 997);
-  const points: NebulaPatternPoint[] = [];
+  const points: NebulaPatternPoint[] = new Array(safeCount);
 
   for (let i = 0; i < safeCount; i++) {
     const t = i / safeCount;
@@ -359,11 +365,11 @@ export function generatePresetPatternPoints(
       y = 0.5 + lx * Math.sin(tilt) + ly * Math.cos(tilt);
     }
 
-    points.push({
+    points[i] = {
       x: clamp(x, 0.06, 0.94),
       y: clamp(y, 0.06, 0.94),
       weight: clamp(weight, 0.25, 1),
-    });
+    };
   }
 
   return points;
@@ -396,7 +402,7 @@ export function samplePointsFromImageData(
 ): SampleImageDataResult {
   const safeW = Math.max(1, Math.floor(width));
   const safeH = Math.max(1, Math.floor(height));
-  const safeCount = Math.max(48, Math.min(2000, Math.round(targetCount)));
+  const safeCount = Math.max(48, Math.min(MAX_NEBULA_PATTERN_POINTS, Math.round(targetCount)));
   const threshold = clamp(options.threshold ?? 0.32, 0.05, 0.92);
   const invertMode = options.invert ?? 'auto';
   const preserveColors = options.preserveColors ?? false;
@@ -512,7 +518,7 @@ export function samplePointsFromImageData(
   const offsetY = (1 - drawH) * 0.5;
 
   // Pick evenly stratified indices across candidates so every glyph/region gets balanced coverage
-  const points: NebulaPatternPoint[] = [];
+  const points: NebulaPatternPoint[] = new Array(safeCount);
   const totalCandidates = candidates.length;
   const step = totalCandidates / safeCount;
   const jitterX = (stride / bboxW) * drawW * 0.6;
@@ -524,12 +530,12 @@ export function samplePointsFromImageData(
     const normX = offsetX + ((picked.x - minX) / bboxW) * drawW + (rand() - 0.5) * jitterX;
     const normY = offsetY + ((picked.y - minY) / bboxH) * drawH + (rand() - 0.5) * jitterY;
 
-    points.push({
+    points[i] = {
       x: clamp(normX, 0.05, 0.95),
       y: clamp(normY, 0.05, 0.95),
       weight: clamp(0.42 + picked.score * 0.58, 0.3, 1),
       rgb: picked.rgb,
-    });
+    };
   }
 
   return {

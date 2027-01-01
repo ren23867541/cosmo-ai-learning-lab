@@ -7,21 +7,25 @@ import {
   AlertTriangle,
   ArrowRight,
   Cloud,
+  Cpu,
   Database,
   Filter,
   GitBranch,
   Image as ImageIcon,
   Link2,
   Network,
+  Orbit,
   Play,
   Plus,
   PlusCircle,
+  Radio,
   RotateCcw,
   Sparkles,
   Trash2,
   Type,
   Unlink,
   Upload,
+  Zap,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -47,6 +51,7 @@ import {
   DEFAULT_NEBULA_PATTERN_CONFIG,
   generatePresetPatternPoints,
   loadNebulaPatternConfig,
+  NEBULA_GPU_PARTICLE_COUNT,
   NEBULA_PRESET_META,
   NEBULA_TEXT_SUGGESTIONS,
   NEBULA_ZOOM_LIMITS,
@@ -60,6 +65,7 @@ import {
   type NebulaPatternPoint,
   type NebulaPresetShape,
 } from '../lib/nebulaPatterns';
+import { computeNeuralConductionPaths } from '../lib/threeNebulaEngine';
 import { supabase, supabaseStatus } from '../lib/supabaseClient';
 import {
   inspectSupabaseGraphCapabilities,
@@ -68,7 +74,7 @@ import {
 } from '../lib/supabaseKnowledgeGraph';
 import { MasteryBadge } from './Badges';
 import { MathRenderer } from './MathRenderer';
-import { NebulaStarfield } from './NebulaStarfield';
+import { ThreeNebulaGraphLayer } from './ThreeNebulaGraphLayer';
 import type {
   KnowledgeGraphNodeSnapshot,
   KnowledgeGraphSnapshot,
@@ -152,7 +158,7 @@ const SHORT_NODE_LABELS: Record<string, string> = {
   'math-other-00': '其他兜底考点',
 };
 
-const NEBULA_PARTICLE_COUNT = 540;
+const NEBULA_PARTICLE_COUNT = NEBULA_GPU_PARTICLE_COUNT;
 
 function shortNodeName(nodeId: string, fullName: string): string {
   return SHORT_NODE_LABELS[nodeId] ?? (fullName.length > 9 ? `${fullName.slice(0, 9)}…` : fullName);
@@ -249,6 +255,11 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
   const [patternStatusHint, setPatternStatusHint] = useState<string | null>(null);
   const [patternSampling, setPatternSampling] = useState(false);
 
+  // Three.js GPU Visual Effects Controls (Neural Conduction Gold Path, Nebula Vortex, Pulse Diffusion)
+  const [neuralPathEnabled, setNeuralPathEnabled] = useState<boolean>(true);
+  const [vortexEnabled, setVortexEnabled] = useState<boolean>(true);
+  const [pulseTriggerTick, setPulseTriggerTick] = useState<number>(0);
+
   // Live normalized screen coordinates of visible knowledge nodes (synced with ECharts roam)
   const [knowledgeAnchors, setKnowledgeAnchors] = useState<KnowledgeParticleAnchor[]>([]);
 
@@ -331,6 +342,23 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
   const selectedNode = selectedSnapshot.node;
   const selectedNodeIdRef = useRef(selectedNode.id);
   selectedNodeIdRef.current = selectedNode.id;
+
+  const activeNeuralEdgeIds = useMemo(() => {
+    const nodeStubs: KnowledgeParticleAnchor[] = visibleNodes.map((item) => ({
+      id: item.node.id,
+      x: 0.5,
+      y: 0.5,
+      status: item.state.status,
+      linkedProblemCount: item.linkedProblemCount,
+    }));
+    const net = computeNeuralConductionPaths(
+      selectedNode.id,
+      visibleRelations,
+      nodeStubs,
+      layoutMode === 'circular' ? 0.24 : 0.14
+    );
+    return new Set(net.edges.map((e) => e.id));
+  }, [selectedNode.id, visibleRelations, visibleNodes, layoutMode]);
 
   const selectedNeighbors = useMemo(
     () => getNodeNeighbors(selectedNode.id, snapshot.relations),
@@ -643,6 +671,7 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
       const meta = RELATION_TYPE_META[rel.relation_type];
       const touchesSelected =
         rel.source_node_id === selectedNode.id || rel.target_node_id === selectedNode.id;
+      const isNeuralGold = neuralPathEnabled && activeNeuralEdgeIds.has(rel.id);
       return {
         id: rel.id,
         source: rel.source_node_id,
@@ -650,13 +679,13 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
         symbol: meta.directed ? ['none', 'arrow'] : ['none', 'none'],
         symbolSize: meta.directed ? [4, 9] : [0, 0],
         lineStyle: {
-          color: meta.color,
+          color: isNeuralGold ? '#f7c948' : meta.color,
           type: meta.lineType,
-          width: touchesSelected ? 2.5 : rel.is_system ? 1.55 : 2.1,
-          opacity: touchesSelected ? 0.96 : 0.56,
+          width: isNeuralGold ? (touchesSelected ? 2.8 : 2.1) : touchesSelected ? 2.5 : rel.is_system ? 1.55 : 2.1,
+          opacity: isNeuralGold ? (touchesSelected ? 0.96 : 0.78) : touchesSelected ? 0.92 : 0.48,
           curveness: layoutMode === 'circular' ? 0.24 : 0.14,
-          shadowBlur: touchesSelected ? 10 : 4,
-          shadowColor: touchesSelected ? meta.color : 'rgba(56, 189, 248, 0.22)',
+          shadowBlur: isNeuralGold ? 14 : touchesSelected ? 10 : 4,
+          shadowColor: isNeuralGold ? 'rgba(255, 209, 102, 0.85)' : touchesSelected ? meta.color : 'rgba(56, 189, 248, 0.22)',
         },
         meta: {
           typeLabel: meta.label,
@@ -776,7 +805,16 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
     chart.setOption(option, true);
     const rafId = window.requestAnimationFrame(() => syncAnchorsFromChart());
     return () => window.cancelAnimationFrame(rafId);
-  }, [visibleNodes, visibleRelations, selectedNode.id, layoutMode, viewResetTick, syncAnchorsFromChart]);
+  }, [
+    visibleNodes,
+    visibleRelations,
+    selectedNode.id,
+    layoutMode,
+    viewResetTick,
+    neuralPathEnabled,
+    activeNeuralEdgeIds,
+    syncAnchorsFromChart,
+  ]);
 
   // Surgical merge update for node labels when crossing the Fog -> Near zoom threshold (zero roam reset)
   useEffect(() => {
@@ -938,7 +976,11 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
           <div className="chip-row">
             <span className="chip chip-node">
               <Network size={12} />
-              <span>Knowledge Graph · 星云粒子交互图谱</span>
+              <span>Knowledge Graph · Three.js GPU 星云图谱</span>
+            </span>
+            <span className="chip kg-gpu-chip" data-testid="kg-gpu-badge">
+              <Cpu size={12} />
+              <span>20,000 GPU 粒子 · 金色神经传导</span>
             </span>
             <span
               className={`chip ${cloudCaps.canSync ? 'chip-cloud-ready' : 'chip-muted'}`}
@@ -948,9 +990,9 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
               <span>{cloudCaps.canSync ? 'Supabase 云端就绪' : '本地 + Supabase Schema 对齐'}</span>
             </span>
           </div>
-          <h2 className="panel-title kg-title">高中数学知识图谱（远景定制星云 · 粒子雾缩放 · 微观知识粒子）</h2>
+          <h2 className="panel-title kg-title">高中数学知识图谱（20,000 GPU 星尘 · 金色神经传导 · 星云漩涡）</h2>
           <p className="panel-desc">
-            远景下星云粒子聚合成可定制的形状 / 文字 / 图片图案；放大穿过粒子雾后解析为 16+1 独立知识粒子与掌握度拓扑（纯本地 mastery 统计，无 AI 预测）。
+            Three.js 着色器驱动 20,000 颗星尘粒子在星云漩涡中聚合成可定制图案，缩放穿过粒子雾解析为独立知识粒子，并以金色神经传导路径与脉冲扩散实时联动上下游考点（纯本地 mastery 统计，无 AI 预测）。
           </p>
         </div>
 
@@ -1405,16 +1447,55 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
               </div>
             </div>
 
+            {/* Three.js GPU Visual Controls: Neural Gold Path, Nebula Vortex & Pulse Diffusion */}
+            <div className="kg-gpu-fx-bar" data-testid="kg-gpu-fx-bar">
+              <div className="kg-gpu-fx-group">
+                <button
+                  type="button"
+                  className={`kg-fx-pill ${neuralPathEnabled ? 'kg-fx-pill-gold' : ''}`}
+                  onClick={() => setNeuralPathEnabled((v) => !v)}
+                  aria-pressed={neuralPathEnabled}
+                  data-testid="kg-toggle-neural-path"
+                >
+                  <Zap size={12} />
+                  <span>金色神经传导（{activeNeuralEdgeIds.size} 路径）</span>
+                </button>
+                <button
+                  type="button"
+                  className={`kg-fx-pill ${vortexEnabled ? 'kg-fx-pill-cyan' : ''}`}
+                  onClick={() => setVortexEnabled((v) => !v)}
+                  aria-pressed={vortexEnabled}
+                  data-testid="kg-toggle-vortex"
+                >
+                  <Orbit size={12} />
+                  <span>星云漩涡</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                className="kg-fx-pill kg-fx-pill-pulse"
+                onClick={() => setPulseTriggerTick((t) => t + 1)}
+                data-testid="kg-trigger-pulse"
+              >
+                <Radio size={12} />
+                <span>激发脉冲扩散</span>
+              </button>
+            </div>
+
             <div className="kg-canvas-stage">
-              <NebulaStarfield
-                variant="graph"
+              <ThreeNebulaGraphLayer
                 testId="kg-nebula-starfield"
                 patternPoints={patternPoints}
                 patternMode={patternConfig.mode}
                 usePatternColors={patternConfig.useImageColors}
                 knowledgeAnchors={knowledgeAnchors}
+                visibleRelations={visibleRelations}
                 zoomLevel={zoomLevel}
                 selectedNodeId={selectedNode.id}
+                edgeCurveness={layoutMode === 'circular' ? 0.24 : 0.14}
+                vortexEnabled={vortexEnabled}
+                neuralPathEnabled={neuralPathEnabled}
+                pulseTriggerTick={pulseTriggerTick}
               />
               <div
                 ref={chartContainerRef}
@@ -1431,6 +1512,9 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
             </div>
             <div className="kg-legend-bar" aria-label="图谱图例">
               <span className="kg-legend-item">
+                <span className="kg-line-sample kg-line-gold" /> 金色神经传导
+              </span>
+              <span className="kg-legend-item">
                 <span className="kg-line-sample kg-line-prereq" /> 前置依赖
               </span>
               <span className="kg-legend-item">
@@ -1439,7 +1523,7 @@ export const KnowledgeGraphPanel: React.FC<KnowledgeGraphPanelProps> = ({
               <span className="kg-legend-item">
                 <span className="kg-line-sample kg-line-confusable" /> 易混对比
               </span>
-              <span className="kg-legend-hint">滚轮/滑块缩放：远景图案 → 粒子雾 → 知识粒子</span>
+              <span className="kg-legend-hint">20,000 GPU 星尘：远景图案 → 雾化漩涡 → 知识粒子</span>
             </div>
           </div>
 

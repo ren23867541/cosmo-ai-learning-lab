@@ -3195,6 +3195,12 @@ select option {
   border-top-color: #38bdf8;
 }
 
+.kg-line-gold {
+  border-top-style: solid;
+  border-top-color: #f7c948;
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.78);
+}
+
 .kg-line-related {
   border-top-style: dashed;
   border-top-color: #818cf8;
@@ -3821,6 +3827,85 @@ select option {
   font-size: 0.74rem;
   font-family: var(--font-display);
   color: #e0f2fe;
+}
+
+/* Three.js GPU FX Strip (Neural Gold Path, Nebula Vortex, Pulse Diffusion) */
+.kg-gpu-chip {
+  background: linear-gradient(135deg, rgba(245, 176, 65, 0.16), rgba(56, 189, 248, 0.14));
+  border-color: rgba(247, 201, 72, 0.44);
+  color: #fde68a;
+}
+
+.kg-gpu-fx-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(145, 185, 209, 0.14);
+  background: rgba(5, 10, 22, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.kg-gpu-fx-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.kg-fx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(145, 185, 209, 0.24);
+  background: rgba(7, 13, 28, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.kg-fx-pill:hover {
+  border-color: rgba(186, 230, 253, 0.48);
+  color: var(--text-primary);
+}
+
+.kg-fx-pill-gold {
+  background: rgba(247, 201, 72, 0.15);
+  border-color: rgba(247, 201, 72, 0.56);
+  color: #fde68a;
+  box-shadow: 0 0 12px rgba(247, 201, 72, 0.18);
+}
+
+.kg-fx-pill-cyan {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.52);
+  color: #bae6fd;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
+}
+
+.kg-fx-pill-pulse {
+  background: linear-gradient(135deg, rgba(247, 201, 72, 0.18), rgba(56, 189, 248, 0.18));
+  border-color: rgba(253, 230, 138, 0.48);
+  color: #fef3c7;
+}
+
+.kg-fx-pill-pulse:hover {
+  border-color: rgba(253, 230, 138, 0.78);
+  box-shadow: 0 0 14px rgba(247, 201, 72, 0.28);
 }
 
 /* ============================================================================
