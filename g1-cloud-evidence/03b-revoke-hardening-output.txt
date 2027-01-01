@@ -1,8 +1,0 @@
-REVOKE truncate/references/trigger from anon,authenticated OK
-GRANT attempts authenticated DELETE,INSERT,SELECT,UPDATE
-GRANT knowledge_nodes anon SELECT
-GRANT knowledge_nodes authenticated SELECT
-GRANT profiles authenticated DELETE,INSERT,SELECT,UPDATE
-GRANT user_knowledge_states authenticated DELETE,INSERT,SELECT,UPDATE
-GRANT variants authenticated DELETE,INSERT,SELECT,UPDATE
-GRANT wrong_problems authenticated DELETE,INSERT,SELECT,UPDATE

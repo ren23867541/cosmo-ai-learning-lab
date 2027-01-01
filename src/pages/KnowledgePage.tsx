@@ -6,13 +6,11 @@ import {
   Edit3,
   FileText,
   ImageOff,
-  Network,
   Play,
   Search,
   Trash2,
   Upload,
 } from 'lucide-react';
-import { PROBLEM_LINK_ROLE_META } from '../data/knowledgeGraph';
 import {
   ERROR_REASON_CATEGORIES,
   getKnowledgeNodeById,
@@ -20,11 +18,6 @@ import {
   KNOWLEDGE_CHAPTERS,
   KNOWLEDGE_NODES,
 } from '../data/taxonomy';
-import {
-  getExtraLinksForProblem,
-  type CreateRelationInput,
-  type LinkProblemInput,
-} from '../lib/knowledgeGraph';
 import {
   computeKnowledgeSummaryFacts,
   exportStoreToJson,
@@ -42,13 +35,11 @@ import {
   OcrStatusBadge,
   ReviewStageProgress,
 } from '../components/Badges';
-import { KnowledgeGraphPanel } from '../components/KnowledgeGraphPanel';
 import { MathRenderer } from '../components/MathRenderer';
 import type {
   CosmoStoreData,
   DifficultyTier,
   ErrorReasonCategory,
-  KnowledgeGraphSnapshot,
   MasteryStatus,
   UserKnowledgeState,
   WrongProblem,
@@ -57,15 +48,7 @@ import type {
 interface KnowledgePageProps {
   store: CosmoStoreData;
   knowledgeStates: Record<string, UserKnowledgeState>;
-  graphSnapshot: KnowledgeGraphSnapshot;
-  selectedGraphNodeId: string;
   focusedProblemId: string | null;
-  onSelectGraphNode: (nodeId: string) => void;
-  onAddRelation: (input: CreateRelationInput) => void;
-  onRemoveRelation: (relationId: string) => void;
-  onLinkProblem: (input: LinkProblemInput) => void;
-  onUnlinkProblem: (linkId: string) => void;
-  onRecordNewForNode: (nodeId: string) => void;
   onPracticeInLab: (problemId: string) => void;
   onUpdateProblem: (problemId: string, patch: WrongProblemPatch) => void;
   onDeleteProblem: (problemId: string) => void;
@@ -86,15 +69,7 @@ function triggerDownload(filename: string, content: string, mimeType: string) {
 export const KnowledgePage: React.FC<KnowledgePageProps> = ({
   store,
   knowledgeStates,
-  graphSnapshot,
-  selectedGraphNodeId,
   focusedProblemId,
-  onSelectGraphNode,
-  onAddRelation,
-  onRemoveRelation,
-  onLinkProblem,
-  onUnlinkProblem,
-  onRecordNewForNode,
   onPracticeInLab,
   onUpdateProblem,
   onDeleteProblem,
@@ -113,12 +88,6 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({
   const [treeOpenMobile, setTreeOpenMobile] = useState(false);
 
   const importInputRef = useRef<HTMLInputElement | null>(null);
-  const graphAnchorRef = useRef<HTMLDivElement | null>(null);
-
-  const handleLocateNodeOnGraph = (nodeId: string) => {
-    onSelectGraphNode(nodeId);
-    graphAnchorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   const facts = useMemo(
     () => computeKnowledgeSummaryFacts(store.wrong_problems, store.attempts),
@@ -127,26 +96,13 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({
 
   const filteredProblems = useMemo(
     () =>
-      filterProblems(
-        store.wrong_problems,
-        knowledgeStates,
-        {
-          query,
-          chapterId,
-          knowledgeNodeId,
-          masteryStatus,
-        },
-        store.problem_knowledge_links ?? []
-      ),
-    [
-      store.wrong_problems,
-      store.problem_knowledge_links,
-      knowledgeStates,
-      query,
-      chapterId,
-      knowledgeNodeId,
-      masteryStatus,
-    ]
+      filterProblems(store.wrong_problems, knowledgeStates, {
+        query,
+        chapterId,
+        knowledgeNodeId,
+        masteryStatus,
+      }),
+    [store.wrong_problems, knowledgeStates, query, chapterId, knowledgeNodeId, masteryStatus]
   );
 
   const problemCountByNode = useMemo(() => {
@@ -259,9 +215,9 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({
     <div className="page-stack">
       <div className="page-header-row">
         <div>
-          <h1 className="page-title">Knowledge · 知识图谱与错题档案</h1>
+          <h1 className="page-title">Knowledge · 错题档案与知识点树</h1>
           <p className="page-subtitle">
-            融合 ECharts 交互知识图谱（节点关系、实时掌握度、多考点错题关联）与结构化错题档案，支持本地持久化及云端 Supabase Schema 对齐。
+            结构化管理高中数学 16 个核心二级考点与「其他数学考点」兜底档案，支持检索、编辑、删除与预览式导入导出。
           </p>
         </div>
         <div className="header-btn-group">
@@ -307,27 +263,6 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({
           <span className="fact-note">须满足样本与跨日门槛</span>
         </div>
       </section>
-
-      {/* Interactive ECharts Knowledge Graph (Cloud-Ready: Nodes, Relations, Mastery, Wrong Problem Linking) */}
-      <div ref={graphAnchorRef}>
-        <KnowledgeGraphPanel
-          snapshot={graphSnapshot}
-          problems={store.wrong_problems}
-          knowledgeStates={knowledgeStates}
-          selectedNodeId={selectedGraphNodeId}
-          onSelectNode={onSelectGraphNode}
-          onAddRelation={onAddRelation}
-          onRemoveRelation={onRemoveRelation}
-          onLinkProblem={onLinkProblem}
-          onUnlinkProblem={onUnlinkProblem}
-          onFilterArchiveByNode={(nextChapterId, nextNodeId) => {
-            setChapterId(nextChapterId);
-            setKnowledgeNodeId(nextNodeId);
-          }}
-          onPracticeInLab={onPracticeInLab}
-          onRecordNewForNode={onRecordNewForNode}
-        />
-      </div>
 
       {/* Weak Nodes & Chapter Correlation (Pure local mastery statistics, no AI claims) */}
       <section className="panel weak-analysis-panel" data-testid="knowledge-weak-analysis">
@@ -618,11 +553,6 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({
                 const state = knowledgeStates[problem.knowledge_node_id];
                 const isExpanded = expandedProblemId === problem.id;
                 const relatedAttempts = store.attempts.filter((a) => a.problem_id === problem.id);
-                const extraLinks = getExtraLinksForProblem(
-                  problem.id,
-                  store.problem_knowledge_links ?? [],
-                  problem.knowledge_node_id
-                );
 
                 return (
                   <article key={problem.id} className="panel archive-card" data-testid="knowledge-archive-card">
@@ -649,35 +579,6 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({
                             text={problem.stem}
                             data-testid="knowledge-card-stem"
                           />
-                          {extraLinks.length > 0 && (
-                            <div className="kg-archive-link-row">
-                              {extraLinks.map((lnk) => {
-                                const linkedNode = getKnowledgeNodeById(lnk.knowledge_node_id);
-                                return (
-                                  <span
-                                    key={lnk.id}
-                                    role="button"
-                                    tabIndex={0}
-                                    className={`chip kg-role-chip kg-role-${lnk.link_role} kg-jump-chip`}
-                                    title={`在知识图谱中定位「${linkedNode.name}」`}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handleLocateNodeOnGraph(lnk.knowledge_node_id);
-                                    }}
-                                    onKeyDown={(e) => {
-                                      if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                        handleLocateNodeOnGraph(lnk.knowledge_node_id);
-                                      }
-                                    }}
-                                  >
-                                    {PROBLEM_LINK_ROLE_META[lnk.link_role].shortLabel}：{linkedNode.name}
-                                  </span>
-                                );
-                              })}
-                            </div>
-                          )}
                         </div>
                       </button>
 
@@ -690,15 +591,6 @@ export const KnowledgePage: React.FC<KnowledgePageProps> = ({
                         >
                           <Play size={13} />
                           <span>Lab 复练</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-xs"
-                          onClick={() => handleLocateNodeOnGraph(problem.knowledge_node_id)}
-                          data-testid={`knowledge-locate-graph-${problem.id}`}
-                        >
-                          <Network size={13} />
-                          <span>图谱定位</span>
                         </button>
                         <button
                           type="button"

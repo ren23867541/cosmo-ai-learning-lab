@@ -16,24 +16,10 @@ import {
   type RecordAttemptInput,
   type StorageLike,
 } from './storage';
-import {
-  addCustomRelation,
-  buildKnowledgeGraphSnapshot,
-  deriveAllProblemLinks,
-  linkProblemToKnowledgeNode,
-  mergeKnowledgeRelations,
-  removeCustomRelation,
-  unlinkProblemFromKnowledgeNode,
-  type CreateRelationInput,
-  type LinkProblemInput,
-} from './knowledgeGraph';
 import type {
   CosmoStoreData,
-  KnowledgeGraphSnapshot,
-  KnowledgeRelation,
   PracticeAttempt,
   ProblemFilterOptions,
-  ProblemKnowledgeLink,
   UserKnowledgeState,
   UserProfile,
   WrongProblem,
@@ -95,30 +81,11 @@ export interface AttemptRepository {
   ): { attempt: PracticeAttempt; notice: string | null };
 }
 
-/**
- * 知识图谱统一数据仓库接口
- * 字段与云端 `public.knowledge_relations` / `public.problem_knowledge_links`
- * （supabase/migrations/0003_knowledge_graph.sql）保持 1:1 对齐
- */
-export interface KnowledgeGraphRepository {
-  listRelations(): KnowledgeRelation[];
-  addRelation(input: CreateRelationInput, now?: Date): KnowledgeRelation;
-  removeRelation(relationId: string, now?: Date): boolean;
-  listProblemLinks(): ProblemKnowledgeLink[];
-  linkProblem(input: LinkProblemInput, now?: Date): ProblemKnowledgeLink;
-  unlinkProblem(linkId: string, now?: Date): boolean;
-  buildSnapshot(
-    knowledgeStates: Record<string, UserKnowledgeState>,
-    now?: Date
-  ): KnowledgeGraphSnapshot;
-}
-
 export interface CosmoDataLayer {
   readonly backend: 'local_storage' | 'supabase_gated';
   readonly backendLabel: string;
   readonly problems: WrongProblemRepository;
   readonly attempts: AttemptRepository;
-  readonly graph: KnowledgeGraphRepository;
   getSnapshot(): CosmoStoreData;
   updateProfile(patch: Partial<UserProfile>, now?: Date): UserProfile;
   markVariantDisputed(variantId: string, now?: Date): string[];
@@ -233,65 +200,6 @@ export class LocalStorageAttemptRepository implements AttemptRepository {
   }
 }
 
-export class LocalStorageKnowledgeGraphRepository implements KnowledgeGraphRepository {
-  private readonly holder: LocalStoreStateHolder;
-
-  constructor(holder: LocalStoreStateHolder) {
-    this.holder = holder;
-  }
-
-  listRelations(): KnowledgeRelation[] {
-    return mergeKnowledgeRelations(this.holder.read().custom_relations ?? []);
-  }
-
-  addRelation(input: CreateRelationInput, now = new Date()): KnowledgeRelation {
-    const { next, created } = addCustomRelation(this.holder.read(), input, now);
-    this.holder.commit(next);
-    return created;
-  }
-
-  removeRelation(relationId: string, now = new Date()): boolean {
-    const { next, removed } = removeCustomRelation(this.holder.read(), relationId, now);
-    if (removed) {
-      this.holder.commit(next);
-    }
-    return removed;
-  }
-
-  listProblemLinks(): ProblemKnowledgeLink[] {
-    const snap = this.holder.read();
-    return deriveAllProblemLinks(snap.wrong_problems, snap.problem_knowledge_links ?? []);
-  }
-
-  linkProblem(input: LinkProblemInput, now = new Date()): ProblemKnowledgeLink {
-    const { next, link } = linkProblemToKnowledgeNode(this.holder.read(), input, now);
-    this.holder.commit(next);
-    return link;
-  }
-
-  unlinkProblem(linkId: string, now = new Date()): boolean {
-    const { next, removed } = unlinkProblemFromKnowledgeNode(this.holder.read(), linkId, now);
-    if (removed) {
-      this.holder.commit(next);
-    }
-    return removed;
-  }
-
-  buildSnapshot(
-    knowledgeStates: Record<string, UserKnowledgeState>,
-    now = new Date()
-  ): KnowledgeGraphSnapshot {
-    const snap = this.holder.read();
-    return buildKnowledgeGraphSnapshot(
-      snap.wrong_problems,
-      knowledgeStates,
-      snap.custom_relations ?? [],
-      snap.problem_knowledge_links ?? [],
-      now
-    );
-  }
-}
-
 /**
  * 创建本地 LocalStorage Data Layer（包装现有 src/lib/storage.ts，兼容 key: cosmo-3-phase1）
  */
@@ -299,14 +207,12 @@ export function createLocalDataLayer(storage?: StorageLike, now = new Date()): C
   const holder = new LocalStoreStateHolder(storage, now);
   const problems = new LocalStorageWrongProblemRepository(holder);
   const attempts = new LocalStorageAttemptRepository(holder);
-  const graph = new LocalStorageKnowledgeGraphRepository(holder);
 
   return {
     backend: 'local_storage',
     backendLabel: '本地存储模式（LocalStorage · 云端 Supabase 实现待安全门禁）',
     problems,
     attempts,
-    graph,
     getSnapshot: () => holder.read(),
     updateProfile: (patch, at = new Date()) => {
       const next = updateProfile(holder.read(), patch, at);
@@ -341,7 +247,6 @@ export function createLocalDataLayer(storage?: StorageLike, now = new Date()): C
         wrong_problems: [],
         attempts: [],
         disputed_variant_ids: [],
-        problem_knowledge_links: [],
         updated_at: at.toISOString(),
       };
       return holder.commit(next);
@@ -366,8 +271,6 @@ export const SUPABASE_DATA_LAYER_GATE_STATUS = {
     'public.variants',
     'public.variant_verifications',
     'public.ai_usage_ledger',
-    'public.knowledge_relations',
-    'public.problem_knowledge_links',
   ] as const,
 };
 

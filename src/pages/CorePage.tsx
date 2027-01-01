@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -38,7 +38,6 @@ import type { WrongProblemPatch } from '../lib/dataLayer';
 interface CorePageProps {
   problems: WrongProblem[];
   aiGateway?: AiGateway;
-  initialNodeId?: string | null;
   onCreateProblem: (input: CreateProblemInput) => WrongProblem;
   onUpdateProblem?: (problemId: string, patch: WrongProblemPatch) => void;
   onPracticeInLab: (problemId: string) => void;
@@ -88,7 +87,6 @@ function isInsideInlineDollar(text: string, cursorPos: number): boolean {
 export const CorePage: React.FC<CorePageProps> = ({
   problems,
   aiGateway,
-  initialNodeId,
   onCreateProblem,
   onUpdateProblem,
   onPracticeInLab,
@@ -97,24 +95,11 @@ export const CorePage: React.FC<CorePageProps> = ({
   const gateway = useMemo(() => aiGateway ?? new AiGateway(), [aiGateway]);
 
   const [subject, setSubject] = useState<string>(SUBJECT_LIST[0]);
-  const [chapterId, setChapterId] = useState<string>(() =>
-    initialNodeId ? getKnowledgeNodeById(initialNodeId).chapter_id : KNOWLEDGE_CHAPTERS[0].id
-  );
+  const [chapterId, setChapterId] = useState<string>(KNOWLEDGE_CHAPTERS[0].id);
   const chapterNodes = useMemo(() => getNodesByChapter(chapterId), [chapterId]);
-  const [knowledgeNodeId, setKnowledgeNodeId] = useState<string>(() =>
-    initialNodeId
-      ? getKnowledgeNodeById(initialNodeId).id
-      : KNOWLEDGE_CHAPTERS[0]
-        ? getNodesByChapter(KNOWLEDGE_CHAPTERS[0].id)[0].id
-        : 'math-other-00'
+  const [knowledgeNodeId, setKnowledgeNodeId] = useState<string>(
+    KNOWLEDGE_CHAPTERS[0] ? getNodesByChapter(KNOWLEDGE_CHAPTERS[0].id)[0].id : 'math-other-00'
   );
-
-  useEffect(() => {
-    if (!initialNodeId) return;
-    const node = getKnowledgeNodeById(initialNodeId);
-    setChapterId(node.chapter_id);
-    setKnowledgeNodeId(node.id);
-  }, [initialNodeId]);
   const [stem, setStem] = useState('');
   const [myAnswer, setMyAnswer] = useState('');
   const [correctAnswer, setCorrectAnswer] = useState('');
