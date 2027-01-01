@@ -15,10 +15,10 @@
 | **Team Format** | Solo |
 | **Author (Public Handle)** | `ren23867541` |
 | **Public Git Init Date** | `2026-12-31` BJT *(clean public repository initialized in real time under G-PUB-3; no backdated commits)* |
-| **Public Repository** | Pending public repository approval & creation *(G-PUB-6)* |
-| **Devpost Submission** | Pending Devpost submission after all compliance gates pass *(G-SUB-1)* |
-| **Demo Video (2–3 min)** | Pending demo hosting & privacy review *(G-PRV-2)* |
-| **Submission Snapshot Date** | Pending final submission *(target: 2027-01-18 evening BJT; official deadline: 2027-01-19 06:00 BJT / 2027-01-18 16:00 CST)* |
+| **Public Repository** | https://github.com/ren23867541/cosmo-ai-learning-lab |
+| **Devpost Submission** | https://devpost.com/software/project-ptuh6frq08n7 |
+| **Demo Video (2–3 min)** | https://youtu.be/HxpGgOult7Q |
+| **Submission Snapshot Date** | 2027-01-01 submitted |
 
 ---
 
