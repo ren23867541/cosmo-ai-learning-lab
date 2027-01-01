@@ -1,0 +1,156 @@
+{
+  "labels": {
+    "L0": "L0 主力服务",
+    "L1": "L1 异构备用服务",
+    "L2": "L2 缓存/本地确定性/手动降级",
+    "L3": "L3 配额耗尽/预算熔断"
+  },
+  "L0 timeout -> L1": {
+    "idempotency_key": "fault-l0-timeout",
+    "task": "diagnose",
+    "ok": true,
+    "data": {
+      "knowledge_node_id": "math-deriv-03",
+      "chapter_id": "ch-deriv",
+      "error_reason_category": "审题漏看定义域或约束",
+      "confidence": 0.9,
+      "confidence_band": "high",
+      "evidence": [
+        "stub"
+      ],
+      "suggestions": [
+        "check"
+      ],
+      "label": "外部模型诊断（测试桩）",
+      "is_ai_generated": true
+    },
+    "source": "external_model",
+    "degraded": true,
+    "degrade_reason": "[timeout] 任务执行超过超时阈值 (25ms) -> 降级至 L1 异构备用服务",
+    "fallback_level": "L1",
+    "provider_name": "l1_backup",
+    "honest_label": "外部模型服务 (l1_backup)",
+    "latency_ms": 26,
+    "usage": {
+      "units": 1,
+      "estimated_cost_cny": 0.01
+    },
+    "cached": false,
+    "error_code": null,
+    "degrade_trail": [
+      {
+        "level": "L0",
+        "trigger": "timeout",
+        "reason": "任务执行超过超时阈值 (25ms)",
+        "provider": "l0_slow"
+      }
+    ]
+  },
+  "L0+L1 fail -> L2": {
+    "idempotency_key": "fault-l0l1-error",
+    "task": "diagnose",
+    "ok": true,
+    "data": {
+      "knowledge_node_id": "math-deriv-03",
+      "chapter_id": "ch-deriv",
+      "error_reason_category": "审题漏看定义域或约束",
+      "confidence": 0.85,
+      "confidence_band": "high",
+      "evidence": [
+        "题干含对数/根号等定义域约束，错答包含负无穷区间而正答受限于 x>0"
+      ],
+      "suggestions": [
+        "解题第 1 步强制写出定义域与隐含约束（如 x>0、Δ>0、象限范围）",
+        "最终答案写出前再与第 1 步约束逐项取交集"
+      ],
+      "label": "本地规则诊断·非AI",
+      "is_ai_generated": false
+    },
+    "source": "local_deterministic",
+    "degraded": true,
+    "degrade_reason": "[unavailable] upstream 500 -> 降级至 L2 缓存/本地确定性/手动降级",
+    "fallback_level": "L2",
+    "provider_name": "local_deterministic_provider",
+    "honest_label": "本地规则诊断·非AI",
+    "latency_ms": 0,
+    "usage": {
+      "units": 1,
+      "estimated_cost_cny": 0
+    },
+    "cached": false,
+    "error_code": null,
+    "degrade_trail": [
+      {
+        "level": "L0",
+        "trigger": "unavailable",
+        "reason": "upstream 500",
+        "provider": "l0_500"
+      },
+      {
+        "level": "L1",
+        "trigger": "unavailable",
+        "reason": "upstream 500",
+        "provider": "l1_500"
+      }
+    ]
+  },
+  "unconfigured -> L2 manual": {
+    "idempotency_key": "fault-unconfigured",
+    "task": "ocr",
+    "ok": false,
+    "data": {
+      "raw_text": null,
+      "confidence": null,
+      "risk_spans": [],
+      "status": "unavailable",
+      "manual_input_required": true,
+      "fallback_guide": "当前未接入外部 OCR 识题服务，系统不会编造识别文本。请对照原图使用数学符号快捷栏手动录入题干，并在提交前逐项核对括号、上下标与易混字符。"
+    },
+    "source": "unavailable",
+    "degraded": true,
+    "degrade_reason": "[unconfigured] 外部服务未配置：external_http_adapter 未配置 -> 降级至 L2 缓存/本地确定性/手动降级",
+    "fallback_level": "L2",
+    "provider_name": "local_deterministic_provider",
+    "honest_label": "未接入外部OCR·降级手动录入（不编造文本）",
+    "latency_ms": 0,
+    "usage": {
+      "units": 0,
+      "estimated_cost_cny": 0
+    },
+    "cached": false,
+    "error_code": "OCR_UNAVAILABLE",
+    "degrade_trail": [
+      {
+        "level": "L0",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：external_http_adapter 未配置",
+        "provider": "external_http_adapter"
+      },
+      {
+        "level": "L1",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：hetero_backup_unconfigured 未配置",
+        "provider": "hetero_backup_unconfigured"
+      }
+    ]
+  },
+  "quota -> L3": {
+    "idempotency_key": "fault-quota-2",
+    "task": "diagnose",
+    "ok": false,
+    "data": null,
+    "source": "unavailable",
+    "degraded": true,
+    "degrade_reason": "任务 diagnose 今日配额已耗尽 (1/1)",
+    "fallback_level": "L3",
+    "provider_name": "quota_circuit_breaker",
+    "honest_label": "L3 今日配额耗尽·保留手动录入与本地练习",
+    "latency_ms": 0,
+    "usage": {
+      "units": 0,
+      "estimated_cost_cny": 0
+    },
+    "cached": false,
+    "error_code": "QUOTA_EXCEEDED"
+  }
+}

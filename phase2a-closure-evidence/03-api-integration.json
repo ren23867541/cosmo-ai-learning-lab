@@ -1,0 +1,424 @@
+{
+  "POST /api/ocr/recognize": {
+    "idempotency_key": "closure-ocr",
+    "task": "ocr",
+    "ok": false,
+    "data": {
+      "raw_text": null,
+      "confidence": null,
+      "risk_spans": [],
+      "status": "unavailable",
+      "manual_input_required": true,
+      "fallback_guide": "当前未接入外部 OCR 识题服务，系统不会编造识别文本。请对照原图使用数学符号快捷栏手动录入题干，并在提交前逐项核对括号、上下标与易混字符。"
+    },
+    "source": "unavailable",
+    "degraded": true,
+    "degrade_reason": "[unconfigured] 外部服务未配置：external_http_adapter 未配置 -> 降级至 L2 缓存/本地确定性/手动降级",
+    "fallback_level": "L2",
+    "provider_name": "local_deterministic_provider",
+    "honest_label": "未接入外部OCR·降级手动录入（不编造文本）",
+    "latency_ms": 1,
+    "usage": {
+      "units": 0,
+      "estimated_cost_cny": 0
+    },
+    "cached": false,
+    "error_code": "OCR_UNAVAILABLE",
+    "degrade_trail": [
+      {
+        "level": "L0",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：external_http_adapter 未配置",
+        "provider": "external_http_adapter"
+      },
+      {
+        "level": "L1",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：hetero_backup_unconfigured 未配置",
+        "provider": "hetero_backup_unconfigured"
+      }
+    ]
+  },
+  "POST /api/diagnose": {
+    "idempotency_key": "closure-diagnose",
+    "task": "diagnose",
+    "ok": true,
+    "data": {
+      "knowledge_node_id": "math-deriv-03",
+      "chapter_id": "ch-deriv",
+      "error_reason_category": "审题漏看定义域或约束",
+      "confidence": 0.85,
+      "confidence_band": "high",
+      "evidence": [
+        "题干含对数/根号等定义域约束，错答包含负无穷区间而正答受限于 x>0"
+      ],
+      "suggestions": [
+        "解题第 1 步强制写出定义域与隐含约束（如 x>0、Δ>0、象限范围）",
+        "最终答案写出前再与第 1 步约束逐项取交集"
+      ],
+      "label": "本地规则诊断·非AI",
+      "is_ai_generated": false
+    },
+    "source": "local_deterministic",
+    "degraded": true,
+    "degrade_reason": "[unconfigured] 外部服务未配置：external_http_adapter 未配置 -> 降级至 L2 缓存/本地确定性/手动降级",
+    "fallback_level": "L2",
+    "provider_name": "local_deterministic_provider",
+    "honest_label": "本地规则诊断·非AI",
+    "latency_ms": 3,
+    "usage": {
+      "units": 1,
+      "estimated_cost_cny": 0
+    },
+    "cached": false,
+    "error_code": null,
+    "degrade_trail": [
+      {
+        "level": "L0",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：external_http_adapter 未配置",
+        "provider": "external_http_adapter"
+      },
+      {
+        "level": "L1",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：hetero_backup_unconfigured 未配置",
+        "provider": "hetero_backup_unconfigured"
+      }
+    ]
+  },
+  "POST /api/variants/generate": {
+    "idempotency_key": "closure-generate",
+    "task": "generate_variant",
+    "ok": true,
+    "data": {
+      "knowledge_node_id": "math-deriv-01",
+      "chapter_id": "ch-deriv",
+      "tier": "L2",
+      "tier_label": "L2 同构变式",
+      "stem": "已知函数 $f(x) = e^{5x} + 1\\ln x$（$x > 0$），求导函数 $f'(x)$ 在 $x = 1$ 处的值 $f'(1)$。",
+      "hint": "注意复合函数 $e^{ax}$ 求导需乘内层导数 $a$，且 $(\\ln x)' = \\frac{1}{x}$。 将 $x=1$ 代入 $f'(x) = ae^{ax} + \\frac{b}{x}$。",
+      "hint_step_1": "注意复合函数 $e^{ax}$ 求导需乘内层导数 $a$，且 $(\\ln x)' = \\frac{1}{x}$。",
+      "hint_step_2": "将 $x=1$ 代入 $f'(x) = ae^{ax} + \\frac{b}{x}$。",
+      "solution": "由链式法则得 $f'(x) = 5e^{5x} + \\frac{1}{x}$（$x>0$），故 $f'(1) = 5e^{5} + 1$。",
+      "answer": "$5e^{5} + 1$",
+      "verification_spec": {
+        "task_type": "derivative_at_point",
+        "symbols": [
+          "x"
+        ],
+        "expr": "exp(5*x) + 1*ln(x)",
+        "expected_answer_sympy": "5*exp(5) + 1",
+        "constraints": [
+          "x > 0"
+        ],
+        "level": "A",
+        "domain": "x > 0"
+      },
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）",
+      "is_ai_generated": false
+    },
+    "source": "local_deterministic",
+    "degraded": true,
+    "degrade_reason": "[unconfigured] 外部服务未配置：external_http_adapter 未配置 -> 降级至 L2 缓存/本地确定性/手动降级",
+    "fallback_level": "L2",
+    "provider_name": "local_deterministic_provider",
+    "honest_label": "本地规则模板生成·rule_generated（非AI）",
+    "latency_ms": 0,
+    "usage": {
+      "units": 1,
+      "estimated_cost_cny": 0
+    },
+    "cached": false,
+    "error_code": null,
+    "degrade_trail": [
+      {
+        "level": "L0",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：external_http_adapter 未配置",
+        "provider": "external_http_adapter"
+      },
+      {
+        "level": "L1",
+        "trigger": "unconfigured",
+        "reason": "外部服务未配置：hetero_backup_unconfigured 未配置",
+        "provider": "hetero_backup_unconfigured"
+      }
+    ]
+  },
+  "POST /api/verify/sympy": {
+    "good": {
+      "idempotency_key": "closure-verify-good",
+      "task": "verify",
+      "ok": true,
+      "data": {
+        "level": "A",
+        "status": "passed",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0,
+            "counterexample": null,
+            "passed": true
+          },
+          "diff_var": "x",
+          "order": 1,
+          "eval_point": null,
+          "computed_derivative": "3*x**2 + 4*x - 5",
+          "computed_target": "3*x**2 + 4*x - 5",
+          "expected_parsed": "3*x**2 + 4*x - 5"
+        },
+        "latency_ms": 1318.89,
+        "error_code": null
+      },
+      "source": "local_deterministic",
+      "degraded": false,
+      "degrade_reason": null,
+      "fallback_level": "L0",
+      "provider_name": "sympy_local_service",
+      "honest_label": "本地 SymPy 符号引擎",
+      "latency_ms": 1395,
+      "usage": {
+        "units": 1,
+        "estimated_cost_cny": 0
+      },
+      "cached": false,
+      "error_code": null,
+      "degrade_trail": []
+    },
+    "bad": {
+      "idempotency_key": "closure-verify-bad",
+      "task": "verify",
+      "ok": true,
+      "data": {
+        "level": "A",
+        "status": "failed",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": null,
+          "symbolic_method": "direct",
+          "simplified_diff": "2*x",
+          "numeric_cross_check": {
+            "checked_points": 1,
+            "passed_points": 0,
+            "max_abs_error": 0.7400000000000002,
+            "counterexample": {
+              "point": {
+                "x": 0.37
+              },
+              "expr_a": -3.1092999999999997,
+              "expr_b": -3.8493,
+              "abs_error": 0.7400000000000002
+            },
+            "passed": false
+          },
+          "diff_var": "x",
+          "order": 1,
+          "eval_point": null,
+          "computed_derivative": "3*x**2 + 4*x - 5",
+          "computed_target": "3*x**2 + 4*x - 5",
+          "expected_parsed": "3*x**2 + 2*x - 5"
+        },
+        "latency_ms": 777.13,
+        "error_code": null
+      },
+      "source": "local_deterministic",
+      "degraded": false,
+      "degrade_reason": null,
+      "fallback_level": "L0",
+      "provider_name": "sympy_local_service",
+      "honest_label": "本地 SymPy 符号引擎",
+      "latency_ms": 784,
+      "usage": {
+        "units": 1,
+        "estimated_cost_cny": 0
+      },
+      "cached": false,
+      "error_code": null,
+      "degrade_trail": []
+    }
+  },
+  "POST /api/grade": {
+    "correct": {
+      "idempotency_key": "closure-grade-correct",
+      "task": "grade",
+      "ok": true,
+      "data": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 1,
+            "passed_points": 1,
+            "max_abs_error": 0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "4*sqrt(6)/3",
+          "expected_parsed": "4*sqrt(6)/3",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "student_domain": "constant_real",
+            "expected_domain": "constant_real"
+          }
+        },
+        "latency_ms": 691.27,
+        "error_code": null,
+        "feedback": "SymPy 符号判题确认等价正确。",
+        "fallback_self_check_required": false
+      },
+      "source": "local_deterministic",
+      "degraded": false,
+      "degrade_reason": null,
+      "fallback_level": "L0",
+      "provider_name": "sympy_local_service",
+      "honest_label": "本地 SymPy 符号引擎",
+      "latency_ms": 698,
+      "usage": {
+        "units": 1,
+        "estimated_cost_cny": 0
+      },
+      "cached": false,
+      "error_code": null,
+      "degrade_trail": []
+    },
+    "incorrect": {
+      "idempotency_key": "closure-grade-incorrect",
+      "task": "grade",
+      "ok": true,
+      "data": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": false,
+          "symbolic_method": "nonzero_constant",
+          "simplified_diff": "2 - 4*sqrt(6)/3",
+          "numeric_cross_check": {
+            "checked_points": 1,
+            "passed_points": 0,
+            "max_abs_error": 1.2659863237109041,
+            "counterexample": {
+              "expr_a": "(2+0j)",
+              "expr_b": "(3.265986323710904+0j)",
+              "abs_error": 1.2659863237109041
+            },
+            "passed": false
+          },
+          "student_parsed": "2",
+          "expected_parsed": "4*sqrt(6)/3",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "student_domain": "constant_real",
+            "expected_domain": "constant_real"
+          }
+        },
+        "latency_ms": 603.55,
+        "error_code": null,
+        "feedback": "SymPy 符号判题确认与参考答案不等价。",
+        "fallback_self_check_required": false
+      },
+      "source": "local_deterministic",
+      "degraded": false,
+      "degrade_reason": null,
+      "fallback_level": "L0",
+      "provider_name": "sympy_local_service",
+      "honest_label": "本地 SymPy 符号引擎",
+      "latency_ms": 608,
+      "usage": {
+        "units": 1,
+        "estimated_cost_cny": 0
+      },
+      "cached": false,
+      "error_code": null,
+      "degrade_trail": []
+    },
+    "uncertain": {
+      "idempotency_key": "closure-grade-uncertain",
+      "task": "grade",
+      "ok": true,
+      "data": {
+        "verdict": "uncertain",
+        "grade_source": "self_checked_fallback",
+        "is_certain": false,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "parse_error": "Expression contains unsupported non-ASCII characters",
+          "student_raw": "根号六"
+        },
+        "latency_ms": 223.22,
+        "error_code": "PARSE_ERROR",
+        "feedback": "无法确认表达式等价性（uncertain），系统不判错，请对照解析自评。",
+        "fallback_self_check_required": true
+      },
+      "source": "local_deterministic",
+      "degraded": false,
+      "degrade_reason": null,
+      "fallback_level": "L0",
+      "provider_name": "sympy_local_service",
+      "honest_label": "本地 SymPy 符号引擎",
+      "latency_ms": 282,
+      "usage": {
+        "units": 1,
+        "estimated_cost_cny": 0
+      },
+      "cached": false,
+      "error_code": null,
+      "degrade_trail": []
+    }
+  },
+  "GET /api/quota": {
+    "check": {
+      "allowed": true,
+      "reason": "ok",
+      "message": "配额与预算校验通过",
+      "remaining_units": 1,
+      "used_units": 1,
+      "limit_units": 2,
+      "daily_cost_cny": 0,
+      "daily_budget_limit_cny": 2,
+      "budget_state": "normal"
+    },
+    "ledger": [
+      {
+        "id": "ledger-1798715377843-1",
+        "timestamp": "2026-12-31T11:09:37.843Z",
+        "date": "2026-12-31",
+        "user_id": "anonymous",
+        "idempotency_key": "closure-quota-1",
+        "task": "diagnose",
+        "source": "local_deterministic",
+        "provider_name": "local_deterministic_provider",
+        "fallback_level": "L2",
+        "degraded": true,
+        "degrade_reason": "[unconfigured] 外部服务未配置：external_http_adapter 未配置 -> 降级至 L2 缓存/本地确定性/手动降级",
+        "units": 1,
+        "estimated_cost_cny": 0,
+        "latency_ms": 1,
+        "status": "degraded"
+      }
+    ]
+  }
+}

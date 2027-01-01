@@ -1,0 +1,389 @@
+{
+  "generated_at": "2026-12-31T11:56:50.577Z",
+  "coverage_audit": {
+    "standard_node_count": 16,
+    "fallback_node_count": 1,
+    "supported_rule_variant_nodes_count": 16,
+    "three_numbers": {
+      "full_parametric_generation": 16,
+      "ab_verified": {
+        "total": 16,
+        "A": 11,
+        "B": 5
+      },
+      "intersection_full_rule_generated": 16
+    },
+    "generation_distribution": {
+      "full_parametric": 16,
+      "template_only": 0,
+      "fallback": 1
+    },
+    "verification_distribution_standard_16": {
+      "A": 11,
+      "B": 5,
+      "C": 0
+    },
+    "verification_distribution_total_17": {
+      "A": 11,
+      "B": 5,
+      "C": 1
+    },
+    "cross_matrix": {
+      "full_parametric_x_A": 11,
+      "full_parametric_x_B": 5,
+      "full_parametric_x_C": 0,
+      "template_only_x_A": 0,
+      "template_only_x_B": 0,
+      "template_only_x_C": 0,
+      "fallback_x_C": 1
+    },
+    "a_level_nodes_11": [
+      "math-deriv-01",
+      "math-deriv-02",
+      "math-deriv-03",
+      "math-trig-01",
+      "math-trig-02",
+      "math-seq-01",
+      "math-seq-02",
+      "math-seq-03",
+      "math-seq-04",
+      "math-conic-01",
+      "math-conic-02"
+    ],
+    "b_level_nodes_5": [
+      "math-deriv-04",
+      "math-trig-03",
+      "math-trig-04",
+      "math-conic-03",
+      "math-conic-04"
+    ],
+    "c_level_nodes_1": [
+      "math-other-00"
+    ],
+    "honest_disclosure_summary": "16 个高中数学标准考点（另含 1 个 C 级兜底考点，共 17 节点）：完整参数化生成 16/16；A/B 级验证 16/16（A 级 11、B 级 5）；两者交集（完整规则生成）16/16。生成分布：完整参数化 16、模板 0、兜底 1；验证分布（17 节点）：A 级 11、B 级 5、C 级 1。",
+    "matches_original_B_coverage_audit_json": true,
+    "seed_invariance_0_to_23_all_identical": true
+  },
+  "expand_trig_boundary": {
+    "probe_m4_n1_sin_plus": {
+      "status": "uncertain",
+      "error_code": "EQUIVALENCE_UNCERTAIN",
+      "latency_ms": 1047
+    },
+    "trig02_L2_reachable_48_combos": {
+      "total": 48,
+      "passed": 47,
+      "uncertain": 1,
+      "failed": 0,
+      "non_passed_details": [
+        {
+          "a": 1,
+          "m": 3,
+          "n": 1,
+          "sign": -1,
+          "kind": "cos",
+          "expr": "1*(cos(3*x)*cos(1*x) - sin(3*x)*sin(1*x))",
+          "expected": "1*cos(4*x)",
+          "sympy_status": "uncertain",
+          "sympy_level": "A",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 822
+        }
+      ]
+    },
+    "matrix_scan_m2_to_6": {
+      "total": 60,
+      "passed": 45,
+      "uncertain": 15,
+      "failed": 0,
+      "non_passed_details": [
+        {
+          "m": 3,
+          "n": 1,
+          "sign": -1,
+          "kind": "cos",
+          "kOut": 4,
+          "expr": "1*(cos(3*x)*cos(1*x) - sin(3*x)*sin(1*x))",
+          "expected": "1*cos(4*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 871
+        },
+        {
+          "m": 4,
+          "n": 1,
+          "sign": 1,
+          "kind": "sin",
+          "kOut": 5,
+          "expr": "1*(sin(4*x)*cos(1*x) + cos(4*x)*sin(1*x))",
+          "expected": "1*sin(5*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1323
+        },
+        {
+          "m": 4,
+          "n": 1,
+          "sign": -1,
+          "kind": "cos",
+          "kOut": 5,
+          "expr": "1*(cos(4*x)*cos(1*x) - sin(4*x)*sin(1*x))",
+          "expected": "1*cos(5*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 999
+        },
+        {
+          "m": 4,
+          "n": 2,
+          "sign": 1,
+          "kind": "sin",
+          "kOut": 6,
+          "expr": "1*(sin(4*x)*cos(2*x) + cos(4*x)*sin(2*x))",
+          "expected": "1*sin(6*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1148
+        },
+        {
+          "m": 4,
+          "n": 2,
+          "sign": -1,
+          "kind": "cos",
+          "kOut": 6,
+          "expr": "1*(cos(4*x)*cos(2*x) - sin(4*x)*sin(2*x))",
+          "expected": "1*cos(6*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1052
+        },
+        {
+          "m": 5,
+          "n": 1,
+          "sign": 1,
+          "kind": "cos",
+          "kOut": 4,
+          "expr": "1*(cos(5*x)*cos(1*x) + sin(5*x)*sin(1*x))",
+          "expected": "1*cos(4*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 798
+        },
+        {
+          "m": 5,
+          "n": 3,
+          "sign": 1,
+          "kind": "sin",
+          "kOut": 8,
+          "expr": "1*(sin(5*x)*cos(3*x) + cos(5*x)*sin(3*x))",
+          "expected": "1*sin(8*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1217
+        },
+        {
+          "m": 5,
+          "n": 3,
+          "sign": -1,
+          "kind": "cos",
+          "kOut": 8,
+          "expr": "1*(cos(5*x)*cos(3*x) - sin(5*x)*sin(3*x))",
+          "expected": "1*cos(8*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1041
+        },
+        {
+          "m": 6,
+          "n": 2,
+          "sign": 1,
+          "kind": "sin",
+          "kOut": 8,
+          "expr": "1*(sin(6*x)*cos(2*x) + cos(6*x)*sin(2*x))",
+          "expected": "1*sin(8*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1365
+        },
+        {
+          "m": 6,
+          "n": 2,
+          "sign": 1,
+          "kind": "cos",
+          "kOut": 4,
+          "expr": "1*(cos(6*x)*cos(2*x) + sin(6*x)*sin(2*x))",
+          "expected": "1*cos(4*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1064
+        },
+        {
+          "m": 6,
+          "n": 2,
+          "sign": -1,
+          "kind": "cos",
+          "kOut": 8,
+          "expr": "1*(cos(6*x)*cos(2*x) - sin(6*x)*sin(2*x))",
+          "expected": "1*cos(8*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1280
+        },
+        {
+          "m": 6,
+          "n": 4,
+          "sign": 1,
+          "kind": "sin",
+          "kOut": 10,
+          "expr": "1*(sin(6*x)*cos(4*x) + cos(6*x)*sin(4*x))",
+          "expected": "1*sin(10*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1348
+        },
+        {
+          "m": 6,
+          "n": 4,
+          "sign": 1,
+          "kind": "cos",
+          "kOut": 2,
+          "expr": "1*(cos(6*x)*cos(4*x) + sin(6*x)*sin(4*x))",
+          "expected": "1*cos(2*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1283
+        },
+        {
+          "m": 6,
+          "n": 4,
+          "sign": -1,
+          "kind": "sin",
+          "kOut": 2,
+          "expr": "1*(sin(6*x)*cos(4*x) - cos(6*x)*sin(4*x))",
+          "expected": "1*sin(2*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1286
+        },
+        {
+          "m": 6,
+          "n": 4,
+          "sign": -1,
+          "kind": "cos",
+          "kOut": 10,
+          "expr": "1*(cos(6*x)*cos(4*x) - sin(6*x)*sin(4*x))",
+          "expected": "1*cos(10*x)",
+          "sympy_status": "uncertain",
+          "error_code": "EQUIVALENCE_UNCERTAIN",
+          "latency_ms": 1450
+        }
+      ]
+    },
+    "root_cause_repro_m3_n1_cos_minus": {
+      "seed_hit_in_buildTrig02_L2": 36,
+      "seed_formula": "36 + 48*k",
+      "a_1": {
+        "expr": "1*(cos(3*x)*cos(1*x) - sin(3*x)*sin(1*x))",
+        "expected": "1*cos(4*x)",
+        "sympy_1_12_status": "uncertain",
+        "symbolic_method": "direct",
+        "diff_after_simplify": "-8*sin(x)**4 + 8*sin(x)**2 + cos(4*x) - 1",
+        "simplify_expand_trig_is_zero": true
+      },
+      "a_2": {
+        "expr": "2*(cos(3*x)*cos(1*x) - sin(3*x)*sin(1*x))",
+        "expected": "2*cos(4*x)",
+        "sympy_1_12_status": "passed",
+        "symbolic_method": "simplify",
+        "simplify_expand_trig_is_zero": true
+      },
+      "a_3": {
+        "expr": "3*(cos(3*x)*cos(1*x) - sin(3*x)*sin(1*x))",
+        "expected": "3*cos(4*x)",
+        "sympy_1_12_status": "passed",
+        "symbolic_method": "simplify",
+        "simplify_expand_trig_is_zero": true
+      },
+      "trig02_L3_exhaustive_72": {
+        "total": 72,
+        "passed": 72,
+        "non_passed": 0
+      },
+      "trig02_L4_sample_36": {
+        "total": 36,
+        "passed": 36,
+        "non_passed": 0
+      },
+      "finding_note": "W1/W2 report & localDeterministic.ts:2245 claimed all 48/48 math-trig-02 L2 combos prove symbolically after replacing (4,1) with (2,1). Exhaustive live SymPy 1.12 /verify scan shows 47/48 passed and 1/48 uncertain (a=1, m=3, n=1, sign=-1, kind='cos', hit at seed=36+48k, outside the original 0..23 seed sweep). Safe degradation to uncertain (zero false pass/fail); escalated to GPT for adjudication."
+    }
+  },
+  "ruleVerify_scientific_notation_boundary": {
+    "evaluator_probes": [
+      {
+        "expr": "1e-6",
+        "vars": {},
+        "expected_true_math": 1e-06,
+        "evaluated": -3.281718171540955
+      },
+      {
+        "expr": "1E-6",
+        "vars": {},
+        "expected_true_math": 1e-06,
+        "evaluated": null
+      },
+      {
+        "expr": "2.5e-5",
+        "vars": {},
+        "expected_true_math": 2.5e-05,
+        "evaluated": 1.7957045711476125
+      },
+      {
+        "expr": "1e+3",
+        "vars": {},
+        "expected_true_math": 1000,
+        "evaluated": 5.718281828459045
+      },
+      {
+        "expr": "1e6",
+        "vars": {},
+        "expected_true_math": 1000000,
+        "evaluated": null
+      },
+      {
+        "expr": "1e-6",
+        "vars": {
+          "e": 0.5
+        },
+        "expected_true_math": 1e-06,
+        "evaluated": -5.5
+      },
+      {
+        "expr": "0.000001",
+        "vars": {},
+        "expected_true_math": 1e-06,
+        "evaluated": 1e-06
+      },
+      {
+        "expr": "0.00001",
+        "vars": {},
+        "expected_true_math": 1e-05,
+        "evaluated": 1e-05
+      }
+    ],
+    "verifyLevelB_with_1e_minus_6": {
+      "status": "failed",
+      "errors": [
+        "约束 \"abs(ans - 1) <= 1e-6\" 违反 (0 不满足 <= -3.281718171540955)"
+      ]
+    },
+    "verifyLevelB_with_0_000001": {
+      "status": "passed",
+      "errors": []
+    },
+    "generated_specs_scan": {
+      "total_specs_scanned": 1632,
+      "scientific_notation_hits_count": 0,
+      "hits": []
+    }
+  }
+}

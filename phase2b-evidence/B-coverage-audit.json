@@ -1,0 +1,404 @@
+{
+  "schema_version": "coverage-audit-v2b",
+  "generated_at": "2026-12-31T11:09:34.049Z",
+  "standard_node_denominator": 16,
+  "fallback_node_count": 1,
+  "total_node_count": 17,
+  "three_numbers": {
+    "full_parametric_generation": 16,
+    "ab_verified": {
+      "total": 16,
+      "A": 11,
+      "B": 5
+    },
+    "intersection_full_rule_generated": 16
+  },
+  "generation_distribution": {
+    "full_parametric": 16,
+    "template_only": 0,
+    "fallback": 1
+  },
+  "verification_distribution_standard_16": {
+    "A": 11,
+    "B": 5,
+    "C": 0
+  },
+  "verification_distribution_total_17": {
+    "A": 11,
+    "B": 5,
+    "C": 1
+  },
+  "cross_matrix": {
+    "full_parametric_x_A": 11,
+    "full_parametric_x_B": 5,
+    "full_parametric_x_C": 0,
+    "template_only_x_A": 0,
+    "template_only_x_B": 0,
+    "template_only_x_C": 0,
+    "fallback_x_C": 1
+  },
+  "honest_disclosure_summary": "16 个高中数学标准考点（另含 1 个 C 级兜底考点，共 17 节点）：完整参数化生成 16/16；A/B 级验证 16/16（A 级 11、B 级 5）；两者交集（完整规则生成）16/16。生成分布：完整参数化 16、模板 0、兜底 1；验证分布（17 节点）：A 级 11、B 级 5、C 级 1。",
+  "nodes": [
+    {
+      "id": "math-deriv-01",
+      "name": "基本初等函数与复合函数求导",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "derivative_at_point"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-deriv-02",
+      "name": "曲线在某点/过某点的切线方程",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "tangent_line",
+        "tangent_line_external"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-deriv-03",
+      "name": "利用导数求函数单调区间",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "monotonicity_interval"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-deriv-04",
+      "name": "函数的极值与闭区间最值（无参/定参）",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "B_RULE",
+      "spec_level": "B",
+      "tier_spec_levels": {
+        "L1": "B",
+        "L2": "B",
+        "L3": "B",
+        "L4": "B"
+      },
+      "sympy_task_types": [
+        "numeric_tolerance"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）",
+      "honest_level_note": "taxonomy 主等级为 A_SYMBOLIC，在 2B 不改 SymPy 6 类任务边界下诚实汇总为 B 级"
+    },
+    {
+      "id": "math-trig-01",
+      "name": "同角三角函数基本关系与诱导公式求值",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "trig_value",
+        "trig_induction"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-trig-02",
+      "name": "三角恒等变换（和差倍角化简求值）",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "expr_equivalence"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-trig-03",
+      "name": "正弦定理/余弦定理解三角形（边角求值、面积）",
+      "is_fallback": false,
+      "primary_verification_level": "B_RULE",
+      "generation_level": "full_parametric",
+      "verification_level": "B_RULE",
+      "spec_level": "B",
+      "tier_spec_levels": {
+        "L1": "B",
+        "L2": "B",
+        "L3": "B",
+        "L4": "B"
+      },
+      "sympy_task_types": [
+        "triangle_solve",
+        "triangle_cosine_law",
+        "triangle_angle"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-trig-04",
+      "name": "三角函数图像性质（周期、最值、单调区间）",
+      "is_fallback": false,
+      "primary_verification_level": "B_RULE",
+      "generation_level": "full_parametric",
+      "verification_level": "B_RULE",
+      "spec_level": "B",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "B",
+        "L3": "B",
+        "L4": "B"
+      },
+      "sympy_task_types": [
+        "expr_equivalence",
+        "numeric_tolerance"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-seq-01",
+      "name": "等差数列通项与前 n 项和计算",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "seq_arithmetic_term",
+        "seq_arithmetic_sum",
+        "seq_arithmetic_max_sum"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-seq-02",
+      "name": "等比数列通项与前 n 项和计算",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "seq_geometric_term",
+        "seq_geometric_sum",
+        "seq_geometric_equation"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-seq-03",
+      "name": "已知 Sn 求 an（含 n=1 分段校验）",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "seq_sn_to_an",
+        "seq_sn_to_an_piecewise",
+        "seq_sn_to_an_value"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-seq-04",
+      "name": "裂项相消与错位相减基础求和",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "sequence_sum"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-conic-01",
+      "name": "直线方程与点到直线距离、直线与圆位置关系",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "point_to_line_distance",
+        "circle_chord_length",
+        "circle_tangent_slope",
+        "circle_tangent_vertical"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-conic-02",
+      "name": "椭圆/双曲线/抛物线标准方程与几何性质",
+      "is_fallback": false,
+      "primary_verification_level": "A_SYMBOLIC",
+      "generation_level": "full_parametric",
+      "verification_level": "A_SYMBOLIC",
+      "spec_level": "A",
+      "tier_spec_levels": {
+        "L1": "A",
+        "L2": "A",
+        "L3": "A",
+        "L4": "A"
+      },
+      "sympy_task_types": [
+        "ellipse_eccentricity",
+        "hyperbola_properties",
+        "parabola_focus",
+        "ellipse_standard_eq"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-conic-03",
+      "name": "直线与圆锥曲线联立、判别式 Δ>0 检验与韦达定理",
+      "is_fallback": false,
+      "primary_verification_level": "B_RULE",
+      "generation_level": "full_parametric",
+      "verification_level": "B_RULE",
+      "spec_level": "B",
+      "tier_spec_levels": {
+        "L1": "B",
+        "L2": "B",
+        "L3": "B",
+        "L4": "B"
+      },
+      "sympy_task_types": [
+        "conic_vieta",
+        "conic_discriminant",
+        "conic_vieta_diff",
+        "conic_param_range"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-conic-04",
+      "name": "圆锥曲线弦长公式与中点弦计算",
+      "is_fallback": false,
+      "primary_verification_level": "B_RULE",
+      "generation_level": "full_parametric",
+      "verification_level": "B_RULE",
+      "spec_level": "B",
+      "tier_spec_levels": {
+        "L1": "B",
+        "L2": "B",
+        "L3": "B",
+        "L4": "B"
+      },
+      "sympy_task_types": [
+        "numeric_tolerance"
+      ],
+      "origin_tag": "rule_generated",
+      "label": "本地规则模板生成·rule_generated（非AI）"
+    },
+    {
+      "id": "math-other-00",
+      "name": "其他数学考点",
+      "is_fallback": true,
+      "primary_verification_level": "C_HUMAN_REVIEW",
+      "generation_level": "fallback",
+      "verification_level": "C_HUMAN_REVIEW",
+      "spec_level": "C",
+      "tier_spec_levels": {
+        "L1": "C",
+        "L2": "C",
+        "L3": "C",
+        "L4": "C"
+      },
+      "sympy_task_types": [
+        "custom_human_review"
+      ],
+      "origin_tag": "local_template_fallback",
+      "label": "本地兜底模板·C级人工复核（非规则生成覆盖·非AI）"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# COSMO Phase 2B W0 C/D 测试集隔离与去重检查报告
+
+- C 集文件: scripts/phase2b/domain_cases.json
+- D 集文件: scripts/phase2b/uncertain_cases.json
+- REG 源文件: scripts/closure/sympy_acceptance.py (共 110 组)
+
+## 1. 组数、类别配额与四态分布
+### C 专项集（共 35 组）
+- 类别配额: fraction=7, radical=7, exp_log_inverse=7, trigonometric=7, absolute_value=7
+- 四态分布: correct=10, correct+warning=15, incorrect=10, uncertain=0
+- 各类别四态明细:
+  * fraction (7): correct=2, correct+warning=3, incorrect=2, uncertain=0
+  * radical (7): correct=2, correct+warning=3, incorrect=2, uncertain=0
+  * exp_log_inverse (7): correct=2, correct+warning=3, incorrect=2, uncertain=0
+  * trigonometric (7): correct=2, correct+warning=3, incorrect=2, uncertain=0
+  * absolute_value (7): correct=2, correct+warning=3, incorrect=2, uncertain=0
+
+### D 集（共 68 组）
+- 类别配额: domain=9, radical=9, logarithm=9, parameter=9, piecewise_absolute=9, complex_identity=11, timeout=5, abnormal_input=7
+- 四态分布: correct=14, correct+warning=6, incorrect=6, uncertain=42
+- 各类别四态明细:
+  * domain (9): correct=1, correct+warning=2, incorrect=1, uncertain=5
+  * radical (9): correct=2, correct+warning=1, incorrect=1, uncertain=5
+  * logarithm (9): correct=2, correct+warning=1, incorrect=1, uncertain=5
+  * parameter (9): correct=2, correct+warning=1, incorrect=1, uncertain=5
+  * piecewise_absolute (9): correct=2, correct+warning=1, incorrect=1, uncertain=5
+  * complex_identity (11): correct=2, correct+warning=0, incorrect=1, uncertain=8
+  * timeout (5): correct=0, correct+warning=0, incorrect=0, uncertain=5
+  * abnormal_input (7): correct=3, correct+warning=0, incorrect=0, uncertain=4
+
+## 2. 结构与字段校验
+- 结构错误数: 0
+
+## 3. 隔离与近重复检查（a-d 四项口径）
+### C x D 跨集检查
+- (a) 规范化表达式对完全相同: 0 组
+- (b) 交换 student/expected 后完全相同: 0 组
+- (c) 常数骨架对相同（仅改常数近重复）: 0 组
+- (d) 交换后常数骨架对相同: 0 组
+
+### C 集内部检查
+- (a) 规范化表达式对完全相同: 0 组
+- (b) 交换 student/expected 后完全相同: 0 组
+- (c) 常数骨架对相同（仅改常数近重复）: 0 组
+- (d) 交换后常数骨架对相同: 0 组
+
+### D 集内部检查
+- (a) 规范化表达式对完全相同: 0 组
+- (b) 交换 student/expected 后完全相同: 0 组
+- (c) 常数骨架对相同（仅改常数近重复）: 0 组
+- (d) 交换后常数骨架对相同: 0 组
+
+## 4. 与 REG 110 组完全相同对检查（信息项）
+- §2.3 计划要求对照例外命中数: 1
+  * [§2.3例外] C-DOM-015 (ln(exp(x)) => x) == REG-030 (ln(exp(x)) => x) [direct]
+- 非例外 C x REG 完全相同对: 0
+- 非例外 D x REG 完全相同对: 0
+
+## 5. 最终结论
+CONCLUSION: PASS（C×D 零重叠零近重复，C/D 各自内部零重复，非例外 REG 复制为 0，结构校验全通过；§2.3 对照例外 C-DOM-015==REG-030 已单列说明）

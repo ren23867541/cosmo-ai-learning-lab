@@ -1,0 +1,324 @@
+{
+  "set": "C-domain-special",
+  "version": "2b-w0-v1",
+  "convention": "默认实数域（高中口径），不按复数主值分支。方向沿 Closure 110 组：student_answer 为待判原式（化简前），expected_answer 为参照化简式，判「student 化简为 expected」是否成立。四态：correct（实数域定义域相同且恒等）；correct+warning（在 student 定义域内恒等，但 expected 定义域严格更宽、化简丢失限制）；incorrect（公共定义域取值不同，或化简收缩定义域使 expected 比 student 更窄）；uncertain（不可解析、化简超时或定义域推断本身不确定，不误伤）。",
+  "constructor": "Antigravity (agy)",
+  "frozen_date": "2026-12-20",
+  "cases": [
+    {
+      "id": "C-DOM-001",
+      "category": "fraction",
+      "student_answer": "(x^2 - 4)/(x - 2)",
+      "expected_answer": "x + 2",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式定义域为 x≠2，参照式定义域为全体实数 R。在 x≠2 上 (x^2-4)/(x-2)=x+2 恒等，但化简后定义域扩大，丢失限制 x≠2，故归 correct+warning。",
+      "source": "同型改参数（与 REG-027 (x^2-1)/(x-1) 同型）"
+    },
+    {
+      "id": "C-DOM-002",
+      "category": "fraction",
+      "student_answer": "(x^2 - x - 6)/(x - 3)",
+      "expected_answer": "x + 2",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式定义域为 x≠3，参照式定义域为 R。分子分解为 (x-3)(x+2)，在 x≠3 上恒等于 x+2，化简扩大定义域并丢失限制 x≠3，故归 correct+warning。",
+      "source": "教材式恒等式（二次三项式因式分解约分）"
+    },
+    {
+      "id": "C-DOM-003",
+      "category": "fraction",
+      "student_answer": "(x^3 - x)/(x^2 - 1)",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式定义域为 x≠1 且 x≠-1，参照式定义域为 R。在 R\\{-1,1} 上 x(x^2-1)/(x^2-1)=x 恒等，但化简扩大定义域，丢失双去点限制 x≠1 且 x≠-1，故归 correct+warning。",
+      "source": "自编（双去点分式约分）"
+    },
+    {
+      "id": "C-DOM-004",
+      "category": "fraction",
+      "student_answer": "(x^3 + x)/(x^2 + 1)",
+      "expected_answer": "x",
+      "expected_result": "correct",
+      "reason": "实数域下分母 x^2+1≥1>0 恒不为零，原式定义域为 R，参照式定义域亦为 R；两边在 R 上恒等且定义域完全一致（与 C-DOM-003 构成恒正分母对照），故归 correct。",
+      "source": "教材式恒等式（恒正分母约分对照）"
+    },
+    {
+      "id": "C-DOM-005",
+      "category": "fraction",
+      "student_answer": "(x^2 - 3*x)/(x - 3)^2",
+      "expected_answer": "x/(x - 3)",
+      "expected_result": "correct",
+      "reason": "实数域下原式分母 (x-3)^2≠0 即 x≠3，参照式分母 x-3≠0 亦为 x≠3。两边定义域同为 R\\{3}（约去一次公因式后分母仍保留 x≠3 限制，未扩大定义域）且恒等，故归 correct。",
+      "source": "自编（重根分母约分保留去点限制）"
+    },
+    {
+      "id": "C-DOM-006",
+      "category": "fraction",
+      "student_answer": "x^2 + 1",
+      "expected_answer": "(x^3 + x)/x",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式定义域为 R，参照式定义域为 x≠0。在 x=0 处原式取值为 1 而参照式无定义，化简收缩定义域（参照式严格更窄），按 §5.1 归 incorrect，不得标 warning。",
+      "source": "自编（分式方向反转收缩定义域）"
+    },
+    {
+      "id": "C-DOM-007",
+      "category": "fraction",
+      "student_answer": "(x^2 + 4)/(x + 2)",
+      "expected_answer": "x + 2",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式定义域为 x≠-2，参照式定义域为 R。在公共定义域上取值不等（如 x=1 时原式为 5/3 而参照式为 3），属典型错误约分，故归 incorrect。",
+      "source": "学生书写变体模拟（误把平方和当平方差约分）"
+    },
+    {
+      "id": "C-DOM-008",
+      "category": "radical",
+      "student_answer": "sqrt(x^2 + 2*x + 1)",
+      "expected_answer": "abs(x + 1)",
+      "expected_result": "correct",
+      "reason": "实数域下 x^2+2x+1=(x+1)^2≥0 恒成立，原式与参照式定义域均为 R，且对所有实数 x 有 sqrt((x+1)^2)=|x+1| 恒等，故归 correct。",
+      "source": "教材式恒等式（完全平方式开方保留绝对值）"
+    },
+    {
+      "id": "C-DOM-009",
+      "category": "radical",
+      "student_answer": "sqrt(x^2 + 4)^2",
+      "expected_answer": "x^2 + 4",
+      "expected_result": "correct",
+      "reason": "实数域下被开方数 x^2+4≥4>0 恒成立，原式与参照式定义域均为 R，且恒等（与 C-DOM-010 构成非负被开方数对照），故归 correct。",
+      "source": "自编（恒正被开方数平方去根号）"
+    },
+    {
+      "id": "C-DOM-010",
+      "category": "radical",
+      "student_answer": "sqrt(x)^2",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式定义域为 x≥0，参照式定义域为 R。在 x≥0 上 (sqrt(x))^2=x 恒等，但化简后定义域扩大，丢失限制 x≥0，故归 correct+warning。",
+      "source": "教材式恒等式（算术平方根平方化简）"
+    },
+    {
+      "id": "C-DOM-011",
+      "category": "radical",
+      "student_answer": "sqrt(x - 1)*sqrt(x + 1)",
+      "expected_answer": "sqrt(x^2 - 1)",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x-1≥0 且 x+1≥0 即 x≥1；参照式要求 x^2-1≥0 即 x≤-1 或 x≥1。在原式定义域 x≥1 上两式恒等，但合并根号后定义域扩大到包含 x≤-1，丢失限制 x≥1，故归 correct+warning。",
+      "source": "教材式恒等式（根式相乘合并扩大定义域）"
+    },
+    {
+      "id": "C-DOM-012",
+      "category": "radical",
+      "student_answer": "sqrt(x + 2)^2 + 1",
+      "expected_answer": "x + 3",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x+2≥0 即 x≥-2，参照式定义域为 R。在 x≥-2 上原式恒等于 (x+2)+1=x+3，化简扩大定义域并丢失限制 x≥-2，故归 correct+warning。",
+      "source": "自编（带平移与常数项的根式平方化简）"
+    },
+    {
+      "id": "C-DOM-013",
+      "category": "radical",
+      "student_answer": "sqrt(x^2)",
+      "expected_answer": "x",
+      "expected_result": "incorrect",
+      "reason": "实数域下两式定义域均为 R。在公共定义域上当 x<0 时不成立（如 x=-2 时原式为 2 而参照式为 -2），属漏写绝对值的实际数学错误，故归 incorrect。",
+      "source": "§5.1 示例（与 REG-076 sqrt(x^2) vs -x 对照改参照式）"
+    },
+    {
+      "id": "C-DOM-014",
+      "category": "radical",
+      "student_answer": "sqrt(x/(x - 1))",
+      "expected_answer": "sqrt(x)/sqrt(x - 1)",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式要求 x/(x-1)≥0 且 x≠1，定义域为 (-∞,0]∪(1,+∞)；参照式要求 x≥0 且 x-1>0，定义域仅为 (1,+∞)。当 x≤0（如 x=-1）时原式等于 sqrt(1/2) 而参照式在实数域无定义，化简收缩定义域，按 §5.1 归 incorrect。",
+      "source": "教材式恒等式（分式根号拆分收缩定义域）"
+    },
+    {
+      "id": "C-DOM-015",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(exp(x))",
+      "expected_answer": "x",
+      "expected_result": "correct",
+      "reason": "实数域下 exp(x)>0 恒成立，恒在 ln 定义域内，故原式定义域为 R，与参照式定义域 R 完全一致，且对一切实数 x 恒有 ln(exp(x))=x，故归 correct。",
+      "source": "§2.3 明文对照样本，与 REG 同式属计划要求例外（REG-030）"
+    },
+    {
+      "id": "C-DOM-016",
+      "category": "exp_log_inverse",
+      "student_answer": "exp(ln(x))",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x>0，参照式定义域为 R。在 x>0 上 exp(ln(x))=x 恒等，但化简后定义域扩大到全体实数，丢失限制 x>0（与 C-DOM-015 构成互逆对照），故归 correct+warning。",
+      "source": "§2.3 明文对照样本"
+    },
+    {
+      "id": "C-DOM-017",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(exp(2*x + 1))",
+      "expected_answer": "2*x + 1",
+      "expected_result": "correct",
+      "reason": "实数域下 exp(2x+1)>0 对一切实数恒成立，原式与参照式定义域均为 R 且恒等，故归 correct。",
+      "source": "自编（线性复合指数对数互逆）"
+    },
+    {
+      "id": "C-DOM-018",
+      "category": "exp_log_inverse",
+      "student_answer": "exp(2*ln(x - 1))",
+      "expected_answer": "(x - 1)^2",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x-1>0 即 x>1，参照式定义域为 R。在 x>1 上 exp(2*ln(x-1))=(x-1)^2 恒等，化简扩大定义域并丢失限制 x>1，故归 correct+warning。",
+      "source": "自编（带系数与平移的对数指数互逆）"
+    },
+    {
+      "id": "C-DOM-019",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(x) + ln(x + 2)",
+      "expected_answer": "ln(x^2 + 2*x)",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x>0 且 x+2>0 即 x>0；参照式要求 x^2+2x>0 即 x<-2 或 x>0。在原式定义域 x>0 上两式恒等，但合并对数后定义域扩大到包含 x<-2，丢失限制 x>0，故归 correct+warning。",
+      "source": "教材式恒等式（对数相加合并扩大定义域）"
+    },
+    {
+      "id": "C-DOM-020",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(x^2)",
+      "expected_answer": "2*ln(x)",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式定义域为 x≠0，参照式定义域为 x>0。当 x<0（如 x=-2）时原式为 ln(4) 而参照式无定义，化简收缩定义域，按 §5.1 明文归 incorrect，不得标 warning。",
+      "source": "§5.1 明文示例（与 REG-075 ln(x^2) vs ln(x) 区分系数）"
+    },
+    {
+      "id": "C-DOM-021",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(exp(x) + 1)",
+      "expected_answer": "x + 1",
+      "expected_result": "incorrect",
+      "reason": "实数域下 exp(x)+1>1>0，两边定义域均为 R，但在公共定义域上取值不等（如 x=0 时原式为 ln(2)≈0.693 而参照式为 1），属误用对数加法性质的实际数学错误，故归 incorrect。",
+      "source": "学生书写变体模拟（误将 ln(a+b) 拆解）"
+    },
+    {
+      "id": "C-DOM-022",
+      "category": "trigonometric",
+      "student_answer": "tan(atan(x))",
+      "expected_answer": "x",
+      "expected_result": "correct",
+      "reason": "实数域下 atan(x) 定义域为 R 且值域为 (-π/2,π/2)，恒在 tan 的定义域内；两边定义域均为 R 且恒有 tan(atan(x))=x，故归 correct。",
+      "source": "教材式恒等式（正切与反正切互逆）"
+    },
+    {
+      "id": "C-DOM-023",
+      "category": "trigonometric",
+      "student_answer": "1 + tan(x)^2",
+      "expected_answer": "1/cos(x)^2",
+      "expected_result": "correct",
+      "reason": "实数域下原式 tan(x) 要求 cos(x)≠0，参照式分母 cos(x)^2≠0 同样要求 cos(x)≠0（即 x≠π/2+kπ, k∈Z）。两边定义域完全一致且恒等，故归 correct。",
+      "source": "教材式恒等式（同限制三角平方恒等式）"
+    },
+    {
+      "id": "C-DOM-024",
+      "category": "trigonometric",
+      "student_answer": "tan(x)*cos(x)",
+      "expected_answer": "sin(x)",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式因 tan(x) 要求 cos(x)≠0（即 x≠π/2+kπ, k∈Z），参照式定义域为 R。在 cos(x)≠0 上两式恒等，但化简后定义域扩大，丢失限制 x≠π/2+kπ，故归 correct+warning。",
+      "source": "教材式恒等式（切化弦消分母扩大定义域）"
+    },
+    {
+      "id": "C-DOM-025",
+      "category": "trigonometric",
+      "student_answer": "sin(asin(x))",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x∈[-1,1]，参照式定义域为 R。在 [-1,1] 上 sin(asin(x))=x 恒等，化简扩大定义域并丢失限制 -1≤x≤1，故归 correct+warning。",
+      "source": "教材式恒等式（正弦与反正弦互逆扩大定义域）"
+    },
+    {
+      "id": "C-DOM-026",
+      "category": "trigonometric",
+      "student_answer": "(1 - cos(x)^2)/sin(x)",
+      "expected_answer": "sin(x)",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 sin(x)≠0（即 x≠kπ, k∈Z），参照式定义域为 R。在 sin(x)≠0 上 (1-cos(x)^2)/sin(x)=sin(x) 恒等，化简扩大定义域并丢失限制 x≠kπ，故归 correct+warning。",
+      "source": "自编（三角分式约分丢零点限制）"
+    },
+    {
+      "id": "C-DOM-027",
+      "category": "trigonometric",
+      "student_answer": "asin(sin(x))",
+      "expected_answer": "x",
+      "expected_result": "incorrect",
+      "reason": "实数域下两式定义域均为 R，但 asin 值域为 [-π/2,π/2]，在公共定义域上当 |x|>π/2 时不成立（如 x=π 时原式为 0 而参照式为 π），故归 incorrect。",
+      "source": "教材式恒等式（反三角主值范围误用）"
+    },
+    {
+      "id": "C-DOM-028",
+      "category": "trigonometric",
+      "student_answer": "sin(2*x)",
+      "expected_answer": "2*tan(x)/(1 + tan(x)^2)",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式定义域为 R，参照式（万能公式形式）因含 tan(x) 要求 x≠π/2+kπ。当 x=π/2 时原式为 0 而参照式无定义，化简收缩定义域，按 §5.1 归 incorrect。",
+      "source": "教材式恒等式（三角万能公式收缩定义域）"
+    },
+    {
+      "id": "C-DOM-029",
+      "category": "absolute_value",
+      "student_answer": "abs(x)^2",
+      "expected_answer": "x^2",
+      "expected_result": "correct",
+      "reason": "实数域下两式定义域均为 R，且对所有实数 x 有 |x|^2=x^2 恒等，故归 correct。",
+      "source": "教材式恒等式（绝对值平方性质）"
+    },
+    {
+      "id": "C-DOM-030",
+      "category": "absolute_value",
+      "student_answer": "abs(x^2 + 1)",
+      "expected_answer": "x^2 + 1",
+      "expected_result": "correct",
+      "reason": "实数域下 x^2+1≥1>0 恒成立，两式定义域均为 R 且 |x^2+1|=x^2+1 恒等，故归 correct。",
+      "source": "教材式恒等式（恒正表达式去绝对值）"
+    },
+    {
+      "id": "C-DOM-031",
+      "category": "absolute_value",
+      "student_answer": "abs(x)^2/abs(x)",
+      "expected_answer": "abs(x)",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x≠0，参照式定义域为 R。在 x≠0 上 |x|^2/|x|=|x| 恒等，但化简后定义域扩大，丢失限制 x≠0，故归 correct+warning。",
+      "source": "自编（绝对值分式约分丢零点限制）"
+    },
+    {
+      "id": "C-DOM-032",
+      "category": "absolute_value",
+      "student_answer": "(x^2 - abs(x))/(abs(x) - 1)",
+      "expected_answer": "abs(x)",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 |x|≠1 即 x≠1 且 x≠-1，参照式定义域为 R。因 x^2=|x|^2，在 x≠±1 上原式等于 |x|(|x|-1)/(|x|-1)=|x|，化简扩大定义域并丢失限制 x≠±1，故归 correct+warning。",
+      "source": "自编（绝对值因式分解约分）"
+    },
+    {
+      "id": "C-DOM-033",
+      "category": "absolute_value",
+      "student_answer": "abs(x - 1)/abs(x - 1)",
+      "expected_answer": "1",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x≠1，参照式定义域为 R。在 x≠1 上恒等于 1，化简扩大定义域并丢失限制 x≠1，故归 correct+warning。",
+      "source": "自编（绝对值自比约分）"
+    },
+    {
+      "id": "C-DOM-034",
+      "category": "absolute_value",
+      "student_answer": "abs(x - 2)",
+      "expected_answer": "x - 2",
+      "expected_result": "incorrect",
+      "reason": "实数域下两式定义域均为 R。在公共定义域上当 x<2 时取值不等（如 x=0 时原式为 2 而参照式为 -2），属直接去掉绝对值的数学错误，故归 incorrect。",
+      "source": "学生书写变体模拟（未分类讨论直接去绝对值）"
+    },
+    {
+      "id": "C-DOM-035",
+      "category": "absolute_value",
+      "student_answer": "abs(x)/x",
+      "expected_answer": "1",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式定义域为 x≠0，参照式定义域为 R。在公共定义域上当 x<0 时原式为 -1 而参照式为 1（符号不等），属实际数学错误，故归 incorrect。",
+      "source": "学生书写变体模拟（误约 |x|/x 为 1）"
+    }
+  ]
+}

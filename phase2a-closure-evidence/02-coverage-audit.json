@@ -1,0 +1,155 @@
+[
+  {
+    "id": "math-deriv-01",
+    "name": "基本初等函数与复合函数求导",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-deriv-02",
+    "name": "曲线在某点/过某点的切线方程",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-deriv-03",
+    "name": "利用导数求函数单调区间",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-deriv-04",
+    "name": "函数的极值与闭区间最值（无参/定参）",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "template_only",
+    "origin_tag": "local_template_fallback",
+    "label": "本地兜底模板·C级人工复核（非规则生成覆盖·非AI）",
+    "spec_level": "C"
+  },
+  {
+    "id": "math-trig-01",
+    "name": "同角三角函数基本关系与诱导公式求值",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-trig-02",
+    "name": "三角恒等变换（和差倍角化简求值）",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "template_only",
+    "origin_tag": "local_template_fallback",
+    "label": "本地兜底模板·C级人工复核（非规则生成覆盖·非AI）",
+    "spec_level": "C"
+  },
+  {
+    "id": "math-trig-03",
+    "name": "正弦定理/余弦定理解三角形（边角求值、面积）",
+    "primary_verification_level": "B_RULE",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "B"
+  },
+  {
+    "id": "math-trig-04",
+    "name": "三角函数图像性质（周期、最值、单调区间）",
+    "primary_verification_level": "B_RULE",
+    "coverage": "template_only",
+    "origin_tag": "local_template_fallback",
+    "label": "本地兜底模板·C级人工复核（非规则生成覆盖·非AI）",
+    "spec_level": "C"
+  },
+  {
+    "id": "math-seq-01",
+    "name": "等差数列通项与前 n 项和计算",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-seq-02",
+    "name": "等比数列通项与前 n 项和计算",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-seq-03",
+    "name": "已知 Sn 求 an（含 n=1 分段校验）",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-seq-04",
+    "name": "裂项相消与错位相减基础求和",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "template_only",
+    "origin_tag": "local_template_fallback",
+    "label": "本地兜底模板·C级人工复核（非规则生成覆盖·非AI）",
+    "spec_level": "C"
+  },
+  {
+    "id": "math-conic-01",
+    "name": "直线方程与点到直线距离、直线与圆位置关系",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-conic-02",
+    "name": "椭圆/双曲线/抛物线标准方程与几何性质",
+    "primary_verification_level": "A_SYMBOLIC",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "A"
+  },
+  {
+    "id": "math-conic-03",
+    "name": "直线与圆锥曲线联立、判别式 Δ>0 检验与韦达定理",
+    "primary_verification_level": "B_RULE",
+    "coverage": "rule_generated",
+    "origin_tag": "rule_generated",
+    "label": "本地规则模板生成·rule_generated（非AI）",
+    "spec_level": "B"
+  },
+  {
+    "id": "math-conic-04",
+    "name": "圆锥曲线弦长公式与中点弦计算",
+    "primary_verification_level": "B_RULE",
+    "coverage": "template_only",
+    "origin_tag": "local_template_fallback",
+    "label": "本地兜底模板·C级人工复核（非规则生成覆盖·非AI）",
+    "spec_level": "C"
+  },
+  {
+    "id": "math-other-00",
+    "name": "其他数学考点",
+    "primary_verification_level": "C_HUMAN_REVIEW",
+    "coverage": "fallback_template",
+    "origin_tag": "local_template_fallback",
+    "label": "本地兜底模板·C级人工复核（非规则生成覆盖·非AI）",
+    "spec_level": "C"
+  }
+]

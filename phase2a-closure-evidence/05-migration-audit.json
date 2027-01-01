@@ -1,0 +1,51 @@
+{
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "name": "0003 alone FAILS on fresh DB (depends on 0001 enums/tables)",
+      "pass": true,
+      "detail": "type \"public.verification_level_enum\" does not exist"
+    },
+    {
+      "name": "0001 executes",
+      "pass": true,
+      "detail": "6 tables"
+    },
+    {
+      "name": "0002 executes after 0001 (grants for 0001 tables)",
+      "pass": true,
+      "detail": "grants applied"
+    },
+    {
+      "name": "0003 proposed executes after 0001+0002 (local only, NOT cloud)",
+      "pass": true,
+      "detail": "variant_verifications + ai_usage_ledger created"
+    },
+    {
+      "name": "8 tables FORCE RLS, 29 policies total (21 + 8 new)",
+      "pass": true,
+      "detail": "8/29"
+    },
+    {
+      "name": "grant matrix: authenticated 29 rows (21 old + 8 new), anon still taxonomy-only",
+      "pass": true,
+      "detail": "authenticated 29, anon taxonomy SELECT only"
+    },
+    {
+      "name": "dual-account RLS on new tables: B cannot read A rows",
+      "pass": true,
+      "detail": "A=1, B=0/0, B delete=0"
+    },
+    {
+      "name": "0002 idempotent re-run after 0003 (no conflict, grants intact)",
+      "pass": true,
+      "detail": "still 29"
+    },
+    {
+      "name": "0003 re-run behaviour recorded (create policy not idempotent)",
+      "pass": true,
+      "detail": "re-run succeeded (idempotent)"
+    }
+  ]
+}

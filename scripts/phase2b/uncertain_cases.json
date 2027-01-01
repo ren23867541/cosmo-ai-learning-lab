@@ -1,0 +1,621 @@
+{
+  "set": "D-uncertain-boundary",
+  "version": "2b-w0-v1",
+  "convention": "默认实数域（高中口径），不按复数主值分支。方向沿 Closure 110 组：student_answer 为待判原式（化简前），expected_answer 为参照化简式，判「student 化简为 expected」是否成立。四态：correct（定义域一致且恒等）；correct+warning（在原定义域内恒等但化简扩大定义域、丢失限制）；incorrect（公共定义域取值不同或化简收缩定义域）；uncertain（不可解析、2s 化简超时/不可靠、含参符号或关系未定、记号约定或定义域推断不确定，按 §5.1 不误伤原则保守归 uncertain）。",
+  "constructor": "Antigravity (agy)",
+  "frozen_date": "2026-12-20",
+  "cases": [
+    {
+      "id": "D-UNC-DOM-001",
+      "category": "domain",
+      "student_answer": "x^0",
+      "expected_answer": "1",
+      "expected_result": "uncertain",
+      "reason": "实数域下在 x≠0 上恒等于 1，但 x=0 处 0^0 存在约定分歧：高中实分析口径通常要求底数 x≠0（应归 correct+warning），而组合数学与 SymPy 默认 0^0=1（将归 correct）。定义域边界依赖记号约定，按不误伤原则归 uncertain。",
+      "source": "自编（0^0 定义域约定边界）"
+    },
+    {
+      "id": "D-UNC-DOM-002",
+      "category": "domain",
+      "student_answer": "((x^2 + a)*(x - 1))/(x^2 + a)",
+      "expected_answer": "x - 1",
+      "expected_result": "uncertain",
+      "reason": "在分母 x^2+a≠0 时原式恒等于 x-1，参照式定义域为 R。但参数 a 符号未定：若 a>0 则分母恒正、两边定义域同为 R（应归 correct）；若 a≤0 则分母存在实根 x=±sqrt(-a)、约分扩大定义域（应归 correct+warning）。因无法确定是否丢限制，归 uncertain。",
+      "source": "自编（含参分母零点存在性未定）"
+    },
+    {
+      "id": "D-UNC-DOM-003",
+      "category": "domain",
+      "student_answer": "(x*(x^2 + k*x + 1))/(x^2 + k*x + 1)",
+      "expected_answer": "x",
+      "expected_result": "uncertain",
+      "reason": "在分母 x^2+kx+1≠0 上原式恒等于 x，参照式定义域为 R。分母判别式 Δ=k^2-4 符号依赖参数 k：|k|<2 时分母无实根（两边定义域均为 R，归 correct）；|k|≥2 时分母有实根（约分扩大定义域，归 correct+warning）。参数未定导致定义域推断不确定，归 uncertain。",
+      "source": "自编（二次分母判别式含参未定）"
+    },
+    {
+      "id": "D-UNC-DOM-004",
+      "category": "domain",
+      "student_answer": "sqrt(x^2 + m)^2",
+      "expected_answer": "x^2 + m",
+      "expected_result": "uncertain",
+      "reason": "实数域下在 x^2+m≥0 上恒等，参照式定义域为 R。若参数 m≥0 则被开方数恒非负、两边定义域同为 R（归 correct）；若 m<0 则原式要求 |x|≥sqrt(-m)、化简扩大定义域（归 correct+warning）。m 符号未定导致定义域是否扩大不确定，归 uncertain。",
+      "source": "自编（含参根式平方定义域未定）"
+    },
+    {
+      "id": "D-UNC-DOM-005",
+      "category": "domain",
+      "student_answer": "(exp(x) - x - c)/(exp(x) - x - c)",
+      "expected_answer": "1",
+      "expected_result": "uncertain",
+      "reason": "实数域下函数 exp(x)-x 的最小值为 1（在 x=0 取得）。当 c<1 时分母恒正、两边定义域均为 R（归 correct）；当 c≥1 时超越方程 exp(x)-x-c=0 有实根、约分扩大定义域（归 correct+warning）。含参超越分母零点未定，归 uncertain。",
+      "source": "自编（含参超越分母零点判定）"
+    },
+    {
+      "id": "D-UNC-DOM-006",
+      "category": "domain",
+      "student_answer": "(x^4 - 1)/(x^2 + 1)",
+      "expected_answer": "x^2 - 1",
+      "expected_result": "correct",
+      "reason": "实数域下分母 x^2+1≥1>0 恒不为零，原式与参照式定义域均为 R，且 (x^4-1)/(x^2+1)=(x^2-1)(x^2+1)/(x^2+1)=x^2-1 恒等，无定义域扩大（非 uncertain 对照），故归 correct。",
+      "source": "教材式恒等式（恒正分母高次约分对照）"
+    },
+    {
+      "id": "D-UNC-DOM-007",
+      "category": "domain",
+      "student_answer": "(x^3 - 8)/(x - 2)",
+      "expected_answer": "x^2 + 2*x + 4",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式定义域为 x≠2，参照式定义域为 R。由立方差公式，在 x≠2 上两式恒等，但化简扩大定义域、丢失限制 x≠2（非 uncertain 对照），故归 correct+warning。",
+      "source": "教材式恒等式（立方差约分丢限制对照）"
+    },
+    {
+      "id": "D-UNC-DOM-008",
+      "category": "domain",
+      "student_answer": "x - 2",
+      "expected_answer": "(x^2 - 5*x + 6)/(x - 3)",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式定义域为 R，参照式定义域为 x≠3。在 x=3 处原式取值为 1 而参照式无定义，化简收缩定义域（非 uncertain 对照），按 §5.1 归 incorrect。",
+      "source": "自编（分式收缩定义域对照）"
+    },
+    {
+      "id": "D-UNC-DOM-009",
+      "category": "domain",
+      "student_answer": "cos(acos(x))",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x∈[-1,1]，参照式定义域为 R。在 [-1,1] 上 cos(acos(x))=x 恒等，但化简扩大定义域、丢失限制 -1≤x≤1（非 uncertain 对照），故归 correct+warning。",
+      "source": "教材式恒等式（余弦与反余弦互逆对照）"
+    },
+    {
+      "id": "D-UNC-RAD-001",
+      "category": "radical",
+      "student_answer": "x^(1/3)",
+      "expected_answer": "cbrt(x)",
+      "expected_result": "uncertain",
+      "reason": "实数域下奇次根式 cbrt(x) 定义域通常视为 R，但分数指数幂 x^(1/3) 在高中教材中常限定底数 x>0（或 x≥0），且 SymPy 对负底数的 ^(1/3) 与 cbrt 均采用复数主值支。记号定义域与主值分支约定未定，归 uncertain。",
+      "source": "教材式恒等式（分数指数幂与奇次根式口径分歧）"
+    },
+    {
+      "id": "D-UNC-RAD-002",
+      "category": "radical",
+      "student_answer": "((x - 1)^3)^(1/3)",
+      "expected_answer": "x - 1",
+      "expected_result": "uncertain",
+      "reason": "当 x<1 时底数 (x-1)^3<0：按实数奇次根口径原式定义域为 R 且恒等于 x-1（归 correct）；按严格正底数分数指数幂口径则要求 x≥1（归 correct+warning）；按 SymPy 复数主值支则取复数值。口径分歧导致不可靠判定，归 uncertain。",
+      "source": "自编（负底数分数指数幂分支歧义）"
+    },
+    {
+      "id": "D-UNC-RAD-003",
+      "category": "radical",
+      "student_answer": "sqrt(a*x^2)",
+      "expected_answer": "sqrt(a)*abs(x)",
+      "expected_result": "uncertain",
+      "reason": "参数 a 符号未定：若 a≥0，两边定义域均为 R 且恒等（归 correct）；若 a<0，原式仅在 x=0 处有定义（值为 0），而参照式中 sqrt(a) 在实数域处处无定义（收缩定义域，归 incorrect）。因 a 符号未定，归 uncertain。",
+      "source": "自编（含参根式因式拆出符号未定）"
+    },
+    {
+      "id": "D-UNC-RAD-004",
+      "category": "radical",
+      "student_answer": "sqrt(a^2*(x^2 + 1))",
+      "expected_answer": "a*sqrt(x^2 + 1)",
+      "expected_result": "uncertain",
+      "reason": "两边定义域均为 R，但 sqrt(a^2)=|a|：若参数 a≥0 则对一切实数 x 恒等（归 correct）；若 a<0 则对一切实数 x 符号相反（归 incorrect）。参数 a 符号未定，归 uncertain。",
+      "source": "自编（含参平方因子开方符号未定）"
+    },
+    {
+      "id": "D-UNC-RAD-005",
+      "category": "radical",
+      "student_answer": "sqrt(a - x)*sqrt(a + x)",
+      "expected_answer": "sqrt(a^2 - x^2)",
+      "expected_result": "uncertain",
+      "reason": "参数 a 符号未定：若 a≥0，原式要求 -a≤x≤a，与参照式 x^2≤a^2 定义域完全相同且恒等（归 correct）；若 a<0，原式要求 x≤a<0 且 x≥-a>0 定义域为空集，而参照式在 [a,-a] 非空（定义域扩大）。a 符号未定导致状态不确定，归 uncertain。",
+      "source": "自编（含参双根式合并定义域对比）"
+    },
+    {
+      "id": "D-UNC-RAD-006",
+      "category": "radical",
+      "student_answer": "sqrt(x + 2*sqrt(x - 1))",
+      "expected_answer": "sqrt(x - 1) + 1",
+      "expected_result": "correct",
+      "reason": "实数域下两式均要求 x≥1。令 u=sqrt(x-1)≥0，则 x+2*sqrt(x-1)=(u+1)^2，且 u+1≥1>0，故两式定义域均为 x≥1 且恒等（嵌套根式非 uncertain 对照），归 correct。",
+      "source": "教材式恒等式（二重根式配完全平方正号对照）"
+    },
+    {
+      "id": "D-UNC-RAD-007",
+      "category": "radical",
+      "student_answer": "(x - 4)/(sqrt(x) - 2)",
+      "expected_answer": "sqrt(x) + 2",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x≥0 且 sqrt(x)≠2（即 x≠4），参照式要求 x≥0。在 x≥0 且 x≠4 上两式恒等，化简扩大定义域、丢失限制 x≠4（非 uncertain 对照），故归 correct+warning。",
+      "source": "教材式恒等式（分母有理化约分丢限制对照）"
+    },
+    {
+      "id": "D-UNC-RAD-008",
+      "category": "radical",
+      "student_answer": "sqrt(x - 2*sqrt(x - 1))",
+      "expected_answer": "sqrt(x - 1) - 1",
+      "expected_result": "incorrect",
+      "reason": "实数域下两式定义域均为 x≥1，但原式等于 |sqrt(x-1)-1|。当 1≤x<2（如 x=1）时原式为 1 而参照式为 -1，在公共定义域上取值不等（非 uncertain 对照），故归 incorrect。",
+      "source": "教材式恒等式（二重根式漏绝对值对照）"
+    },
+    {
+      "id": "D-UNC-RAD-009",
+      "category": "radical",
+      "student_answer": "sqrt(x^4 + 2*x^2 + 1)",
+      "expected_answer": "x^2 + 1",
+      "expected_result": "correct",
+      "reason": "实数域下 x^4+2x^2+1=(x^2+1)^2 且 x^2+1≥1>0 恒成立，两式定义域均为 R 且恒等（非 uncertain 对照），故归 correct。",
+      "source": "自编（偶次恒正完全平方开方对照）"
+    },
+    {
+      "id": "D-UNC-LOG-001",
+      "category": "logarithm",
+      "student_answer": "log(x)",
+      "expected_answer": "ln(x)",
+      "expected_result": "uncertain",
+      "reason": "裸记号 log(x) 底数约定未定：SymPy 约定 log 为自然对数 ln（若依此则归 correct），而部分高中与计算器口径以 log 表示常用对数 lg（底 10，若依此则不等归 incorrect）。按 §0 记号约定未定归 uncertain。",
+      "source": "§0 明文示例（裸 log 底数约定未定）"
+    },
+    {
+      "id": "D-UNC-LOG-002",
+      "category": "logarithm",
+      "student_answer": "log(10)",
+      "expected_answer": "1",
+      "expected_result": "uncertain",
+      "reason": "裸记号 log(10) 在常用对数（底 10）约定下等于 1（归 correct），在自然对数（SymPy 约定 log=ln）下等于 ln(10)≈2.3026≠1（归 incorrect）。记号底数约定未定，归 uncertain。",
+      "source": "自编（常数值裸 log 底数约定未定）"
+    },
+    {
+      "id": "D-UNC-LOG-003",
+      "category": "logarithm",
+      "student_answer": "ln(a*x)",
+      "expected_answer": "ln(a) + ln(x)",
+      "expected_result": "uncertain",
+      "reason": "参数 a 符号未定：若 a>0，则原式与参照式定义域同为 x>0 且恒等（归 correct）；若 a<0，原式定义域为 x<0 而参照式因 ln(a) 在实数域无定义（归 incorrect）。因 a 符号未定，归 uncertain。",
+      "source": "自编（含参对数乘积拆分符号未定）"
+    },
+    {
+      "id": "D-UNC-LOG-004",
+      "category": "logarithm",
+      "student_answer": "ln(x^k)",
+      "expected_answer": "k*ln(x)",
+      "expected_result": "uncertain",
+      "reason": "指数参数 k 性质未定：若 k 为正奇数（如 k=3），两边定义域同为 x>0 且恒等（归 correct）；若 k 为正偶数（如 k=2），原式定义域为 x≠0 而参照式为 x>0、化简收缩定义域（归 incorrect）；k=0 更涉 0^0。参数性质未定，归 uncertain。",
+      "source": "自编（含参幂次对数定义域依赖奇偶性）"
+    },
+    {
+      "id": "D-UNC-LOG-005",
+      "category": "logarithm",
+      "student_answer": "ln(a^2*x)",
+      "expected_answer": "2*ln(a) + ln(x)",
+      "expected_result": "uncertain",
+      "reason": "参数 a 符号未定：若 a>0，两边对 x 的定义域同为 x>0 且恒等（归 correct）；若 a<0，原式在 x>0 有定义，而参照式含 ln(a) 在实数域无定义（归 incorrect）。因 a 符号未定，归 uncertain。",
+      "source": "自编（含参平方因子对数拆分）"
+    },
+    {
+      "id": "D-UNC-LOG-006",
+      "category": "logarithm",
+      "student_answer": "ln(x^2 + 1) + ln(x^2 + 2)",
+      "expected_answer": "ln((x^2 + 1)*(x^2 + 2))",
+      "expected_result": "correct",
+      "reason": "实数域下 x^2+1≥1>0 且 x^2+2≥2>0 恒成立，两边定义域均为 R 且对数加法公式恒等（非 uncertain 对照），故归 correct。",
+      "source": "教材式恒等式（恒正真数对数合并对照）"
+    },
+    {
+      "id": "D-UNC-LOG-007",
+      "category": "logarithm",
+      "student_answer": "ln(x - 1) - ln(x + 1)",
+      "expected_answer": "ln((x - 1)/(x + 1))",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 x-1>0 且 x+1>0 即 x>1；参照式要求 (x-1)/(x+1)>0 即 x<-1 或 x>1。在原式定义域 x>1 上恒等，但合并后定义域扩大到包含 x<-1，丢失限制 x>1（非 uncertain 对照），故归 correct+warning。",
+      "source": "教材式恒等式（对数相减合并扩大定义域对照）"
+    },
+    {
+      "id": "D-UNC-LOG-008",
+      "category": "logarithm",
+      "student_answer": "ln(x + 3)",
+      "expected_answer": "ln(x) + ln(3)",
+      "expected_result": "incorrect",
+      "reason": "实数域下原式定义域为 x>-3，参照式定义域为 x>0（收缩定义域），且在公共定义域 x>0 上取值不等（如 x=1 时原式为 ln(4) 而参照式为 ln(3)），属典型对数运算错误（非 uncertain 对照），归 incorrect。",
+      "source": "学生书写变体模拟（误用 ln(x+a)=ln(x)+ln(a) 对照）"
+    },
+    {
+      "id": "D-UNC-LOG-009",
+      "category": "logarithm",
+      "student_answer": "ln(x^2)",
+      "expected_answer": "2*ln(abs(x))",
+      "expected_result": "correct",
+      "reason": "实数域下原式要求 x^2>0 即 x≠0，参照式要求 |x|>0 同样为 x≠0；在 x≠0 上 ln(x^2)=ln(|x|^2)=2*ln(|x|) 恒等（保留绝对值的正确化简对照），故归 correct。",
+      "source": "教材式恒等式（偶次幂对数保留绝对值对照）"
+    },
+    {
+      "id": "D-UNC-PAR-001",
+      "category": "parameter",
+      "student_answer": "sqrt(a^2)",
+      "expected_answer": "a",
+      "expected_result": "uncertain",
+      "reason": "参数 a 符号约束未给定：若题目隐含 a≥0 则两边恒等（归 correct）；若允许 a<0 则 sqrt(a^2)=-a≠a（归 incorrect）。按 §0 含参符号未定归 uncertain（与 C-DOM-013 主元 x 区分）。",
+      "source": "§0 明文示例（含参平方根符号未定）"
+    },
+    {
+      "id": "D-UNC-PAR-002",
+      "category": "parameter",
+      "student_answer": "abs(a - b)",
+      "expected_answer": "a - b",
+      "expected_result": "uncertain",
+      "reason": "参数 a 与 b 的大小关系未给定：当题目条件含 a≥b 时两式恒等（归 correct）；当 a<b 时两式互为相反数（归 incorrect）。含参大小关系未定，归 uncertain。",
+      "source": "自编（双参数绝对值大小关系未定）"
+    },
+    {
+      "id": "D-UNC-PAR-003",
+      "category": "parameter",
+      "student_answer": "(x^n)^(1/n)",
+      "expected_answer": "x",
+      "expected_result": "uncertain",
+      "reason": "参数 n 的整数性、奇偶性与符号均未给定：n 为正奇数时在实数奇次根口径下恒等；n 为正偶数时在 x<0 处为 |x|≠x；n≤0 或非整数时定义域与取值均变化。含参未定归 uncertain。",
+      "source": "自编（含参 n 次方与 n 次根互逆未定）"
+    },
+    {
+      "id": "D-UNC-PAR-004",
+      "category": "parameter",
+      "student_answer": "Max(a, b)",
+      "expected_answer": "a",
+      "expected_result": "uncertain",
+      "reason": "参数 a、b 大小顺序未给定：若已知 a≥b 则 Max(a,b)=a 成立（归 correct）；若 a<b 则 Max(a,b)=b≠a（归 incorrect）。含参关系未定，归 uncertain。",
+      "source": "自编（含参最大值比较关系未定）"
+    },
+    {
+      "id": "D-UNC-PAR-005",
+      "category": "parameter",
+      "student_answer": "exp(k*ln(a))",
+      "expected_answer": "a^k",
+      "expected_result": "uncertain",
+      "reason": "参数 a 与指数 k 约束未给定：若已知 a>0 则两式定义域一致且恒等（归 correct）；若允许 a≤0 且 k 为整数，原式无定义而参照式有定义（定义域扩大）。含参约束未定，归 uncertain。",
+      "source": "自编（含参指数对数幂形式转换）"
+    },
+    {
+      "id": "D-UNC-PAR-006",
+      "category": "parameter",
+      "student_answer": "(a + b)^2 - (a - b)^2",
+      "expected_answer": "4*a*b",
+      "expected_result": "correct",
+      "reason": "实数域下对任意实参数 a、b 均无条件恒等，两边定义域均为 R^2，不依赖参数符号或大小关系（非 uncertain 对照），故归 correct。",
+      "source": "教材式恒等式（极化恒等式无参约束对照）"
+    },
+    {
+      "id": "D-UNC-PAR-007",
+      "category": "parameter",
+      "student_answer": "sqrt((a^2 + 1)^2)",
+      "expected_answer": "a^2 + 1",
+      "expected_result": "correct",
+      "reason": "实数域下对任意实参数 a 均有 a^2+1≥1>0，开方结果不依赖 a 的符号，两边定义域均为 R 且恒等（非 uncertain 对照），故归 correct。",
+      "source": "自编（恒正含参式开方无歧义对照）"
+    },
+    {
+      "id": "D-UNC-PAR-008",
+      "category": "parameter",
+      "student_answer": "(a + b)^2 - a^2",
+      "expected_answer": "b^2",
+      "expected_result": "incorrect",
+      "reason": "实数域下两边定义域均为 R^2，展开差值为 2*a*b，在几乎所有实数对 (a,b) 上均不等（如 a=1,b=1 时原式为 3 而参照式为 1），属明确代数漏项错误而非符号约束未定（非 uncertain 对照），归 incorrect。",
+      "source": "同型改形式（与 REG-079 (a+b)^2 vs a^2+b^2 同型改差式对照）"
+    },
+    {
+      "id": "D-UNC-PAR-009",
+      "category": "parameter",
+      "student_answer": "(a^3 - a)/(a - 1)",
+      "expected_answer": "a^2 + a",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 a≠1，参照式定义域为 R。在 a≠1 上 a(a-1)(a+1)/(a-1)=a^2+a 恒等（不依赖 a 正负号），但化简扩大定义域、丢失限制 a≠1（非 uncertain 对照），故归 correct+warning。",
+      "source": "自编（单参数分式约分丢去点对照）"
+    },
+    {
+      "id": "D-UNC-SEG-001",
+      "category": "piecewise_absolute",
+      "student_answer": "abs(x^2 + k)",
+      "expected_answer": "x^2 + k",
+      "expected_result": "uncertain",
+      "reason": "两式定义域均为 R，是否去绝对值依赖参数 k：若 k≥0 则 x^2+k≥0 恒成立、两边恒等（归 correct）；若 k<0 则在 x=0 处 |k|=-k≠k（归 incorrect）。参数符号未定，归 uncertain。",
+      "source": "自编（含参二次绝对值去符号未定）"
+    },
+    {
+      "id": "D-UNC-SEG-002",
+      "category": "piecewise_absolute",
+      "student_answer": "Max(x^2 + c, 0)",
+      "expected_answer": "x^2 + c",
+      "expected_result": "uncertain",
+      "reason": "两式定义域均为 R：若参数 c≥0 则对所有实数 x 有 x^2+c≥0，Max 恒等于 x^2+c（归 correct）；若 c<0 则在 x=0 处 Max(c,0)=0≠c（归 incorrect）。分段阈值含参未定，归 uncertain。",
+      "source": "自编（含参 Max 分段截断未定）"
+    },
+    {
+      "id": "D-UNC-SEG-003",
+      "category": "piecewise_absolute",
+      "student_answer": "floor(x + m)",
+      "expected_answer": "floor(x) + m",
+      "expected_result": "uncertain",
+      "reason": "两式定义域均为 R：若参数 m 为整数，则对一切实数 x 恒有 floor(x+m)=floor(x)+m（归 correct）；若 m 非整数（如 m=0.5, x=0.6），则 floor(1.1)=1≠0.5（归 incorrect）。参数 m 整数性未定，归 uncertain。",
+      "source": "教材式恒等式（取整函数平移依赖参数整数性）"
+    },
+    {
+      "id": "D-UNC-SEG-004",
+      "category": "piecewise_absolute",
+      "student_answer": "Min(sin(x), k)",
+      "expected_answer": "sin(x)",
+      "expected_result": "uncertain",
+      "reason": "两式定义域均为 R：因 sin(x)≤1，若参数 k≥1 则对一切实数 x 有 Min(sin(x),k)=sin(x)（归 correct）；若 k<1 则在 x=π/2 处 Min(1,k)=k≠1（归 incorrect）。参数上界约束未定，归 uncertain。",
+      "source": "自编（三角有界性与含参 Min 分段边界）"
+    },
+    {
+      "id": "D-UNC-SEG-005",
+      "category": "piecewise_absolute",
+      "student_answer": "abs(sin(x) + c)",
+      "expected_answer": "sin(x) + c",
+      "expected_result": "uncertain",
+      "reason": "两式定义域均为 R：因 sin(x)≥-1，若参数 c≥1 则 sin(x)+c≥0 恒成立、两边恒等（归 correct）；若 c<1 则在 x=-π/2 处 |-1+c|≠-1+c（归 incorrect）。参数下界未定，归 uncertain。",
+      "source": "自编（三角绝对值去符号阈值含参未定）"
+    },
+    {
+      "id": "D-UNC-SEG-006",
+      "category": "piecewise_absolute",
+      "student_answer": "Max(x, y) + Min(x, y)",
+      "expected_answer": "x + y",
+      "expected_result": "correct",
+      "reason": "实数域下两边定义域均为 R^2。无论 x≥y 还是 x<y，Max(x,y) 与 Min(x,y) 恰分别取 x、y，之和恒等于 x+y（非 uncertain 对照），故归 correct。",
+      "source": "教材式恒等式（最大值与最小值之和恒等对照）"
+    },
+    {
+      "id": "D-UNC-SEG-007",
+      "category": "piecewise_absolute",
+      "student_answer": "Max(x, -x)",
+      "expected_answer": "abs(x)",
+      "expected_result": "correct",
+      "reason": "实数域下两边定义域均为 R。当 x≥0 时 Max(x,-x)=x=|x|，当 x<0 时 Max(x,-x)=-x=|x|，对一切实数恒等（非 uncertain 对照），故归 correct。",
+      "source": "教材式恒等式（绝对值等价分段表示对照）"
+    },
+    {
+      "id": "D-UNC-SEG-008",
+      "category": "piecewise_absolute",
+      "student_answer": "floor(x) + floor(-x)",
+      "expected_answer": "-1",
+      "expected_result": "incorrect",
+      "reason": "实数域下两边定义域均为 R。虽对所有非整数实数 x 成立，但当 x 为整数（如 x=0 或 x=2）时 floor(x)+floor(-x)=0≠-1，在实数域公共定义域上存在整数反例（非 uncertain 对照），故归 incorrect。",
+      "source": "教材式恒等式（取整函数整数点反例对照）"
+    },
+    {
+      "id": "D-UNC-SEG-009",
+      "category": "piecewise_absolute",
+      "student_answer": "(abs(x + 2)^2 - 4)/(abs(x + 2) - 2)",
+      "expected_answer": "abs(x + 2) + 2",
+      "expected_result": "correct+warning",
+      "reason": "实数域下原式要求 |x+2|≠2 即 x≠0 且 x≠-4，参照式定义域为 R。在 x≠0 且 x≠-4 上由平方差约分恒等于 |x+2|+2，但化简扩大定义域并丢失限制 x≠0 且 x≠-4（非 uncertain 对照），故归 correct+warning。",
+      "source": "自编（平移绝对值分式约分丢限制对照）"
+    },
+    {
+      "id": "D-UNC-CPX-001",
+      "category": "complex_identity",
+      "student_answer": "floor(x) + floor(x + 1/2)",
+      "expected_answer": "floor(2*x)",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数域下为真恒等式（Hermite 取整恒等式，按小数部分 <1/2 与 ≥1/2 分两段即可证明，两边定义域均为 R）。【2s 化简不可靠】通用符号化简（simplify/expand 等）难以自动对分段取整函数作整数/小数分解归零，2s 内符号验证不可靠，按不误伤原则归 uncertain。",
+      "source": "教材式恒等式（Hermite 二倍取整恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-002",
+      "category": "complex_identity",
+      "student_answer": "4*atan(1/5) - atan(1/239)",
+      "expected_answer": "pi/4",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数常数真恒等式（Machin 公式，利用正切倍角与差角公式可证两侧正切均为 1 且同在 (-π/2,π/2)）。【2s 化简不可靠】SymPy 常规 simplify 与 rewrite(exp) 均无法将该反三角常数差化简归零，2s 内符号判定不可靠，归 uncertain。",
+      "source": "教材式恒等式（Machin 反三角常数恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-003",
+      "category": "complex_identity",
+      "student_answer": "asin(x/sqrt(x^2 + 1))",
+      "expected_answer": "atan(x)",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数域 R 上为真恒等式（因 |x/sqrt(x^2+1)|<1，两边定义域均为 R、值域同为 (-π/2,π/2) 且正弦值相同）。【2s 化简不可靠】反三角与根式复合差在 SymPy 默认 simplify/trigsimp 路径下无法自动归零，2s 内符号化简不可靠，归 uncertain。",
+      "source": "教材式恒等式（反正弦与反正切复合恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-004",
+      "category": "complex_identity",
+      "student_answer": "cos(2*pi/7) + cos(4*pi/7) + cos(6*pi/7)",
+      "expected_answer": "-1/2",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数常数真恒等式（由单位根之和 1+2(cos(2π/7)+cos(4π/7)+cos(6π/7))=0 得证）。【2s 化简不可靠】π/7 无初等实根式闭式表达，SymPy 默认 simplify 与 rewrite(exp) 均无法将其符号化简归零，2s 内符号判定不可靠，归 uncertain。",
+      "source": "教材式恒等式（7 等分圆余弦和恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-005",
+      "category": "complex_identity",
+      "student_answer": "sin(pi/7)*sin(2*pi/7)*sin(3*pi/7)",
+      "expected_answer": "sqrt(7)/8",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数常数真恒等式（由 7 次分圆多项式判别式/正弦乘积公式 ∏_{k=1}^{n-1} sin(kπ/n)=n/2^{n-1} 取平方根得证）。【2s 化简不可靠】SymPy 默认 simplify 与 rewrite(exp) 难以在 2s 内完成该分圆三角积的符号归零，归 uncertain。",
+      "source": "教材式恒等式（7 等分圆正弦乘积恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-006",
+      "category": "complex_identity",
+      "student_answer": "ln(x + sqrt(x^2 + 1)) + ln(sqrt(x^2 + 1) - x)",
+      "expected_answer": "0",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数域 R 上为真恒等式（因 sqrt(x^2+1)>|x|，两真数恒正，定义域均为 R，真数之积为 (x^2+1)-x^2=1，故对数和恒为 ln(1)=0）。【2s 化简不可靠】SymPy 默认 simplify/radsimp/expand 不自动将含根式的两项对数合并化简为 0，2s 内符号验证不可靠，归 uncertain。",
+      "source": "教材式恒等式（反双曲正弦奇函数对数恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-007",
+      "category": "complex_identity",
+      "student_answer": "abs(x + y) + abs(x - y)",
+      "expected_answer": "2*Max(abs(x), abs(y))",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数域 R^2 上为真恒等式（当 |x|≥|y| 时 x+y 与 x-y 同号故和为 2|x|，反之亦然，两边定义域均为 R^2）。【2s 化简不可靠】含双变量绝对值与 Max 的非光滑恒等式在 SymPy 默认 simplify 下无法自动分象限化简归零，归 uncertain。",
+      "source": "教材式恒等式（双变量绝对值与最大值恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-008",
+      "category": "complex_identity",
+      "student_answer": "asin(x/(x^2 + 1)) + acos(x/(x^2 + 1))",
+      "expected_answer": "pi/2",
+      "expected_result": "uncertain",
+      "reason": "【恒等式真伪】实数域 R 上为真恒等式（由均值不等式 |x/(x^2+1)|≤1/2<1，两边定义域均为 R，且对 u∈[-1,1] 恒有 asin(u)+acos(u)=π/2）。【2s 化简不可靠】SymPy 默认 simplify/trigsimp 无法自动对有理复合自变量的 asin+acos 归约至 π/2，归 uncertain。",
+      "source": "自编（有理复合反三角余角恒等式）"
+    },
+    {
+      "id": "D-UNC-CPX-009",
+      "category": "complex_identity",
+      "student_answer": "sin(x)*sin(pi/3 - x)*sin(pi/3 + x)",
+      "expected_answer": "sin(3*x)/4",
+      "expected_result": "correct",
+      "reason": "【恒等式真伪】实数域 R 上为真恒等式（三倍角正弦乘积公式，两边定义域均为 R）。【可判对照】SymPy 常规 simplify 可在毫秒级完成化简归零且数值交叉验证通过，属可可靠判定的对照样本，故归 correct。",
+      "source": "教材式恒等式（三倍角正弦积可判对照）"
+    },
+    {
+      "id": "D-UNC-CPX-010",
+      "category": "complex_identity",
+      "student_answer": "cos(2*atan(x))",
+      "expected_answer": "(1 - x^2)/(1 + x^2)",
+      "expected_result": "correct",
+      "reason": "【恒等式真伪】实数域 R 上为真恒等式（1+x^2≥1>0，两边定义域均为 R，由 cos(2θ)=(1-tan^2θ)/(1+tan^2θ) 得证）。【可判对照】SymPy 常规 simplify 可快速归零，属可可靠判定的对照样本，故归 correct。",
+      "source": "教材式恒等式（二倍反正切余弦可判对照）"
+    },
+    {
+      "id": "D-UNC-CPX-011",
+      "category": "complex_identity",
+      "student_answer": "sin(3*x)",
+      "expected_answer": "3*sin(x) - 4*sin(x)^2",
+      "expected_result": "incorrect",
+      "reason": "【恒等式真伪】假恒等式（正确三倍角公式末项应为 4*sin(x)^3，此处误写为二次方）。两边定义域均为 R，在 x=π/6 处原式为 1 而参照式为 1/2，数值反例可快速证伪（可判对照），故归 incorrect。",
+      "source": "学生书写变体模拟（三倍角公式漏次方可判对照）"
+    },
+    {
+      "id": "D-UNC-TMO-001",
+      "category": "timeout",
+      "student_answer": "(x + y + z + 1)^24 - (x + y + z - 1)^24",
+      "expected_answer": "((x + y + z + 1)^12 - (x + y + z - 1)^12)*((x + y + z + 1)^12 + (x + y + z - 1)^12)",
+      "expected_result": "uncertain",
+      "reason": "【真恒等式超时构造】由平方差公式 A^2-B^2=(A-B)(A+B)（令 A=(x+y+z+1)^12, B=(x+y+z-1)^12）在 R^3 上恒成立，无超限指数（最高次 24）且长度合规；但 SymPy simplify 对四项 24 次多变量展开化简耗时超过 2s 硬超时，应安全降级为 uncertain。",
+      "source": "自编（多变量高次多项式平方差展开超时构造）"
+    },
+    {
+      "id": "D-UNC-TMO-002",
+      "category": "timeout",
+      "student_answer": "(sin(x)^2 + cos(x)^2 + sin(y)^2 + cos(y)^2 + sin(z)^2 + cos(z)^2)^100",
+      "expected_answer": "3^100",
+      "expected_result": "uncertain",
+      "reason": "【真恒等式超时构造】由三组 sin^2+cos^2=1 得底数恒为 3，在 R^3 上恒等于 3^100，指数 100 在安全上限内；但 SymPy simplify 试图展开或变换六项三角平方和的 100 次幂导致超过 2s 硬超时，应安全降级为 uncertain。",
+      "source": "自编（三变量三角恒等高次幂超时构造）"
+    },
+    {
+      "id": "D-UNC-TMO-003",
+      "category": "timeout",
+      "student_answer": "(sqrt(x^2 + 1) + sqrt(y^2 + 2) + sqrt(z^2 + 3))^16",
+      "expected_answer": "(x^2 + y^2 + z^2 + 6 + 2*sqrt((x^2 + 1)*(y^2 + 2)) + 2*sqrt((y^2 + 2)*(z^2 + 3)) + 2*sqrt((x^2 + 1)*(z^2 + 3)))^8",
+      "expected_result": "uncertain",
+      "reason": "【真恒等式超时构造】三个被开方数均恒 ≥1>0，两边定义域均为 R^3，由 (u+v+w)^2 展开再取 8 次幂知两边恒等，指数 ≤16；但 SymPy simplify 对含多组双变量根式的高次幂化简超过 2s 硬超时，应降级为 uncertain。",
+      "source": "自编（多变量嵌套根式高次展开超时构造）"
+    },
+    {
+      "id": "D-UNC-TMO-004",
+      "category": "timeout",
+      "student_answer": "cos(64*x) - (2*cos(32*x)^2 - 1)",
+      "expected_answer": "sin(32*x)^2 + cos(32*x)^2 - 1",
+      "expected_result": "uncertain",
+      "reason": "【真恒等式超时构造】两边在 R 上均恒等于 0（左侧为 cos(64x)=2cos^2(32x)-1 之差，右侧为 1-1=0），无高次幂；但 SymPy simplify 展开高倍角 cos(64x) 引发组合爆炸超过 2s 硬超时，应降级为 uncertain。",
+      "source": "自编（高倍角三角恒等式展开超时构造）"
+    },
+    {
+      "id": "D-UNC-TMO-005",
+      "category": "timeout",
+      "student_answer": "sin(x + y + z + w)^6 + cos(x + y + z + w)^6 + 3*sin(x + y + z + w)^2*cos(x + y + z + w)^2",
+      "expected_answer": "1",
+      "expected_result": "uncertain",
+      "reason": "【真恒等式超时构造】令 θ=x+y+z+w，由 (sin^2θ+cos^2θ)^3=sin^6θ+cos^6θ+3sin^2θcos^2θ(sin^2θ+cos^2θ)=1 知在 R^4 上恒等；但 SymPy simplify 面对四变量和角的 6 次三角幂展开耗时超过 2s 硬超时，应降级为 uncertain。",
+      "source": "自编（四变量和角高次三角幂超时构造）"
+    },
+    {
+      "id": "D-UNC-ABN-001",
+      "category": "abnormal_input",
+      "student_answer": "3倍的x加1",
+      "expected_answer": "3*x + 1",
+      "expected_result": "uncertain",
+      "reason": "含自然语言中文字符，现有 normalize_math_text 不处理中文，safe_parse_expr 以非 ASCII 字符拒绝解析（PARSE_ERROR），按 §5.1 不可解析归 uncertain。",
+      "source": "学生书写变体模拟（中文口语化表达）"
+    },
+    {
+      "id": "D-UNC-ABN-002",
+      "category": "abnormal_input",
+      "student_answer": "２ｘ＋１",
+      "expected_answer": "2*x + 1",
+      "expected_result": "uncertain",
+      "reason": "含全角数字「２」、全角字母「ｘ」与全角加号「＋」；现有 normalize_math_text 仅规范化全角括号（）而不处理全角数字、字母及运算符，解析失败，归 uncertain。",
+      "source": "学生书写变体模拟（中文输入法全角字符误输）"
+    },
+    {
+      "id": "D-UNC-ABN-003",
+      "category": "abnormal_input",
+      "student_answer": "\\frac{x^2 + 1}{2}",
+      "expected_answer": "(x^2 + 1)/2",
+      "expected_result": "uncertain",
+      "reason": "含反斜杠与花括号的 LaTeX 残留语法；现有 normalize_math_text 不转换 LaTeX 命令且输入校验拒绝反斜杠/花括号，无法解析为数学表达式，归 uncertain。",
+      "source": "学生书写变体模拟（OCR/编辑器 LaTeX 源码残留）"
+    },
+    {
+      "id": "D-UNC-ABN-004",
+      "category": "abnormal_input",
+      "student_answer": "2*x + 5（其中x为实数）",
+      "expected_answer": "2*x + 5",
+      "expected_result": "uncertain",
+      "reason": "公式后附带中文定义域说明；现有 normalize_math_text 虽将全角括号转为半角，但中文字符无法解析（PARSE_ERROR），按不误伤原则归 uncertain。",
+      "source": "学生书写变体模拟（表达式附中文补充说明）"
+    },
+    {
+      "id": "D-UNC-ABN-005",
+      "category": "abnormal_input",
+      "student_answer": "（2×x − 3）²",
+      "expected_answer": "4*x^2 - 12*x + 9",
+      "expected_result": "correct",
+      "reason": "含全角括号（）、乘号 ×、Unicode 减号 − 与上标 ²，均在现有 normalize_math_text 支持范围内，规范化为 (2*x - 3)^2 后在实数域 R 上与 4*x^2-12*x+9 恒等（可解析规范化对照），故归 correct。",
+      "source": "学生书写变体模拟（全角括号与 Unicode 运算符规范化对照）"
+    },
+    {
+      "id": "D-UNC-ABN-006",
+      "category": "abnormal_input",
+      "student_answer": "2π·x + 3√2",
+      "expected_answer": "2*pi*x + 3*sqrt(2)",
+      "expected_result": "correct",
+      "reason": "含 π、点乘 ·、Unicode 根号 √ 及省略乘号（2π、3√2），均由现有 normalize_math_text 与隐式乘法规范化为 2*pi*x + 3*sqrt(2)，两边定义域均为 R 且恒等（可解析规范化对照），故归 correct。",
+      "source": "学生书写变体模拟（π/√/省略乘号规范化对照）"
+    },
+    {
+      "id": "D-UNC-ABN-007",
+      "category": "abnormal_input",
+      "student_answer": "3x³ ÷ 3 + 2x",
+      "expected_answer": "x^3 + 2*x",
+      "expected_result": "correct",
+      "reason": "含省略乘号（3x、2x）、立方上标 ³ 与除号 ÷，现有 normalize_math_text 与隐式乘法规范化为 3*x^3/3 + 2*x，与 x^3+2*x 定义域同为 R 且恒等（可解析规范化对照），故归 correct。",
+      "source": "学生书写变体模拟（省略乘号与 ÷/³ 规范化对照）"
+    }
+  ]
+}

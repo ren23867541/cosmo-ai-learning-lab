@@ -1,0 +1,1839 @@
+{
+  "suite": "C-domain-special",
+  "domain_cases_md5": "f92c9284f6d66db45f60ed077c47e886",
+  "sympy_service_md5": "7abfab3eea1f5d4d905c4f13634e2faf",
+  "health": {
+    "status": "ok",
+    "service": "cosmo-sympy-service",
+    "sympy_version": "1.12",
+    "engine_version": "sympy-1.12",
+    "domain_check_enabled": true,
+    "domain_check_version": "2b-domain-v1",
+    "host": "127.0.0.1",
+    "port": 8795,
+    "timeout_seconds": 2.0,
+    "max_expr_length": 500,
+    "supported_task_types": [
+      "expr_equivalence",
+      "derivative",
+      "derivative_at_point",
+      "equation_solve",
+      "sequence_sum",
+      "numeric_tolerance"
+    ]
+  },
+  "summary": {
+    "total": 35,
+    "exact_match": 35,
+    "exact_match_rate": 1.0,
+    "false_incorrect": 0,
+    "false_correct": 0,
+    "actual_distribution": {
+      "correct+warning": 15,
+      "correct": 10,
+      "incorrect": 10
+    },
+    "by_category": {
+      "fraction": {
+        "total": 7,
+        "matched": 7,
+        "false_incorrect": 0,
+        "false_correct": 0
+      },
+      "radical": {
+        "total": 7,
+        "matched": 7,
+        "false_incorrect": 0,
+        "false_correct": 0
+      },
+      "exp_log_inverse": {
+        "total": 7,
+        "matched": 7,
+        "false_incorrect": 0,
+        "false_correct": 0
+      },
+      "trigonometric": {
+        "total": 7,
+        "matched": 7,
+        "false_incorrect": 0,
+        "false_correct": 0
+      },
+      "absolute_value": {
+        "total": 7,
+        "matched": 7,
+        "false_incorrect": 0,
+        "false_correct": 0
+      }
+    },
+    "ln_exp_contrast": {
+      "C-DOM-015": "correct",
+      "C-DOM-016": "correct+warning"
+    }
+  },
+  "records": [
+    {
+      "id": "C-DOM-001",
+      "category": "fraction",
+      "student_answer": "(x^2 - 4)/(x - 2)",
+      "expected_answer": "x + 2",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 757.13,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式限制：x ≠ 2",
+          "student_domain": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≠ 2"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式限制：x ≠ 2",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 8.881784197001252e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(x**2 - 4)/(x - 2)",
+          "expected_parsed": "x + 2",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 755.47,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-002",
+      "category": "fraction",
+      "student_answer": "(x^2 - x - 6)/(x - 3)",
+      "expected_answer": "x + 2",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 357.81,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式限制：x ≠ 3",
+          "student_domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≠ 3"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式限制：x ≠ 3",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 4.440892098500626e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(x**2 - x - 6)/(x - 3)",
+          "expected_parsed": "x + 2",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 356.34,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-003",
+      "category": "fraction",
+      "student_answer": "(x^3 - x)/(x^2 - 1)",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 386.49,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式限制：x ≠ -1 且 x ≠ 1",
+          "student_domain": "Union(Interval.open(-oo, -1), Interval.open(-1, 1), Interval.open(1, oo))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≠ -1",
+            "x ≠ 1"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式限制：x ≠ -1 且 x ≠ 1",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(x**3 - x)/(x**2 - 1)",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, -1), Interval.open(-1, 1), Interval.open(1, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, -1), Interval.open(-1, 1), Interval.open(1, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 385.09,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-004",
+      "category": "fraction",
+      "student_answer": "(x^3 + x)/(x^2 + 1)",
+      "expected_answer": "x",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 379.43,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 2.220446049250313e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(x**3 + x)/(x**2 + 1)",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 377.98,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-005",
+      "category": "fraction",
+      "student_answer": "(x^2 - 3*x)/(x - 3)^2",
+      "expected_answer": "x/(x - 3)",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 384.86,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 4.440892098500626e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(x**2 - 3*x)/(x - 3)**2",
+          "expected_parsed": "x/(x - 3)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+            "expected_domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+            "common_domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 383.42,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-006",
+      "category": "fraction",
+      "student_answer": "x^2 + 1",
+      "expected_answer": "(x^3 + x)/x",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 210.06,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "student_parsed": "x**2 + 1",
+          "expected_parsed": "(x**3 + x)/x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "narrowed",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+            "common_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+            "constraints_applied": []
+          },
+          "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点"
+        },
+        "latency_ms": 208.65,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-007",
+      "category": "fraction",
+      "student_answer": "(x^2 + 4)/(x + 2)",
+      "expected_answer": "x + 2",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 484.06,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": null,
+          "symbolic_method": "direct",
+          "simplified_diff": "-4*x/(x + 2)",
+          "numeric_cross_check": {
+            "checked_points": 1,
+            "passed_points": 0,
+            "max_abs_error": 0.6244725738396628,
+            "counterexample": {
+              "point": {
+                "x": 0.37
+              },
+              "expr_a": 1.7455274261603373,
+              "expr_b": 2.37,
+              "abs_error": 0.6244725738396628
+            },
+            "passed": false
+          },
+          "student_parsed": "(x**2 + 4)/(x + 2)",
+          "expected_parsed": "x + 2",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 482.68,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-008",
+      "category": "radical",
+      "student_answer": "sqrt(x^2 + 2*x + 1)",
+      "expected_answer": "abs(x + 1)",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 347.43,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 1.6653345369377348e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "sqrt(x**2 + 2*x + 1)",
+          "expected_parsed": "Abs(x + 1)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 346.05,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-009",
+      "category": "radical",
+      "student_answer": "sqrt(x^2 + 4)^2",
+      "expected_answer": "x^2 + 4",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 288.51,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x**2 + 4",
+          "expected_parsed": "x**2 + 4",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 286.96,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-010",
+      "category": "radical",
+      "student_answer": "sqrt(x)^2",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 177.28,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：x ≥ 0",
+          "student_domain": "Interval(0, oo)",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≥ 0"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：x ≥ 0",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Interval(0, oo)",
+            "expected_domain": "Reals",
+            "common_domain": "Interval(0, oo)",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 175.86,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-011",
+      "category": "radical",
+      "student_answer": "sqrt(x - 1)*sqrt(x + 1)",
+      "expected_answer": "sqrt(x^2 - 1)",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 435.08,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：x ≥ 1",
+          "student_domain": "Interval(1, oo)",
+          "expected_domain": "Union(Interval(-oo, -1), Interval(1, oo))",
+          "lost_restrictions": [
+            "x ≥ 1"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：x ≥ 1",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "piecewise_real_domain",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 4.440892098500626e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "sqrt(x - 1)*sqrt(x + 1)",
+          "expected_parsed": "sqrt(x**2 - 1)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Interval(1, oo)",
+            "expected_domain": "Union(Interval(-oo, -1), Interval(1, oo))",
+            "common_domain": "Interval(1, oo)",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 433.62,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-012",
+      "category": "radical",
+      "student_answer": "sqrt(x + 2)^2 + 1",
+      "expected_answer": "x + 3",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 337.14,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：x ≥ -2",
+          "student_domain": "Interval(-2, oo)",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≥ -2"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：x ≥ -2",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x + 3",
+          "expected_parsed": "x + 3",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Interval(-2, oo)",
+            "expected_domain": "Reals",
+            "common_domain": "Interval(-2, oo)",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 335.38,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-013",
+      "category": "radical",
+      "student_answer": "sqrt(x^2)",
+      "expected_answer": "x",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 313.75,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": null,
+          "symbolic_method": "direct",
+          "simplified_diff": "-x + Abs(x)",
+          "numeric_cross_check": {
+            "checked_points": 2,
+            "passed_points": 1,
+            "max_abs_error": 1.22,
+            "counterexample": {
+              "point": {
+                "x": -0.61
+              },
+              "expr_a": 0.61,
+              "expr_b": -0.61,
+              "abs_error": 1.22
+            },
+            "passed": false
+          },
+          "student_parsed": "Abs(x)",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 312.01,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-014",
+      "category": "radical",
+      "student_answer": "sqrt(x/(x - 1))",
+      "expected_answer": "sqrt(x)/sqrt(x - 1)",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 432.75,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "student_parsed": "sqrt(x/(x - 1))",
+          "expected_parsed": "sqrt(x)/sqrt(x - 1)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "narrowed",
+            "variable": "x",
+            "student_domain": "Union(Interval(-oo, 0), Interval.open(1, oo))",
+            "expected_domain": "Interval.open(1, oo)",
+            "common_domain": "Interval.open(1, oo)",
+            "constraints_applied": []
+          },
+          "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点"
+        },
+        "latency_ms": 431.24,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-015",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(exp(x))",
+      "expected_answer": "x",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 287.23,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 285.74,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-016",
+      "category": "exp_log_inverse",
+      "student_answer": "exp(ln(x))",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 165.25,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：x > 0",
+          "student_domain": "Interval.open(0, oo)",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x > 0"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：x > 0",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Interval.open(0, oo)",
+            "expected_domain": "Reals",
+            "common_domain": "Interval.open(0, oo)",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 163.82,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-017",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(exp(2*x + 1))",
+      "expected_answer": "2*x + 1",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 300.53,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "2*x + 1",
+          "expected_parsed": "2*x + 1",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 299.08,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-018",
+      "category": "exp_log_inverse",
+      "student_answer": "exp(2*ln(x - 1))",
+      "expected_answer": "(x - 1)^2",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 317.16,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：x > 1",
+          "student_domain": "Interval.open(1, oo)",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x > 1"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：x > 1",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(x - 1)**2",
+          "expected_parsed": "(x - 1)**2",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Interval.open(1, oo)",
+            "expected_domain": "Reals",
+            "common_domain": "Interval.open(1, oo)",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 315.7,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-019",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(x) + ln(x + 2)",
+      "expected_answer": "ln(x^2 + 2*x)",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 453.14,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：x > 0",
+          "student_domain": "Interval.open(0, oo)",
+          "expected_domain": "Union(Interval.open(-oo, -2), Interval.open(0, oo))",
+          "lost_restrictions": [
+            "x > 0"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：x > 0",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "piecewise_real_domain",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 4.440892098500626e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "log(x) + log(x + 2)",
+          "expected_parsed": "log(x**2 + 2*x)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Interval.open(0, oo)",
+            "expected_domain": "Union(Interval.open(-oo, -2), Interval.open(0, oo))",
+            "common_domain": "Interval.open(0, oo)",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 451.67,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-020",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(x^2)",
+      "expected_answer": "2*ln(x)",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 326.06,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "student_parsed": "log(x**2)",
+          "expected_parsed": "2*log(x)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "narrowed",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+            "expected_domain": "Interval.open(0, oo)",
+            "common_domain": "Interval.open(0, oo)",
+            "constraints_applied": []
+          },
+          "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点"
+        },
+        "latency_ms": 324.52,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-021",
+      "category": "exp_log_inverse",
+      "student_answer": "ln(exp(x) + 1)",
+      "expected_answer": "x + 1",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 387.16,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": null,
+          "symbolic_method": "direct",
+          "simplified_diff": "-x + log(exp(x) + 1) - 1",
+          "numeric_cross_check": {
+            "checked_points": 1,
+            "passed_points": 0,
+            "max_abs_error": 0.4748370502693652,
+            "counterexample": {
+              "point": {
+                "x": 0.37
+              },
+              "expr_a": 0.8951629497306349,
+              "expr_b": 1.37,
+              "abs_error": 0.4748370502693652
+            },
+            "passed": false
+          },
+          "student_parsed": "log(exp(x) + 1)",
+          "expected_parsed": "x + 1",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 385.72,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-022",
+      "category": "trigonometric",
+      "student_answer": "tan(atan(x))",
+      "expected_answer": "x",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 299.19,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 297.77,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-023",
+      "category": "trigonometric",
+      "student_answer": "1 + tan(x)^2",
+      "expected_answer": "1/cos(x)^2",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 985.26,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 1.4210854715202004e-14,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "tan(x)**2 + 1",
+          "expected_parsed": "cos(x)**(-2)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+            "expected_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+            "common_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 983.73,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-024",
+      "category": "trigonometric",
+      "student_answer": "tan(x)*cos(x)",
+      "expected_answer": "sin(x)",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 762.09,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：cos(x) ≠ 0",
+          "student_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "cos(x) ≠ 0"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：cos(x) ≠ 0",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 1.1102230246251565e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "cos(x)*tan(x)",
+          "expected_parsed": "sin(x)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+            "expected_domain": "Reals",
+            "common_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 760.56,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-025",
+      "category": "trigonometric",
+      "student_answer": "sin(asin(x))",
+      "expected_answer": "x",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 329.82,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：-1 ≤ x ≤ 1",
+          "student_domain": "Interval(-1, 1)",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "-1 ≤ x ≤ 1"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：-1 ≤ x ≤ 1",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Interval(-1, 1)",
+            "expected_domain": "Reals",
+            "common_domain": "Interval(-1, 1)",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 327.78,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-026",
+      "category": "trigonometric",
+      "student_answer": "(1 - cos(x)^2)/sin(x)",
+      "expected_answer": "sin(x)",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 724.3,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式定义域限制：sin(x) ≠ 0",
+          "student_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi), Integers)))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "sin(x) ≠ 0"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式定义域限制：sin(x) ≠ 0",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 2.220446049250313e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(1 - cos(x)**2)/sin(x)",
+          "expected_parsed": "sin(x)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi), Integers)))",
+            "expected_domain": "Reals",
+            "common_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi), Integers)))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 722.78,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-027",
+      "category": "trigonometric",
+      "student_answer": "asin(sin(x))",
+      "expected_answer": "x",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 588.33,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": null,
+          "symbolic_method": "direct",
+          "simplified_diff": "-x + asin(sin(x))",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 4,
+            "max_abs_error": 1.1984073464102067,
+            "counterexample": {
+              "point": {
+                "x": 2.17
+              },
+              "expr_a": 0.9715926535897932,
+              "expr_b": 2.17,
+              "abs_error": 1.1984073464102067
+            },
+            "passed": false
+          },
+          "student_parsed": "asin(sin(x))",
+          "expected_parsed": "x",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Reals",
+            "common_domain": "Reals",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 586.82,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-028",
+      "category": "trigonometric",
+      "student_answer": "sin(2*x)",
+      "expected_answer": "2*tan(x)/(1 + tan(x)^2)",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 748.0,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "student_parsed": "sin(2*x)",
+          "expected_parsed": "2*tan(x)/(tan(x)**2 + 1)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "narrowed",
+            "variable": "x",
+            "student_domain": "Reals",
+            "expected_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+            "common_domain": "Complement(Reals, Union(ImageSet(Lambda(_canon_n, 2*pi*_canon_n + pi/2), Integers), ImageSet(Lambda(_canon_n, 2*pi*_canon_n + 3*pi/2), Integers)))",
+            "constraints_applied": []
+          },
+          "domain_note": "化简收缩了原式定义域，丢失了原式有定义的实数点"
+        },
+        "latency_ms": 746.55,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-029",
+      "category": "absolute_value",
+      "student_answer": "abs(x)^2",
+      "expected_answer": "x^2",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 148.31,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x**2",
+          "expected_parsed": "x**2",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "student_domain": "Reals",
+            "expected_domain": "Reals"
+          }
+        },
+        "latency_ms": 146.91,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-030",
+      "category": "absolute_value",
+      "student_answer": "abs(x^2 + 1)",
+      "expected_answer": "x^2 + 1",
+      "expected_result": "correct",
+      "actual_result": "correct",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 155.77,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x**2 + 1",
+          "expected_parsed": "x**2 + 1",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "student_domain": "Reals",
+            "expected_domain": "Reals"
+          }
+        },
+        "latency_ms": 154.45,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-031",
+      "category": "absolute_value",
+      "student_answer": "abs(x)^2/abs(x)",
+      "expected_answer": "abs(x)",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 343.75,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式限制：x ≠ 0",
+          "student_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≠ 0"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式限制：x ≠ 0",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "x**2/Abs(x)",
+          "expected_parsed": "Abs(x)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 342.31,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-032",
+      "category": "absolute_value",
+      "student_answer": "(x^2 - abs(x))/(abs(x) - 1)",
+      "expected_answer": "abs(x)",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 381.68,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式限制：x ≠ -1 且 x ≠ 1",
+          "student_domain": "Union(Interval.open(-oo, -1), Interval.open(-1, 1), Interval.open(1, oo))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≠ -1",
+            "x ≠ 1"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式限制：x ≠ -1 且 x ≠ 1",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "simplify",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 5,
+            "passed_points": 5,
+            "max_abs_error": 4.440892098500626e-16,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "(x**2 - Abs(x))/(Abs(x) - 1)",
+          "expected_parsed": "Abs(x)",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, -1), Interval.open(-1, 1), Interval.open(1, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, -1), Interval.open(-1, 1), Interval.open(1, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 380.19,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-033",
+      "category": "absolute_value",
+      "student_answer": "abs(x - 1)/abs(x - 1)",
+      "expected_answer": "1",
+      "expected_result": "correct+warning",
+      "actual_result": "correct+warning",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 322.66,
+      "response": {
+        "verdict": "correct",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": {
+          "type": "domain_expanded",
+          "message": "化简后定义域扩大，注意原式限制：x ≠ 1",
+          "student_domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+          "expected_domain": "Reals",
+          "lost_restrictions": [
+            "x ≠ 1"
+          ]
+        },
+        "domain_note": "化简后定义域扩大，注意原式限制：x ≠ 1",
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": true,
+          "symbolic_method": "direct_zero",
+          "simplified_diff": "0",
+          "numeric_cross_check": {
+            "checked_points": 1,
+            "passed_points": 1,
+            "max_abs_error": 0.0,
+            "counterexample": null,
+            "passed": true
+          },
+          "student_parsed": "1",
+          "expected_parsed": "1",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 321.24,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-034",
+      "category": "absolute_value",
+      "student_answer": "abs(x - 2)",
+      "expected_answer": "x - 2",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 324.39,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": null,
+          "symbolic_method": "direct",
+          "simplified_diff": "-x + Abs(x - 2) + 2",
+          "numeric_cross_check": {
+            "checked_points": 1,
+            "passed_points": 0,
+            "max_abs_error": 3.26,
+            "counterexample": {
+              "point": {
+                "x": 0.37
+              },
+              "expr_a": 1.63,
+              "expr_b": -1.63,
+              "abs_error": 3.26
+            },
+            "passed": false
+          },
+          "student_parsed": "Abs(x - 2)",
+          "expected_parsed": "x - 2",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "equal",
+            "student_domain": "Reals",
+            "expected_domain": "Reals"
+          }
+        },
+        "latency_ms": 322.95,
+        "error_code": null
+      }
+    },
+    {
+      "id": "C-DOM-035",
+      "category": "absolute_value",
+      "student_answer": "abs(x)/x",
+      "expected_answer": "1",
+      "expected_result": "incorrect",
+      "actual_result": "incorrect",
+      "matched": true,
+      "false_incorrect": false,
+      "false_correct": false,
+      "http": 200,
+      "wall_ms": 329.25,
+      "response": {
+        "verdict": "incorrect",
+        "grade_source": "sympy_a",
+        "is_certain": true,
+        "domain_warning": null,
+        "domain_note": null,
+        "engine_version": "sympy-1.12",
+        "checks_detail": {
+          "symbolic_equal": null,
+          "symbolic_method": "direct",
+          "simplified_diff": "(-x + Abs(x))/x",
+          "numeric_cross_check": {
+            "checked_points": 2,
+            "passed_points": 1,
+            "max_abs_error": 2.0,
+            "counterexample": {
+              "point": {
+                "x": -0.61
+              },
+              "expr_a": -1.0,
+              "expr_b": 1.0,
+              "abs_error": 2.0
+            },
+            "passed": false
+          },
+          "student_parsed": "Abs(x)/x",
+          "expected_parsed": "1",
+          "domain_check_enabled": true,
+          "domain_check_version": "2b-domain-v1",
+          "domain_analysis": {
+            "relation": "expanded",
+            "variable": "x",
+            "student_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+            "expected_domain": "Reals",
+            "common_domain": "Union(Interval.open(-oo, 0), Interval.open(0, oo))",
+            "constraints_applied": []
+          }
+        },
+        "latency_ms": 327.81,
+        "error_code": null
+      }
+    }
+  ]
+}

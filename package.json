@@ -1,0 +1,36 @@
+{
+  "name": "cosmo-3-phase1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:rls": "node scripts/g1/rls-test.mjs",
+    "test:backup": "node scripts/g1/backup-restore-drill.mjs",
+    "test:sympy": "python3 -m unittest discover -s server -p 'test_*.py' -v",
+    "serve:sympy": "python3 server/sympy_service.py"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "katex": "^0.19.1",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.66.1",
+    "@types/katex": "^0.16.8",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.7"
+  }
+}

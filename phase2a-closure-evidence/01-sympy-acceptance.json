@@ -1,0 +1,1091 @@
+{
+  "health": {
+    "status": "ok",
+    "service": "cosmo-sympy-service",
+    "sympy_version": "1.12",
+    "engine_version": "sympy-1.12",
+    "host": "127.0.0.1",
+    "port": 8791,
+    "timeout_seconds": 2.0,
+    "max_expr_length": 500,
+    "supported_task_types": [
+      "expr_equivalence",
+      "derivative",
+      "derivative_at_point",
+      "equation_solve",
+      "sequence_sum",
+      "numeric_tolerance"
+    ]
+  },
+  "invalid_variants": [
+    {
+      "name": "wrong-derivative-coeff",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-derivative-sign",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-derivative-chain",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-derivative-quotient",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-derivative-point",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-equivalence-expand",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-equivalence-trig",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-equivalence-radical",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-equation-missing-root",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-equation-extra-root",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-equation-sign",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-sequence-sum",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-sequence-sum-coeff",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-numeric-pi",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "wrong-numeric-sqrt2",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    },
+    {
+      "name": "invalid-unsafe-import",
+      "http": 403,
+      "status": "failed",
+      "error_code": "UNSAFE_EXPRESSION",
+      "intercepted": true
+    },
+    {
+      "name": "invalid-unsafe-attr",
+      "http": 403,
+      "status": "failed",
+      "error_code": "UNSAFE_EXPRESSION",
+      "intercepted": true
+    },
+    {
+      "name": "invalid-unsafe-eval",
+      "http": 403,
+      "status": "failed",
+      "error_code": "UNSAFE_EXPRESSION",
+      "intercepted": true
+    },
+    {
+      "name": "invalid-too-long",
+      "http": 400,
+      "status": "failed",
+      "error_code": "EXPR_TOO_LONG",
+      "intercepted": true
+    },
+    {
+      "name": "invalid-unparseable-expr",
+      "http": 200,
+      "status": "uncertain",
+      "error_code": "PARSE_ERROR",
+      "intercepted": true
+    },
+    {
+      "name": "invalid-unparseable-expected",
+      "http": 200,
+      "status": "uncertain",
+      "error_code": "PARSE_ERROR",
+      "intercepted": true
+    },
+    {
+      "name": "invalid-unknown-task",
+      "http": 200,
+      "status": "uncertain",
+      "error_code": "UNSUPPORTED_TASK_TYPE",
+      "intercepted": true
+    },
+    {
+      "name": "invalid-empty-expr",
+      "http": 200,
+      "status": "uncertain",
+      "error_code": "EMPTY_EXPRESSION",
+      "intercepted": true
+    },
+    {
+      "name": "wrong-derivative-power",
+      "http": 200,
+      "status": "failed",
+      "error_code": null,
+      "intercepted": true
+    }
+  ],
+  "grade_pairs": [
+    {
+      "kind": "equivalent",
+      "student": "(x+1)^2",
+      "expected": "x^2 + 2*x + 1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+2)^2",
+      "expected": "x^2 + 4*x + 4",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+3)^2",
+      "expected": "x^2 + 6*x + 9",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+4)^2",
+      "expected": "x^2 + 8*x + 16",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+5)^2",
+      "expected": "x^2 + 10*x + 25",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+6)^2",
+      "expected": "x^2 + 12*x + 36",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+7)^2",
+      "expected": "x^2 + 14*x + 49",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+8)^2",
+      "expected": "x^2 + 16*x + 64",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+9)^2",
+      "expected": "x^2 + 18*x + 81",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+10)^2",
+      "expected": "x^2 + 20*x + 100",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "1 - cos(x)^2",
+      "expected": "sin(x)**2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sin(2*x)",
+      "expected": "2*sin(x)*cos(x)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "cos(2*x)",
+      "expected": "2*cos(x)^2 - 1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "cos(2*x)",
+      "expected": "1 - 2*sin(x)^2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "tan(x)",
+      "expected": "sin(x)/cos(x)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sin(x)^2 + cos(x)^2",
+      "expected": "1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sin(x + pi)",
+      "expected": "-sin(x)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "cos(-x)",
+      "expected": "cos(x)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "4sqrt2/sqrt3",
+      "expected": "4*sqrt(6)/3",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sqrt(12)",
+      "expected": "2*sqrt(3)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sqrt(50)",
+      "expected": "5*sqrt(2)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "1/sqrt(2)",
+      "expected": "sqrt(2)/2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sqrt(2)*sqrt(8)",
+      "expected": "4",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(sqrt(3)+1)*(sqrt(3)-1)",
+      "expected": "2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "2/4",
+      "expected": "1/2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "6*x/3",
+      "expected": "2*x",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x^2-1)/(x-1)",
+      "expected": "x + 1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sqrt(18)/3",
+      "expected": "sqrt(2)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "exp(0)",
+      "expected": "1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "ln(exp(x))",
+      "expected": "x",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "exp(ln(5))",
+      "expected": "5",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "ln(2) + ln(3)",
+      "expected": "ln(6)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "2*ln(3)",
+      "expected": "ln(9)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "exp(x)*exp(2*x)",
+      "expected": "exp(3*x)",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "ln(1)",
+      "expected": "0",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "exp(2*ln(3))",
+      "expected": "9",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "2*(x+3)",
+      "expected": "2*x + 6",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x-1)*(x+1)",
+      "expected": "x^2 - 1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "x^3/x",
+      "expected": "x^2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(2*x)^2",
+      "expected": "4*x^2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "-(-x)",
+      "expected": "x",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "x + x",
+      "expected": "2*x",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "(x+2)*(x+3)",
+      "expected": "x^2 + 5*x + 6",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "3*(x-2) + 6",
+      "expected": "3*x",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "1+2+3+4+5",
+      "expected": "15",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "2^10",
+      "expected": "1024",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "factorial(5)",
+      "expected": "120",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "n*(n+1)/2",
+      "expected": "(n^2+n)/2",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "sin(pi/2)",
+      "expected": "1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "equivalent",
+      "student": "cos(pi)",
+      "expected": "-1",
+      "http": 200,
+      "verdict": "correct",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+1)^2",
+      "expected": "x^2 + 1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+2)^2",
+      "expected": "x^2 + 4",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+3)^2",
+      "expected": "x^2 + 9",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+4)^2",
+      "expected": "x^2 + 16",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+5)^2",
+      "expected": "x^2 + 25",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+6)^2",
+      "expected": "x^2 + 36",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+7)^2",
+      "expected": "x^2 + 49",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+8)^2",
+      "expected": "x^2 + 64",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+9)^2",
+      "expected": "x^2 + 81",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+10)^2",
+      "expected": "x^2 + 100",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sin(x)^2",
+      "expected": "cos(x)^2",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sin(2*x)",
+      "expected": "sin(x)*cos(x)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "cos(2*x)",
+      "expected": "2*cos(x) - 1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "tan(x)",
+      "expected": "cos(x)/sin(x)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sin(x)",
+      "expected": "cos(x)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sqrt(8)",
+      "expected": "2*sqrt(3)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sqrt(2)",
+      "expected": "1.41",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "pi",
+      "expected": "3.14",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "1/3",
+      "expected": "0.33",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "ln(2)+ln(3)",
+      "expected": "ln(5)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "exp(x)",
+      "expected": "exp(2*x)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "x^2",
+      "expected": "2*x",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(x+1)^2",
+      "expected": "x^2+1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "2^x",
+      "expected": "2*x",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "ln(x^2)",
+      "expected": "ln(x)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sqrt(x^2)",
+      "expected": "-x",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "1/(x+1)",
+      "expected": "1/x + 1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sin(x+y)",
+      "expected": "sin(x)+sin(y)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "(a+b)^2",
+      "expected": "a^2+b^2",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "x^3",
+      "expected": "3*x",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "2*x + 2",
+      "expected": "2*x + 3",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "3*x + 3",
+      "expected": "3*x + 4",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "4*x + 4",
+      "expected": "4*x + 5",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "5*x + 5",
+      "expected": "5*x + 6",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "6*x + 6",
+      "expected": "6*x + 7",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "7*x + 7",
+      "expected": "7*x + 8",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "8*x + 8",
+      "expected": "8*x + 9",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "9*x + 9",
+      "expected": "9*x + 10",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "10*x + 10",
+      "expected": "10*x + 11",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "11*x + 11",
+      "expected": "11*x + 12",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "n^2",
+      "expected": "n^2+1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "2*n-1",
+      "expected": "2*n+1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "x/2",
+      "expected": "2/x",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "exp(2)",
+      "expected": "2*exp(1)+1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "cos(x)^2",
+      "expected": "1-sin(x)",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sqrt(3)",
+      "expected": "1.7",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "log(100)",
+      "expected": "3",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "x^2-4",
+      "expected": "(x-2)^2",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "1+1",
+      "expected": "3",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "nonequivalent",
+      "student": "sin(pi/6)",
+      "expected": "1",
+      "http": 200,
+      "verdict": "incorrect",
+      "error_code": null
+    },
+    {
+      "kind": "unparseable",
+      "student": "x +* 2",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "((x+1)",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "x^^2",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "根号2",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "二分之一",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "x +",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "*x",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "sin(",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    },
+    {
+      "kind": "unparseable",
+      "student": "x..2",
+      "expected": "2*x + 1",
+      "http": 403,
+      "verdict": "uncertain",
+      "error_code": "UNSAFE_EXPRESSION"
+    },
+    {
+      "kind": "unparseable",
+      "student": "答案是2",
+      "expected": "2*x + 1",
+      "http": 200,
+      "verdict": "uncertain",
+      "error_code": "PARSE_ERROR"
+    }
+  ],
+  "summary": {
+    "invalid_variants_total": 24,
+    "invalid_intercepted": 24,
+    "invalid_intercept_rate": 1.0,
+    "eq_correct": 50,
+    "eq_incorrect": 0,
+    "eq_uncertain": 0,
+    "ne_correct": 0,
+    "ne_incorrect": 50,
+    "ne_uncertain": 0,
+    "unp_uncertain": 10,
+    "unp_incorrect": 0,
+    "unp_correct": 0,
+    "equivalent_correct_rate": 1.0,
+    "nonequivalent_incorrect_rate": 1.0,
+    "certain_accuracy": 1.0,
+    "uncertain_rate_decidable": 0.0,
+    "unparseable_uncertain_rate": 1.0
+  }
+}
